@@ -79,11 +79,7 @@
     {
       "id": "warden",
       "ship": "tcn-warden",
-      "at": [
-        300,
-        60,
-        -800
-      ],
+      "at": [700, 60, -1750],
       "yawDeg": 180,
       "name": "TCS Tallow"
     },
@@ -101,7 +97,7 @@
     {
       "id": "second",
       "ship": "tcn-stiletto",
-      "count": 2,
+      "count": 1,
       "at": {
         "from": "relay",
         "distance": 1800,

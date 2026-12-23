@@ -8,7 +8,6 @@ import {
   loft,
   MeshBuilder,
   place,
-
   rectRing,
   rod,
   type Ring,

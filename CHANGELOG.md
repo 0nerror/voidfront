@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.0.0: Phases 4 to 8
+
+### Added
+- Mission framework: units, objectives, triggers, orders and radio, all as data. Twelve mission types.
+- Four campaigns of six missions, with choices that change what follows, and six endings.
+- Squadrons of named pilots with orders, voices, injuries and, on the harder settings, funerals.
+- Twenty-four ships to fly from four makers, and warships with shields, engines, command, weapons and hangars that
+  can be shot out one at a time.
+- Plasma, scrap, thorn, ion and particle guns, hornets, torpedoes, disruptor missiles and turrets.
+- Ready room: mission board, briefing with a map, hangar, ship yard, equipment, squadron, database and archive.
+- Economy, ranks, reputation, medals and modules with trade-offs.
+- Automatic and manual saves in IndexedDB, versioned, with everything learned about the Gate kept between careers.
+- Carriers rearm fighters that keep close.
+- A score for each side that builds with the fight.
+- Phone layouts, and touch orders.
+- Tests that fly every mission, check all content against itself, and play a career in a browser.
+
+### Changed
+- Lower difficulties also soften enemy fire on the player's own ship.
+- The dogfight and time trial moved under Instant action.
+- The download is split into four parts, so updates fetch less.
+
 ## 0.3.0: Phase 3, combat
 
 ### Added

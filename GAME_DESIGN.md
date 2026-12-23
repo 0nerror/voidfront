@@ -28,9 +28,10 @@ The game is a printed comic that moves. These rules apply to everything on scree
 | Sylari | Unbroken organic curves | Silver and emerald, light running in veins |
 | Kharad | Asymmetric, patched, exposed | Rust and orange, no two sides alike |
 
-Sylari and Kharad exist as liveries today; their own hull designs are Phase 7 work.
+## Ships
 
-## Ships so far
+Each faction builds six ships a pilot can fly, from interceptor to bomber to one strange machine at the top of
+the price list, plus the warships and freighters seen in missions. Two set the style for the rest:
 
 **CF-7 Halberd** (Commonwealth multirole, 15.6 m). Long axe-head prow, narrow waist, oversized engines
 on open trusses, drooped wings ending in forward cannon booms. Four guns, four missile pylons.
@@ -40,7 +41,7 @@ beetle-backed shoulders, a stepped throne-keep with a crown of vanes, eight turr
 
 ## The mystery (spoilers)
 
-A working answer, so that early missions can plant honest evidence.
+The answer the missions are built on.
 
 - The Gate is one valve in a network. Aetherium is not fuel it uses; it is what the network *sheds*
   when a gate is damaged. The deposits are a wound's scar tissue.
@@ -48,7 +49,7 @@ A working answer, so that early missions can plant honest evidence.
   break in this gate was made from the far side.
 - The signals that led four civilizations here within a decade came from the Gate. It needs refined
   Aetherium in quantity to heal, and a war over the stuff is the fastest way to get it refined.
-- Open question for Phase 6: whether a healed Gate is a rescue or a breach. Endings turn on it.
+- Whether a healed Gate is a rescue or a breach is the question every finale asks. No ending says it was wrong.
 
 Each campaign holds one piece it understands and one it misreads:
 
@@ -88,12 +89,38 @@ The Gate model already shows it: wreckage is thrown outward from the lower left.
 - **The ambush:** three waves of one, two and three. Clearing a wave rearms the ship, restores shields and
   patches 40% of the hull.
 
-Difficulty changes the pilots, never their ships. Wins in 16 fights by a competent computer pilot: Easy 16,
-Normal 14, Hard 7, Veteran 3, Elite 1. Human results are still needed.
+Difficulty changes the pilots, never their ships.
 
-## Next: Phase 4, mission framework
+## Missions, as built
 
-- Missions as data: objectives, optional objectives, triggers, success and failure, rewards.
-- Friendly ships and wingmen with orders, so escort, defence and rescue are possible.
-- Briefing and debrief screens around the fight that exists.
-- Done when two different mission types can be written without touching code.
+Twenty-four missions, six to a side, using twelve types: patrol, escort, interception, strike, recon, defense, rescue,
+sabotage, bombing, survival, search and destroy, and capital engagement.
+
+- **Orders** are few and all useful: attack my target, cover me, fight at will, report, go home.
+- **Large ships** are not health bars. Shoot out the shields and the guns bite; shoot out the engines and she stays.
+- **Carriers** on your side rearm you if you keep close for three seconds, once a minute, while the hangar stands.
+- **Failure is allowed.** A lost mission pays half its kills and can be flown again. People you lose on the harder
+  settings can stay lost; on Easy they always come back.
+
+## Career, as built
+
+- **Every campaign starts in that side's multirole fighter** with 3,000 credits. Winning well pays for
+  a second ship within the first few missions.
+- **Modules trade.** Everything adds mass and most things draw power, so a ship can be good at two things.
+- **Reputation opens yards.** Other makers sell to pilots they do not dislike, once rank allows.
+- **Trust** belongs to people, and shows up in who speaks in the epilogue.
+
+## Endings, as built (spoilers)
+
+| Ending | From |
+| --- | --- |
+| The Long Watch, The Iron Picket, The Listening, What the Dead Owe | Each side's own answer |
+| The Shattered Gate | Any side, by forcing the Gate |
+| The Open Table | Any side, with four of the eight pieces of evidence and another side's goodwill |
+
+No single campaign holds four pieces, so the last one needs at least two. Evidence carries over between careers.
+
+## Difficulty, as measured
+
+A computer pilot in an unimproved starting ship wins about nine missions in ten on Easy, just over half on Hard and a
+third on Elite. It wins every mission on Normal at least some of the time. Human results are still needed.

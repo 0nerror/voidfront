@@ -13,6 +13,14 @@ export function TacticalMap({ mission }: { mission: MissionDef }) {
   const r = Math.min(sector.boundary, Math.max(1500, ...spots.flatMap((p) => [Math.abs(p[2]), Math.abs(p[0]) / 1.6])) * 1.18);
   const unit = r / 100;
   const known = mission.units.filter((u) => !u.when && Array.isArray(u.at));
+  // Names that would land on each other go one below the other
+  const taken: Array<[number, number]> = [];
+  const lower = (x: number, z: number): number => {
+    let at = z;
+    while (taken.some(([a, b]) => Math.abs(a - x) < unit * 62 && Math.abs(b - at) < unit * 10)) at += unit * 10;
+    taken.push([x, at]);
+    return at;
+  };
   const goals = mission.objectives.filter((o) => o.kind === 'reach' && !o.optional && !o.when);
   const [sx, , sz] = mission.start.at;
   const yaw = (mission.start.yawDeg * Math.PI) / 180;
@@ -34,7 +42,7 @@ export function TacticalMap({ mission }: { mission: MissionDef }) {
             {path.length > 1 && <polyline points={path.map((p) => `${p[0]},${p[2]}`).join(' ')} fill="none" strokeWidth={unit * 1.2} strokeDasharray={`${unit * 4} ${unit * 3}`} />}
             <path d={`M${x} ${z - size}L${x + size} ${z}L${x} ${z + size}L${x - size} ${z}Z`} stroke="none" />
             {!u.wing && (
-              <text x={x + size * 1.4} y={z + unit * 3} fontSize={unit * 10}>
+              <text x={x + size * 1.4} y={lower(x, z) + unit * 3} fontSize={unit * 10}>
                 {u.name ?? def.name}
               </text>
             )}

@@ -1,7 +1,10 @@
 # Voidfront: The Shattered Gate
 
 A 3D space combat game drawn like an inked comic book, built with TypeScript, Three.js and React.
-In development. Playable now: a three-wave dogfight against Dominion interceptors, and a timed flight course.
+Four campaigns of six missions, one for each side of a war over a broken gate, with a squadron that remembers
+what you did and six ways for it to end. Buy ships, fit them out, give your wing orders, and take warships apart
+system by system. There is also a quick dogfight and a timed course. It runs offline once built, and saves in the
+browser.
 
 ```bash
 npm install
@@ -16,12 +19,15 @@ Needs Node.js 22 or newer and a browser with WebGL 2.
 | Guns | Left mouse, or Space |
 | Missile | Right mouse, or F. Z changes type |
 | Flare | Middle mouse, or G |
-| Target | T for the one ahead, Tab for the next |
+| Target | T for the one ahead, Tab for the next. Y steps through the systems of a large ship |
+| Orders to your wing | 1 attack my target, 2 cover me, 3 fight at will, 4 report, 5 go home |
 | Throttle | W / S, or mouse wheel |
 | Roll, yaw | Q / E, A / D |
 | Boost, glide | Hold Left Shift, hold C |
 | Cockpit view | V |
 | Pause | Esc or P |
+
+Out of missiles near a friendly carrier? Keep close beside it for three seconds to rearm.
 
 Gamepads and touch also work, and every control can be changed in the options.
 

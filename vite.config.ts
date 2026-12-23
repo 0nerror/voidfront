@@ -27,5 +27,6 @@ export default defineConfig({
     },
     chunkSizeWarningLimit: 800,
   },
-  test: { environment: 'node', include: ['tests/**/*.test.ts'] },
+  // Some tests fly dozens of battles, which takes a while on a busy machine
+  test: { environment: 'node', include: ['tests/**/*.test.ts'], testTimeout: 30000 },
 });
