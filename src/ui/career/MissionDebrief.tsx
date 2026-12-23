@@ -1,21 +1,19 @@
-import { useState } from 'react';
 import { characters, missions } from '@/data/registry';
-import { meets } from '@/game/career/career';
 import type { FlightGame } from '@/game/flight/FlightGame';
 import { useCareer } from '@/stores/careerStore';
 import { formatTime } from '@/ui/format';
+import { Decision } from './Decision';
 import { Lines } from './Lines';
 
 const FATE = { recovered: 'was picked up unhurt', injured: 'was picked up injured, and will miss two missions', killed: 'was killed' } as const;
 
 export function MissionDebrief({ game, onDone }: { game: FlightGame; onDone(): void }) {
-  const { report, career, profile, choose } = useCareer();
-  const [answered, setAnswered] = useState<string | null>(null);
+  const { report, career } = useCareer();
   if (!report || !career) return null;
   const { result, medal } = report;
   const mission = missions.get(result.mission);
   const waiting = career.undecided === mission.id;
-  const option = mission.choice?.options.find((o) => o.id === answered);
+  const ends = result.won && !report.replay && career.ending !== null && (mission.choice?.options.some((o) => o.ending) ?? false);
   const accuracy = result.shots === 0 ? 'No shots fired' : `${Math.round((result.hits / result.shots) * 100)}%`;
   return (
     <div className={`debrief mission ${result.won ? 'won' : 'lost'}`} role="dialog" aria-label="Debrief">
@@ -63,26 +61,10 @@ export function MissionDebrief({ game, onDone }: { game: FlightGame; onDone(): v
           {characters.get(who).name} {FATE[fate]}.
         </p>
       ))}
-      {waiting && mission.choice && (
-        <div className="choice">
-          <p>{mission.choice.prompt}</p>
-          {mission.choice.options.filter((o) => meets(career, profile, o.requires)).map((o) => (
-            <button
-              key={o.id}
-              onClick={() => {
-                setAnswered(o.id);
-                void choose(o.id);
-              }}
-            >
-              {o.label}
-            </button>
-          ))}
-        </div>
-      )}
-      {option && <Lines lines={option.reply} career={career} />}
+      {result.won && !report.replay && <Decision mission={mission} />}
       {!waiting && (
         <button className="primary" autoFocus onClick={onDone}>
-          {option?.ending ? 'See what came of it' : 'Return to base'}
+          {ends ? 'See what came of it' : 'Return to base'}
         </button>
       )}
       {!result.won && <button onClick={() => game.fly()}>Fly it again</button>}

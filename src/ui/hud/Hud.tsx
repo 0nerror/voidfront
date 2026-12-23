@@ -176,10 +176,10 @@ function createPainter(root: HTMLElement): (hud: HudFrame) => void {
     const now = performance.now();
     const passed = (now - flash.at) / 1000;
     flash.at = now;
-    flash.hit = hud.hits !== flash.hits || hud.kills !== flash.kills ? 1 : Math.max(0, flash.hit - passed * (flash.killed ? 1.8 : 6));
-    if (hud.kills !== flash.kills) flash.killed = true;
+    flash.hit = hud.hits > flash.hits || hud.kills > flash.kills ? 1 : Math.max(0, flash.hit - passed * (flash.killed ? 1.8 : 6));
+    if (hud.kills > flash.kills) flash.killed = true;
     else if (flash.hit === 0) flash.killed = false;
-    flash.wound = hud.wounds !== flash.wounds ? 1 : Math.max(0, flash.wound - passed * 2.6);
+    flash.wound = hud.wounds > flash.wounds ? 1 : Math.max(0, flash.wound - passed * 2.6);
     flash.hits = hud.hits;
     flash.kills = hud.kills;
     flash.wounds = hud.wounds;

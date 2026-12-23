@@ -1,11 +1,11 @@
 /** Play the time trial in a browser: menus, real key and mouse input, options, both views. */
-import { check, finish, page, plugInPad, start, state, text, until } from './playthrough.mjs';
+import { check, finish, instantAction, page, plugInPad, start, state, text, until } from './playthrough.mjs';
 
 await start();
+await instantAction();
 await text('Time trial').click();
-check(await until(() => window.__voidfront.sim.course !== null), 'Time trial changes the scene behind the menu');
 await text('Fly').click();
-check(await until(() => window.__voidfront.phase === 'flying'), 'Fly starts the game');
+check(await until(() => window.__voidfront.phase === 'flying' && window.__voidfront.sim.course !== null), 'Fly starts the time trial');
 check((await state()).captured, 'the mouse is captured');
 
 let before = await state();

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { characters, factions, lore, ships, weapons } from '@/data/registry';
+import { campaigns, characters, factions, lore, ships, weapons } from '@/data/registry';
 import type { ShipDef } from '@/data/schemas';
 import type { LoreDef } from '@/data/story';
 import { evidenceOf, meets } from '@/game/career/career';
@@ -12,6 +12,8 @@ import { ShipStats } from './ShipStats';
 const TOPICS = ['Ships', 'People', 'Archive'] as const;
 type Topic = (typeof TOPICS)[number];
 const LORE_TOPICS: readonly LoreDef['topic'][] = ['Factions', 'The Gate', 'Aetherium', 'Places', 'History'];
+/** The builders are not on any chart until something has been learned about them. */
+const secret = (faction: string, evidence: readonly string[]): boolean => faction === 'ancient' && evidence.length === 0;
 const FLEET = ships.all().filter((s) => s.class !== 'object').sort((a, b) => a.faction.localeCompare(b.faction) || a.lengthMeters - b.lengthMeters);
 
 export function Database({ game, onClose }: { game: FlightGame; onClose?(): void }) {
@@ -39,14 +41,16 @@ export function Database({ game, onClose }: { game: FlightGame; onClose?(): void
 }
 
 function Fleet({ game }: { game: FlightGame }) {
-  const [house, setHouse] = useState(FLEET[0]!.faction);
+  const { career, profile } = useCareer();
+  const evidence = evidenceOf(career, profile);
+  const [house, setHouse] = useState(() => (career ? campaigns.get(career.campaign).faction : 'terran'));
   const list = FLEET.filter((s) => s.faction === house);
   const [chosen, setChosen] = useState<ShipDef>(list[0]!);
   useEffect(() => void game.display(chosen), [game, chosen]);
   return (
     <>
       <div className="picks">
-        {factions.all().filter((f) => FLEET.some((s) => s.faction === f.id)).map((f) => (
+        {factions.all().filter((f) => FLEET.some((s) => s.faction === f.id) && !secret(f.id, evidence)).map((f) => (
           <button
             key={f.id}
             aria-pressed={f.id === house}
@@ -84,9 +88,12 @@ function Fleet({ game }: { game: FlightGame }) {
 }
 
 function People() {
+  const { career, profile } = useCareer();
+  const evidence = evidenceOf(career, profile);
+  const list = characters.all().filter((c) => !secret(c.faction, evidence));
   return (
     <ul className="people">
-      {characters.all().sort((a, b) => a.faction.localeCompare(b.faction)).map((c) => (
+      {list.sort((a, b) => a.faction.localeCompare(b.faction)).map((c) => (
         <li key={c.id}>
           <Portrait who={c.id} size={72} />
           <div>

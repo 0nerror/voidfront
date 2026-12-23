@@ -1,17 +1,12 @@
 /** Shared by the playthrough scripts: serve dist/, open it small, record every failure. */
-import { createRequire } from 'node:module';
 import { mkdir } from 'node:fs/promises';
-import { preview } from 'vite';
+import { openGame } from './lib.mjs';
 
-const { chromium } = createRequire(import.meta.url)('playwright');
 await mkdir('captures', { recursive: true });
-const server = await preview({ preview: { port: 4192, strictPort: false }, logLevel: 'error' });
-const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-export const page = await browser.newPage({ viewport: { width: 480, height: 300 } }); // small: software GL is slow
+// Small: software GL is slow
+const { page, problems, close } = await openGame({ width: Number(process.env.WIDTH ?? 480), height: Number(process.env.HEIGHT ?? 300), query: 'capture&nebula=128' });
 page.setDefaultTimeout(20000);
-const problems = [];
-page.on('console', (m) => m.type() === 'error' && problems.push(m.text().slice(0, 600)));
-page.on('pageerror', (e) => problems.push(e.message));
+export { page };
 export const check = (ok, label) => {
   console.log(ok ? 'ok  ' : 'FAIL', label);
   if (!ok) problems.push(label);
@@ -33,14 +28,14 @@ export const plugInPad = () =>
   });
 
 export async function start() {
-  await page.goto(`${server.resolvedUrls.local[0]}?capture&nebula=128`);
-  await page.waitForFunction(() => window.__voidfront);
+  await page.waitForFunction(() => window.__voidfront, null, { timeout: 60000 });
   await page.evaluate(() => window.__voidfront.loop.start());
 }
+/** From the title to the two activities that need no career. */
+export const instantAction = () => text('Instant action').click();
 
 export async function finish() {
-  await browser.close();
-  await server.close();
+  await close();
   console.log(problems.length ? `\n${problems.length} problem(s):\n${problems.join('\n')}` : '\nclean');
   process.exit(problems.length ? 1 : 0);
 }

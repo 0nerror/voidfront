@@ -9,6 +9,7 @@
 }
 * { box-sizing: border-box; min-width: 0; }
 html, body, #root, main { height: 100%; margin: 0; }
+[hidden] { display: none !important; }
 body { background: var(--ink); color: var(--paper); overflow: hidden; overscroll-behavior: none; }
 h1, h2, p { margin: 0; }
 button, input { font: inherit; color: inherit; }
@@ -17,7 +18,7 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action
 
 .viewport { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
 .viewport:active { cursor: grabbing; }
-.viewport-title, .viewport-paused { cursor: default; }
+.viewport-title, .viewport-paused, .viewport-debrief { cursor: default; }
 .viewport-flying, .viewport-flying:active { cursor: none; }
 
 .ui { position: fixed; inset: 0; pointer-events: none; transition: opacity 0.25s; }
@@ -134,9 +135,9 @@ kbd { font: 700 14px/1 'Saira Condensed', sans-serif; opacity: 0.6; }
 .options { position: absolute; inset: 24px; margin: auto; max-width: 900px; max-height: 720px; display: flex; flex-direction: column; background: var(--plate); border: 3px solid var(--ink); pointer-events: auto !important; }
 .options header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 3px solid var(--ink); }
 .options header h2 { font: 700 26px/1.1 'Saira Condensed', sans-serif; }
-.options-body { overflow-y: auto; padding: 18px 20px; display: grid; grid-template-columns: 1fr 1.25fr; grid-template-rows: auto 1fr; gap: 24px 36px; align-items: start; }
+.options-body { overflow-y: auto; padding: 18px 20px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px 36px; align-items: start; }
 .options-body .group { margin: 0; }
-.options-body .group:nth-child(3) { grid-column: 2; grid-row: 1 / span 2; }
+.options-body .group:last-child { grid-column: 2; grid-row: 1 / span 9; }
 .bindings { list-style: none; margin: 10px 0; padding: 0; }
 .bindings button { width: 100%; min-height: 44px; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 0 10px; background: none; border: 2px solid transparent; border-bottom-color: #2b2850; text-align: left; font-weight: 700; }
 .bindings button:hover { background: #211e42; }
@@ -287,7 +288,7 @@ kbd { font: 700 14px/1 'Saira Condensed', sans-serif; opacity: 0.6; }
   .keys { display: none; }
   .options { inset: 10px; }
   .options-body { grid-template-columns: minmax(0, 1fr); padding: 14px; }
-  .options-body .group:nth-child(3) { grid-column: 1; grid-row: auto; }
+  .options-body .group:last-child { grid-column: 1; grid-row: auto; }
   .gauge { width: 38%; }
   .gauge-speed { left: 16px; }
   .gauge-hull { right: 16px; }

@@ -5,6 +5,7 @@ import { fit } from '@/game/career/fitting';
 import type { FlightGame } from '@/game/flight/FlightGame';
 import { useCareer } from '@/stores/careerStore';
 import { Briefing } from './Briefing';
+import { Decision } from './Decision';
 import { Database } from './Database';
 import { HangarTab } from './HangarTab';
 import { Squad } from './Squad';
@@ -12,7 +13,7 @@ import { Squad } from './Squad';
 const TABS = ['Missions', 'Hangar', 'Squadron', 'Database'] as const;
 type Tab = (typeof TABS)[number];
 
-export function ReadyRoom({ game, onOptions, onTitle }: { game: FlightGame; onOptions(): void; onTitle(): void }) {
+export function ReadyRoom({ game, onOptions, onTitle, onEnding }: { game: FlightGame; onOptions(): void; onTitle(): void; onEnding(): void }) {
   const career = useCareer((s) => s.career)!;
   const trouble = useCareer((s) => s.trouble);
   const keepCopy = useCareer((s) => s.keepCopy);
@@ -64,7 +65,7 @@ export function ReadyRoom({ game, onOptions, onTitle }: { game: FlightGame; onOp
         </div>
       </header>
       {trouble && <p className="warning roomwarn">{trouble}</p>}
-      {tab === 'Missions' && (mission ? <Briefing game={game} mission={missions.get(mission)} onBack={() => setMission(null)} /> : <Board career={career} onPick={setMission} />)}
+      {tab === 'Missions' && (mission ? <Briefing game={game} mission={missions.get(mission)} onBack={() => setMission(null)} /> : <Board career={career} onPick={setMission} onEnding={onEnding} />)}
       {tab === 'Hangar' && <HangarTab game={game} />}
       {tab === 'Squadron' && <Squad career={career} />}
       {tab === 'Database' && <Database game={game} />}
@@ -73,12 +74,21 @@ export function ReadyRoom({ game, onOptions, onTitle }: { game: FlightGame; onOp
 }
 
 /** Every mission of the campaign, act by act. */
-function Board({ career, onPick }: { career: Career; onPick(id: string): void }) {
+function Board({ career, onPick, onEnding }: { career: Career; onPick(id: string): void; onEnding(): void }) {
+  // A question left unanswered when the page was closed is asked again here
+  const [asked] = useState(career.undecided);
+  const [ending] = useState(career.ending);
   const profile = useCareer((s) => s.profile);
   const campaign = campaigns.get(career.campaign);
   const list = campaign.missions.map((id) => missions.get(id));
   return (
     <section className="slab board">
+      {asked && <Decision mission={missions.get(asked)} />}
+      {asked && career.ending && !ending && (
+        <button className="primary" onClick={onEnding}>
+          See what came of it
+        </button>
+      )}
       {campaign.acts.map((title, i) => {
         const act = list.filter((m) => m.act === i + 1);
         const known = act.filter((m) => missionState(career, profile, m) !== 'locked');

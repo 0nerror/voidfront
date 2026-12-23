@@ -1,7 +1,8 @@
 /** Fight the dogfight in a browser: weapons on every device, waves, victory, defeat, records. */
-import { check, finish, page, plugInPad, start, text, until } from './playthrough.mjs';
+import { check, finish, instantAction, page, plugInPad, start, text, until } from './playthrough.mjs';
 
 await start();
+await instantAction();
 const pressed = (t) => text(t).getAttribute('aria-pressed').then((v) => v === 'true');
 check(await pressed('Dogfight'), 'the dogfight is offered first');
 await plugInPad();
@@ -63,6 +64,7 @@ await sim('(s, p) => { p.damage(999, s.events); }');
 check(await until(() => document.querySelector('.debrief.lost')), 'losing opens the debrief too');
 await text('Back to title').click();
 check(await until(() => window.__voidfront.phase === 'title'), 'and back to the title');
+await instantAction();
 check((await page.locator('.best').innerText()).includes(':'), 'the best time is remembered');
 
 await finish();

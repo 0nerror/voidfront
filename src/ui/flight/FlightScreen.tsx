@@ -71,7 +71,7 @@ export function FlightScreen({ onLab }: { onLab(): void }) {
           {phase === 'title' && !options && (
             <Title game={game} onOptions={() => setOptions(true)} onDatabase={toDatabase} onLab={onLab} onCareer={toReadyRoom} />
           )}
-          {phase === 'hangar' && bay === 'career' && career && !options && !ended && <ReadyRoom game={game} onOptions={() => setOptions(true)} onTitle={toTitle} />}
+          {phase === 'hangar' && bay === 'career' && career && !options && !ended && <ReadyRoom game={game} onOptions={() => setOptions(true)} onTitle={toTitle} onEnding={() => setEnded(true)} />}
           {phase === 'hangar' && bay === 'database' && <Database game={game} onClose={toTitle} />}
           {phase === 'hangar' && ended && <Ending onDone={() => { setEnded(false); toTitle(); }} />}
           {phase === 'paused' && !options && <Pause game={game} onOptions={() => setOptions(true)} onLeave={game.onMission ? toReadyRoom : toTitle} />}

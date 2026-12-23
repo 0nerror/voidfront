@@ -4,16 +4,22 @@ import type { MissionDef } from '@/data/story';
 /** The sector from above: what is known before launch. */
 export function TacticalMap({ mission }: { mission: MissionDef }) {
   const sector = sectors.get(mission.sector);
-  const r = sector.boundary;
+  // Close enough to see the detail, far enough to see everything known
+  const spots = [
+    mission.start.at,
+    ...mission.units.filter((u) => !u.when).flatMap((u) => (Array.isArray(u.at) ? [u.at] : [])),
+    ...mission.objectives.flatMap((o) => (o.kind === 'reach' && !o.when ? [o.at] : [])),
+  ];
+  const r = Math.min(sector.boundary, Math.max(1500, ...spots.flatMap((p) => [Math.abs(p[2]), Math.abs(p[0]) / 1.6])) * 1.18);
   const unit = r / 100;
   const known = mission.units.filter((u) => !u.when && Array.isArray(u.at));
   const goals = mission.objectives.filter((o) => o.kind === 'reach' && !o.optional && !o.when);
   const [sx, , sz] = mission.start.at;
   const yaw = (mission.start.yawDeg * Math.PI) / 180;
   return (
-    <svg className="map" viewBox={`${-r * 1.9} ${-r * 1.04} ${r * 3.8} ${r * 2.08}`} role="img" aria-label="Sector map">
-      {[1, 0.66, 0.33].map((k) => (
-        <circle key={k} r={r * k} className="ring" strokeWidth={unit * 0.8} />
+    <svg className="map" viewBox={`${-r * 1.9} ${-r} ${r * 3.8} ${r * 2}`} role="img" aria-label="Sector map">
+      {[1000, 2000, 3000, 4000].map((k) => (
+        <circle key={k} r={k} className="ring" strokeWidth={unit * 0.8} />
       ))}
       {sector.belts.map((b, i) => (
         <circle key={i} cx={b.center[0]} cy={b.center[2]} r={(b.inner + b.outer) / 2} className="belt" strokeWidth={Math.max(unit * 4, b.outer - b.inner)} />

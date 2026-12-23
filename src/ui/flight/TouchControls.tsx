@@ -5,6 +5,7 @@ import type { FlightGame } from '@/game/flight/FlightGame';
 /** Shown on touch screens only, by CSS. Dragging anywhere else on the view steers. */
 export function TouchControls({ game }: { game: FlightGame }) {
   const [lever, setLever] = useState(() => game.input.lever);
+  const [orders, setOrders] = useState(false);
   const hold = (action: Action) => ({
     onPointerDown: () => game.input.setVirtual(action, true),
     onPointerUp: () => game.input.setVirtual(action, false),
@@ -40,7 +41,22 @@ export function TouchControls({ game }: { game: FlightGame }) {
         <button {...hold('glide')}>Glide</button>
         <button {...hold('targetNext')}>Target</button>
         <button {...hold('cycleSecondary')}>Type</button>
+        {game.onMission && (
+          <button aria-expanded={orders} onClick={() => setOrders(!orders)}>
+            Wing
+          </button>
+        )}
       </div>
+      {orders && (
+        <div className="touch-orders" onPointerUp={() => setOrders(false)}>
+          <button {...hold('orderAttack')}>Attack my target</button>
+          <button {...hold('orderDefend')}>Cover me</button>
+          <button {...hold('orderEngage')}>Fight at will</button>
+          <button {...hold('orderReport')}>Report</button>
+          <button {...hold('orderWithdraw')}>Go home</button>
+          <button {...hold('targetPart')}>Pick ship system</button>
+        </div>
+      )}
     </div>
   );
 }

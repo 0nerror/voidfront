@@ -153,7 +153,7 @@ export class FlightGame implements LoopClient, Disposable {
 
   resize(width: number, height: number, dpr: number): void {
     // Menus sit on the left of a wide screen and the bottom of a tall one, so show ships in what is left
-    this.aside.set(width > height * 1.15 ? 0.2 : 0, width > height * 1.15 ? 0 : -0.16);
+    this.aside.set(width > height * 1.15 ? 0.36 : 0, width > height * 1.15 ? 0 : -0.16);
     this.stage.resize(width, height, dpr);
   }
 
