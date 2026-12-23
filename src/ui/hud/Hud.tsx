@@ -257,9 +257,9 @@ function createPainter(root: HTMLElement): (hud: HudFrame) => void {
     const missile = hud.missiles.incoming > 0 && hud.alive;
     text(
       el.alert,
-      missile ? `Missile, ${Math.round(hud.missiles.nearest / 10) * 10} m` : hud.outOfBounds ? 'Leaving the sector. Turn back.' : hud.disrupted ? 'Systems down' : hud.gliding ? 'Gliding' : '',
+      hud.adrift ? 'Mouse outside the view. Click here to steer.' : missile ? `Missile, ${Math.round(hud.missiles.nearest / 10) * 10} m` : hud.outOfBounds ? 'Leaving the sector. Turn back.' : hud.disrupted ? 'Systems down' : hud.gliding ? 'Gliding' : '',
     );
-    el.alert.classList.toggle('danger', missile || hud.outOfBounds || hud.disrupted);
+    el.alert.classList.toggle('danger', hud.adrift || missile || hud.outOfBounds || hud.disrupted);
   };
 }
 

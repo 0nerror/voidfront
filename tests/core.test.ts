@@ -10,6 +10,23 @@ import { CameraRig } from '@/game/rendering/camera/CameraRig';
 const client = () => ({ fixedUpdate: vi.fn(), render: vi.fn() });
 
 describe('GameLoop', () => {
+  it('carries on after a frame that failed', () => {
+    let next: ((now: number) => void) | null = null;
+    vi.stubGlobal('requestAnimationFrame', (fn: (now: number) => void) => ((next = fn), 1));
+    let frames = 0;
+    const loop = new GameLoop({
+      fixedUpdate: () => undefined,
+      render: () => {
+        if (++frames === 1) throw new Error('bad frame');
+      },
+    });
+    loop.start();
+    expect(() => next!(0)).toThrow('bad frame');
+    next!(16);
+    expect(frames).toBe(2);
+    vi.unstubAllGlobals();
+  });
+
   it('runs the same number of steps whatever the frame rate', () => {
     for (const fps of [24, 30, 60, 144, 240]) {
       const c = client();

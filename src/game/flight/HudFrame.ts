@@ -57,6 +57,8 @@ export interface HudFrame {
   goals: number;
   mission: boolean;
   disrupted: boolean;
+  /** The mouse was steering and has left the view. */
+  adrift: boolean;
   /** Only the first `blips` are live. */
   contacts: HudContact[];
   blips: number;
@@ -81,7 +83,7 @@ export const createHudFrame = (): HudFrame => ({
   others: Array.from({ length: MAX_BRACKETS }, mark), brackets: 0,
   friends: Array.from({ length: MAX_FRIENDS }, () => ({ mark: mark(), name: '' })), allies: 0,
   objectives: Array.from({ length: MAX_GOALS }, () => ({ text: '', detail: '', state: 'active' as const, optional: false })), goals: 0,
-  mission: false, disrupted: false,
+  mission: false, disrupted: false, adrift: false,
   contacts: Array.from({ length: MAX_CONTACTS }, () => ({ x: 0, y: 0, kind: 'hostile' as ContactKind })), blips: 0,
   missiles: { incoming: 0, nearest: 0 },
   arms: { energy: 1, name: '', ammo: 0, seeking: false, decoys: 0 },

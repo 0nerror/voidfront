@@ -1,7 +1,7 @@
 /** Every playthrough at once, each in its own browser. Prints what went wrong; fails if anything did. */
 import { spawn } from 'node:child_process';
 
-const runs = ['flight', 'fight', 'career'].map(
+const runs = ['flight', 'fight', 'career', 'steering'].map(
   (name) =>
     new Promise((done) => {
       let out = '';

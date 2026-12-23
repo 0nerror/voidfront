@@ -48,6 +48,7 @@ export class HudWriter {
     hud.stick.x = input.stick.x;
     hud.stick.y = input.stick.y;
     hud.stick.shown = input.showsStick;
+    hud.adrift = input.adrift && player.alive;
 
     this.range = damp(this.range, target ? clamp(target.flight.position.distanceTo(position), NEAR, FAR) : FAR, 8, dt);
     projectMark(flight.getForward(v).multiplyScalar(this.range).add(position), camera, hud.nose);

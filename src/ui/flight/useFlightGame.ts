@@ -47,6 +47,7 @@ export function useFlightGame(canvasRef: RefObject<HTMLCanvasElement | null>): F
           },
           onLine: (line) => useFlight.setState({ line }),
           onRecite: (reading) => useFlight.setState({ reading }),
+          onTrouble: fail,
           onStats: (stats) => useFlight.setState({ stats }),
         },
         capture ? { adaptive: false, nebulaSize: Number(params.get('nebula') ?? 768) } : {},

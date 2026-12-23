@@ -206,6 +206,10 @@ replaced with stock parts. A question left open when the page was closed is aske
 **The bundle is four chunks** (three, libraries, content, game), so an update to the game does not
 make a returning player download the libraries again.
 
+**The mouse is taken at the click that launches**, not when the mission is ready: browsers grant capture only within about five
+seconds of a click, and loading can take longer. `InputManager.reserve` holds it through loading. Refused, the cursor steers
+instead, and the HUD says when it has left the view. `scripts/smoke-steering.mjs` covers every way control has been lost.
+
 ## Audio
 
 Version 1.1 replaced the whole sound system. The old one could not be mixed louder into something good: each sound

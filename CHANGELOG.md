@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.1: Keeping hold of the controls
+
+### Fixed
+- Steering could stop working in the middle of a mission. Since 1.1.0 a mission could take longer to load than a browser
+  remembers a click, so it refused to hand over the mouse, and steering died when the cursor left the game. The mouse
+  is now taken at the click, and a later click or key press takes it back if it is lost.
+- A cursor that leaves the view while steering now says so.
+- A fault in the sound, or one bad frame, no longer stops the game.
+- On touch screens, a finger the browser lost track of no longer blocks steering.
+- A crashed graphics driver is explained instead of leaving a frozen picture.
+
 ## 1.1.0: Sound
 
 ### Added

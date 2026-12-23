@@ -6,7 +6,7 @@ await mkdir('captures', { recursive: true });
 // Small: software GL is slow
 const { page, problems, close } = await openGame({ width: Number(process.env.WIDTH ?? 480), height: Number(process.env.HEIGHT ?? 300), query: 'capture&nebula=128' });
 page.setDefaultTimeout(20000);
-export { page };
+export { page, problems };
 export const check = (ok, label) => {
   console.log(ok ? 'ok  ' : 'FAIL', label);
   if (!ok) problems.push(label);

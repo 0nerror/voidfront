@@ -25,6 +25,8 @@ const MOUSE_THROW = 250;
 /** Browsers sometimes report one huge jump while captured; no hand moves this far in one event. */
 const MOUSE_SPIKE = 160;
 const TOUCH_THROW = 74;
+/** After this many refusals in a row, stop asking for the mouse at every key press. */
+const MOST_REFUSALS = 4;
 
 /**
  * Turns keyboard, mouse, gamepad and touch into PilotControls. The mouse is a virtual
@@ -39,6 +41,10 @@ export class InputManager implements Disposable {
   private flying = false;
   private touch: { id: number; x: number; y: number } | null = null;
   private mouseSteers = false;
+  /** Holding the mouse for a flight that is still loading. */
+  private reserved = false;
+  private refusals = 0;
+  private strayed = false;
   private readonly held = new Set<string>();
   private readonly virtual = new Set<Action>();
   private pad: PadSnapshot | null = null;
@@ -67,11 +73,21 @@ export class InputManager implements Disposable {
     on('pointerup', this.touchEnd);
     on('pointercancel', this.touchEnd);
     surface.addEventListener('pointerdown', this.touchStart, { signal: this.abort.signal });
-    document.addEventListener('mouseleave', () => !this.captured && this.centre(), { signal: this.abort.signal });
+    document.addEventListener(
+      'mouseleave',
+      () => {
+        if (this.captured) return;
+        const steering = this.flying && this.mouseSteers;
+        this.centre();
+        this.strayed = steering;
+      },
+      { signal: this.abort.signal },
+    );
     document.addEventListener(
       'pointerlockchange',
       () => {
         this.centre();
+        if (this.captured) this.refusals = 0;
         if (!this.captured && this.flying) this.interrupt();
       },
       { signal: this.abort.signal },
@@ -91,11 +107,33 @@ export class InputManager implements Disposable {
     return this.mouseSteers || this.touch !== null;
   }
 
+  /** The cursor was steering and has left the view, so the mouse does nothing until it comes back. */
+  get adrift(): boolean {
+    return this.strayed;
+  }
+
   setFlying(flying: boolean): void {
     this.flying = flying;
     this.release();
-    if (flying) this.capture();
-    else if (this.captured) document.exitPointerLock();
+    if (flying) {
+      this.reserved = false;
+      this.capture();
+    } else if (this.captured && !this.reserved) document.exitPointerLock();
+  }
+
+  /**
+   * Take the mouse now for a flight that starts once it has loaded. Browsers grant it only within
+   * a few seconds of a click, and loading can take longer than that.
+   */
+  reserve(): void {
+    this.reserved = true;
+    this.capture();
+  }
+
+  /** The flight is not going to happen after all. */
+  unreserve(): void {
+    this.reserved = false;
+    if (this.captured && !this.flying) document.exitPointerLock();
   }
 
   /** On-screen buttons press actions directly. */
@@ -135,8 +173,10 @@ export class InputManager implements Disposable {
     }
     const s = shapeStick(this.stick.x, this.stick.y);
     const invert = this.settings.invertPitch ? -1 : 1;
-    out.pitch = clamp(v('pitchUp') - v('pitchDown') + s.y, -1, 1) * invert;
-    out.yaw = clamp(v('yawRight') - v('yawLeft') + s.x, -1, 1);
+    const [climb, turn] = [v('pitchUp') - v('pitchDown'), v('yawRight') - v('yawLeft')];
+    if (climb !== 0 || turn !== 0) this.strayed = false; // flying without the mouse, so it is not missed
+    out.pitch = clamp(climb + s.y, -1, 1) * invert;
+    out.yaw = clamp(turn + s.x, -1, 1);
     out.roll = clamp(v('rollRight') - v('rollLeft'), -1, 1);
     this.lever = clamp(this.lever + (v('throttleUp') - v('throttleDown')) * LEVER_RATE * dt, 0, 1);
     out.throttle = this.lever;
@@ -160,10 +200,10 @@ export class InputManager implements Disposable {
 
   private capture(): void {
     if (this.captured || matchMedia('(pointer: coarse)').matches) return;
-    // Rejection is normal in embedded pages and just after Escape; cursor steering takes over
+    // Rejection is normal in embedded pages and just after Escape; cursor steering takes over until a click or key can ask again
     try {
       const request = this.surface.requestPointerLock() as Promise<void> | undefined;
-      request?.catch(() => undefined);
+      request?.catch(() => this.refusals++);
     } catch {
       return;
     }
@@ -197,7 +237,7 @@ export class InputManager implements Disposable {
 
   private centre(): void {
     this.stick.x = this.stick.y = 0;
-    this.mouseSteers = false;
+    this.mouseSteers = this.strayed = false;
   }
 
   private readonly keyDown = (e: KeyboardEvent): void => {
@@ -210,6 +250,7 @@ export class InputManager implements Disposable {
     if (this.flying && ACTIONS.some((a) => this.settings.bindings[a].includes(e.code))) e.preventDefault();
     this.held.add(e.code);
     this.press(e.code);
+    if (this.flying && !this.captured && e.code !== 'Escape' && this.refusals < MOST_REFUSALS) this.capture();
   };
 
   private readonly mouseDown = (e: MouseEvent): void => {
@@ -237,11 +278,13 @@ export class InputManager implements Disposable {
       stick.y = -(e.clientY - top - height / 2) / reach;
     }
     this.mouseSteers = true;
+    this.strayed = false;
     this.limit();
   };
 
   private readonly touchStart = (e: PointerEvent): void => {
-    if (e.pointerType === 'mouse' || !this.flying || this.touch) return;
+    // A primary touch means no other finger is down, so an older one still on record was lost
+    if (e.pointerType === 'mouse' || !this.flying || (this.touch && !e.isPrimary)) return;
     this.touch = { id: e.pointerId, x: e.clientX, y: e.clientY };
   };
 

@@ -70,7 +70,8 @@ export class GameLoop {
     if (!this.running) return;
     const elapsed = this.last < 0 ? this.step : (now - this.last) / 1000;
     this.last = now;
-    this.advance(elapsed);
+    // Booked first: one bad frame must not be the last one
     this.handle = requestAnimationFrame(this.frame);
+    this.advance(elapsed);
   };
 }

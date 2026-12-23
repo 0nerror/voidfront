@@ -75,6 +75,8 @@ export interface FlightHooks {
   /** Which line of a briefing or debrief is being read aloud. */
   onRecite(text: string | null): void;
   onStats(stats: StageStats): void;
+  /** Something the player has to know, that only reloading the page will mend. */
+  onTrouble(message: string): void;
 }
 
 const ORDERS: Partial<Record<Action, WingOrder>> = {
@@ -110,6 +112,8 @@ export class FlightGame implements LoopClient, Disposable {
   private opening = 0;
   /** Raised by every change of place, so a slow load that has been overtaken gives up. */
   private ticket = 0;
+  private readonly soundFaults = new Set<string>();
+  private readonly abort = new AbortController();
 
   constructor(
     canvas: HTMLCanvasElement,
@@ -125,6 +129,15 @@ export class FlightGame implements LoopClient, Disposable {
     this.stage = new SpaceStage(canvas, options);
     this.input = new InputManager(canvas, settings, { onAction: (a) => this.act(a), onInterrupted: () => this.pause() });
     this.loop = new GameLoop(this);
+    canvas.addEventListener(
+      'webglcontextlost',
+      () => {
+        this.pause();
+        this.loop.stop();
+        hooks.onTrouble('The graphics driver stopped. Reload the page to carry on. Your career is saved.');
+      },
+      { signal: this.abort.signal },
+    );
     this.audio.comms.onLine = (line) => hooks.onLine(line);
     this.audio.comms.onRecite = (text) => hooks.onRecite(text);
   }
@@ -169,7 +182,14 @@ export class FlightGame implements LoopClient, Disposable {
   /** Load a sortie and take the controls. */
   async launch(sortie: Sortie): Promise<void> {
     this.audio.unlock();
-    if (await this.build(sortie)) this.fly();
+    this.input.reserve();
+    let ready = false;
+    try {
+      ready = await this.build(sortie);
+    } finally {
+      if (!ready) this.input.unreserve();
+    }
+    if (ready) this.fly();
   }
 
   /** Take the controls at the start of the sortie already loaded. */
@@ -279,12 +299,12 @@ export class FlightGame implements LoopClient, Disposable {
     if (this.phase === 'loading') return;
     if (this.phase === 'hangar') {
       this.drawHangar(frameDt);
-      this.audio.idle(frameDt);
+      this.sound(() => this.audio.idle(frameDt));
     } else {
       if (!this.scripted) this.input.poll();
       this.draw(alpha, frameDt);
       const { rig } = this.stage;
-      this.audio.update(frameDt, this.sim, rig.camera.position, rig.camera.quaternion);
+      this.sound(() => this.audio.update(frameDt, this.sim, rig.camera.position, rig.camera.quaternion));
       if (this.playing) {
         this.writer.write(this.scene, this.input, rig.camera, frameDt, this.phase === 'flying' ? alpha * this.loop.step : 0);
         this.onFrame?.(this.hud);
@@ -296,6 +316,7 @@ export class FlightGame implements LoopClient, Disposable {
 
   dispose(): void {
     this.ticket++;
+    this.abort.abort();
     this.loop.stop();
     this.input.dispose();
     this.audio.dispose();
@@ -306,6 +327,18 @@ export class FlightGame implements LoopClient, Disposable {
   }
 
   // -------------------------------------------------------------------- private
+
+  /** Sound may fail without taking the ship with it. Each fault is reported once. */
+  private sound(work: () => void): void {
+    try {
+      work();
+    } catch (e) {
+      const fault = String(e);
+      if (this.soundFaults.has(fault)) return;
+      this.soundFaults.add(fault);
+      console.error('Sound:', e);
+    }
+  }
 
   /** In the pilot's seat, whether or not time is moving. */
   private get playing(): boolean {
@@ -448,7 +481,7 @@ export class FlightGame implements LoopClient, Disposable {
       }
       return;
     }
-    this.audio.react(event, sim);
+    this.sound(() => this.audio.react(event, sim));
     this.writer.note(event, this.scene);
     switch (event.type) {
       case 'finish':
