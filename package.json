@@ -2,6 +2,7 @@
   "name": "voidfront",
   "private": true,
   "version": "1.2.0",
+  "license": "SEE LICENSE IN LICENSE.txt",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -18,7 +19,8 @@
     "leaks": "node scripts/leakcheck.mjs",
     "audio": "node scripts/audio.mjs",
     "audio:game": "node scripts/audio-game.mjs",
-    "cost": "node scripts/cost.mjs"
+    "cost": "node scripts/cost.mjs",
+    "deploy": "node scripts/deploy.mjs"
   },
   "dependencies": {
     "@fontsource/saira-condensed": "^5.3.1",

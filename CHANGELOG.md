@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- A public page at <https://0nerror.github.io/voidfront/>, and a license.
+
 ## 1.2.0: Voices
 
 ### Changed

@@ -293,6 +293,12 @@ every volume and a meter for each bus. `npm run audio` works the same bench.
   - Empties: `hp_gun_<id>` (also `missile`, `turret`, `torpedo`) aimed down local -Z, `engine_<n>`
     with scale.x as nozzle size, and `cockpit` at the pilot's eye.
 
+## The public page
+
+<https://0nerror.github.io/voidfront/> is GitHub Pages serving the `gh-pages` branch, which holds only the built game.
+Pushing to `main` does not change it: run `npm run deploy` once the work is committed. `public/preview.jpg` is the picture
+on the home page and in shared links. After adding a library or font, add its licence to `THIRD-PARTY.txt`.
+
 ## Known limits
 
 - Frame rate has only been observed under software rendering, which says nothing about real hardware.

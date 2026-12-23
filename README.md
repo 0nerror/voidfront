@@ -1,5 +1,7 @@
 # Voidfront: The Shattered Gate
 
+**[▶ Play Voidfront free in your browser](https://0nerror.github.io/voidfront/)**
+
 A 3D space combat game drawn like an inked comic book, built with TypeScript, Three.js and React.
 Four campaigns of six missions, one for each side of a war over a broken gate, with a squadron that remembers
 what you did and six ways for it to end. Buy ships, fit them out, give your wing orders, and take warships apart
@@ -38,3 +40,9 @@ in the game on demand.
 - [GAME_DESIGN.md](GAME_DESIGN.md): design notes. **Contains story spoilers.**
 - [CHANGELOG.md](CHANGELOG.md)
 - [Sound credits](tools/audio/SOURCES.md): recordings are public domain; the ship's voice is synthetic
+
+## License
+
+Free to play, use, copy, share and change, for anything noncommercial. **You may not sell the game or use it to make money.** If you share a copy, include the license or a link to it, and keep the copyright notice.
+
+Copyright 2026 0nerror. [PolyForm Noncommercial License 1.0.0](LICENSE.txt). Libraries, fonts and sound recordings are other people's work under [their own free licenses](THIRD-PARTY.txt), and are not covered by this license.
