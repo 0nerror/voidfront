@@ -1,0 +1,392 @@
+{
+  "id": "s4-the-open-hand",
+  "title": "The Open Hand",
+  "type": "rescue",
+  "act": 2,
+  "location": "Verdant Shoal",
+  "threat": 3,
+  "sector": "verdant-shoal",
+  "start": {
+    "at": [
+      -300,
+      60,
+      2000
+    ],
+    "yawDeg": 0
+  },
+  "after": [
+    "s3-thorns"
+  ],
+  "description": "A Commonwealth survey ship went too close to a piece of the Gate, and the machines cut it open. Its crew are in the Shoal in escape pods. They are also at war with you.",
+  "briefing": [
+    {
+      "who": "nacre",
+      "text": "Commonwealth surveyors. They have been feeding refined Aetherium to a piece of the Gate, to see what it does."
+    },
+    {
+      "who": "orrin",
+      "text": "What does it do?"
+    },
+    {
+      "who": "nacre",
+      "text": "It ate it. Then it grew. Then it ate their ship."
+    },
+    {
+      "who": "aluen",
+      "text": "There are people out there running out of air. We will discuss whose people another time."
+    }
+  ],
+  "advice": "Stay beside a pod to take it aboard. The machines will keep coming for as long as you are there.",
+  "units": [
+    {
+      "id": "wing",
+      "ship": "syl-thistle",
+      "count": 2,
+      "team": "friendly",
+      "at": {
+        "from": "player",
+        "distance": 60,
+        "bearingDeg": [
+          -90,
+          0
+        ]
+      },
+      "pilots": [
+        "ithil",
+        "kesh"
+      ],
+      "wing": true,
+      "order": {
+        "kind": "escort",
+        "units": [
+          "player"
+        ]
+      }
+    },
+    {
+      "id": "wreck",
+      "ship": "obj-wreck",
+      "team": "neutral",
+      "at": [
+        100,
+        -20,
+        -600
+      ],
+      "name": "Survey ship",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "node",
+      "ship": "obj-node",
+      "team": "neutral",
+      "at": [
+        400,
+        60,
+        -1000
+      ],
+      "name": "The fed piece",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "pod-a",
+      "ship": "obj-pod",
+      "team": "neutral",
+      "at": [
+        -250,
+        60,
+        150
+      ],
+      "name": "Pod 1",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "pod-b",
+      "ship": "obj-pod",
+      "team": "neutral",
+      "at": [
+        -100,
+        -70,
+        -750
+      ],
+      "name": "Pod 2",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "pod-c",
+      "ship": "obj-pod",
+      "team": "neutral",
+      "at": [
+        650,
+        120,
+        -1300
+      ],
+      "name": "Pod 3",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "machines",
+      "ship": "anc-sentinel",
+      "count": 2,
+      "at": {
+        "from": "node",
+        "distance": 500,
+        "bearingDeg": [
+          20,
+          15
+        ]
+      },
+      "when": {
+        "near": {
+          "unit": "pod-a",
+          "range": 350
+        }
+      }
+    },
+    {
+      "id": "machines-b",
+      "ship": "anc-sentinel",
+      "count": 3,
+      "at": {
+        "from": "node",
+        "distance": 700,
+        "bearingDeg": [
+          -60,
+          15
+        ]
+      },
+      "when": {
+        "gone": "machines",
+        "delay": 7
+      }
+    },
+    {
+      "id": "rescuers",
+      "ship": "tcn-halberd",
+      "count": 2,
+      "team": "friendly",
+      "at": {
+        "from": "player",
+        "distance": 1800,
+        "bearingDeg": [
+          150,
+          5
+        ]
+      },
+      "when": {
+        "at": 60
+      },
+      "doctrine": "terran-wing",
+      "name": "Vigil"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "pods",
+      "kind": "scan",
+      "text": "Take the three pods aboard",
+      "units": [
+        "pod-a",
+        "pod-b",
+        "pod-c"
+      ],
+      "range": 75,
+      "seconds": 2,
+      "collect": true
+    },
+    {
+      "id": "node",
+      "kind": "scan",
+      "text": "Listen to the piece that was fed",
+      "units": [
+        "node"
+      ],
+      "range": 260,
+      "seconds": 6,
+      "optional": true
+    },
+    {
+      "id": "machines",
+      "kind": "destroy",
+      "text": "Destroy the machines",
+      "units": [
+        "machines",
+        "machines-b"
+      ],
+      "when": {
+        "arrived": "machines"
+      },
+      "optional": true
+    }
+  ],
+  "beats": [
+    {
+      "when": {
+        "at": 2
+      },
+      "say": [
+        {
+          "who": "kesh",
+          "text": "Little lights. Three of them. They are blinking a word."
+        },
+        {
+          "who": "nacre",
+          "text": "It says please."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "machines"
+      },
+      "say": [
+        {
+          "who": "ithil",
+          "text": "The machines have seen us."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "rescuers"
+      },
+      "say": [
+        {
+          "who": "okoro",
+          "text": "Sylari flight, this is Vigil. We came for our people. I see that you got here first. Truce?"
+        },
+        {
+          "who": "aluen",
+          "text": "Truce. Mind the thorns."
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "node"
+      },
+      "say": [
+        {
+          "who": "orrin",
+          "text": "It is healing. Not with raw crystal. Only with what has been refined. It cannot do that for itself. It needs hands. It called for hands."
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "pods"
+      },
+      "say": [
+        {
+          "who": "nacre",
+          "text": "That is all three. One of them is crying on my floor. I had forgotten that they do that."
+        }
+      ]
+    }
+  ],
+  "consequences": {
+    "flags": [],
+    "reputation": {
+      "sylari": 2,
+      "terran": 8
+    },
+    "trust": {
+      "ithil": 4,
+      "kesh": 4,
+      "nacre": 3
+    }
+  },
+  "bonus": {
+    "node": {
+      "flags": [
+        "evidence.hunger"
+      ],
+      "reputation": {},
+      "trust": {
+        "orrin": 8
+      }
+    }
+  },
+  "credits": 1000,
+  "won": [
+    {
+      "who": "nacre",
+      "text": "The surveyors have offered us their data in thanks. Their captain has also offered us a pie. I believe it is a figure of speech."
+    }
+  ],
+  "lost": [
+    {
+      "who": "aluen",
+      "text": "They have a little air left. So do we."
+    }
+  ],
+  "choice": {
+    "prompt": "The surveyors know where the Grove is now. They want to go home.",
+    "options": [
+      {
+        "id": "release",
+        "label": "Send them home with a gift of seeds",
+        "reply": [
+          {
+            "who": "kesh",
+            "text": "What if they tell?"
+          },
+          {
+            "who": "aluen",
+            "text": "Then they tell. An open hand cannot be half closed."
+          }
+        ],
+        "effects": {
+          "flags": [
+            "hand.open"
+          ],
+          "reputation": {
+            "terran": 22,
+            "sylari": -4
+          },
+          "trust": {
+            "kesh": 6,
+            "orrin": 6,
+            "nacre": -8
+          }
+        }
+      },
+      {
+        "id": "keep",
+        "label": "Keep them as guests until this is over",
+        "reply": [
+          {
+            "who": "nacre",
+            "text": "Comfortably. With coffee. But keep them."
+          },
+          {
+            "who": "orrin",
+            "text": "A guest who may not leave has another name."
+          }
+        ],
+        "effects": {
+          "flags": [
+            "hand.closed"
+          ],
+          "reputation": {
+            "terran": -10,
+            "sylari": 8
+          },
+          "trust": {
+            "nacre": 10,
+            "orrin": -8
+          }
+        }
+      }
+    ]
+  }
+}

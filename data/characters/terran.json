@@ -1,0 +1,137 @@
+[
+  {
+    "id": "vale",
+    "name": "Commander Idris Vale",
+    "callsign": "Anchor",
+    "faction": "terran",
+    "role": "commander",
+    "bio": "Commands Vigil Squadron from the carrier Meridian Ark. Vale was meant to be aboard the Cassander the day it was lost, and has never said why they were not.",
+    "portrait": {
+      "skin": "#8a5a3c",
+      "hair": "#2b2b33",
+      "style": "crop",
+      "eyes": "#5b3a1e",
+      "feature": "lines",
+      "jaw": 0.75,
+      "brow": 0.35
+    }
+  },
+  {
+    "id": "okoro",
+    "name": "Lieutenant Tomas Okoro",
+    "callsign": "Ferry",
+    "faction": "terran",
+    "role": "wingman",
+    "bio": "Twenty years of convoy work before the war made it dangerous. Okoro has brought every transport home since then, and keeps count.",
+    "portrait": {
+      "skin": "#5b3a29",
+      "hair": "#1c1a1e",
+      "style": "bald",
+      "eyes": "#3d2a1a",
+      "feature": "beard",
+      "jaw": 0.8,
+      "brow": 0.1
+    },
+    "barks": {
+      "kill": [
+        "That is one less to worry about.",
+        "Splash one. Stay sharp.",
+        "He will not be bothering the freighters."
+      ],
+      "hurt": [
+        "Taking hits. Nothing I have not had before.",
+        "I could use a hand over here."
+      ],
+      "ack": [
+        "Copy. On my way.",
+        "Understood.",
+        "Moving."
+      ],
+      "praise": [
+        "Clean work.",
+        "I saw that. Well flown.",
+        "You make this look like a day job."
+      ],
+      "lost": [
+        "I am going down. Bring them home for me.",
+        "That is my engine gone. Punching out."
+      ]
+    }
+  },
+  {
+    "id": "lindqvist",
+    "name": "Ensign Pia Lindqvist",
+    "callsign": "Skip",
+    "faction": "terran",
+    "role": "hotshot",
+    "bio": "Youngest pilot on the Ark and the fastest through the simulator. Lindqvist has not yet been frightened by anything, which frightens everyone else.",
+    "portrait": {
+      "skin": "#f0c8a8",
+      "hair": "#d9672b",
+      "style": "swept",
+      "eyes": "#2f8f5a",
+      "feature": "none",
+      "jaw": 0.3,
+      "brow": -0.35
+    },
+    "barks": {
+      "kill": [
+        "Ha! Did you see that?",
+        "Got one! Put it on my tab.",
+        "Next!"
+      ],
+      "hurt": [
+        "Ow. Okay. Ow.",
+        "Somebody get this one off me!"
+      ],
+      "ack": [
+        "On it!",
+        "Yes! Finally.",
+        "Going."
+      ],
+      "praise": [
+        "Show-off.",
+        "Okay, that was good.",
+        "Teach me that."
+      ],
+      "lost": [
+        "No, no, no. Ejecting!",
+        "Tell Ferry he was right about the left turn."
+      ]
+    }
+  },
+  {
+    "id": "halloran",
+    "name": "Dr. Wen Halloran",
+    "callsign": "Socket",
+    "faction": "terran",
+    "role": "specialist",
+    "bio": "Rebuilt the Ark’s sensor mast out of a crashed Sylari scout. Halloran thinks the Gate is a machine, and that machines can be asked what they are for.",
+    "portrait": {
+      "skin": "#e6b98c",
+      "hair": "#3b2f52",
+      "style": "bun",
+      "eyes": "#4a6fd8",
+      "feature": "goggles",
+      "jaw": 0.4,
+      "brow": -0.1
+    }
+  },
+  {
+    "id": "brandt",
+    "name": "Major Ilse Brandt",
+    "callsign": "Ledger",
+    "faction": "terran",
+    "role": "intelligence",
+    "bio": "Knows what is in every file on the Ark, including the ones that say there is no file. Brandt never lies, but does choose when to stop talking.",
+    "portrait": {
+      "skin": "#f3d9c6",
+      "hair": "#b9bcc8",
+      "style": "bun",
+      "eyes": "#7b8794",
+      "feature": "monocle",
+      "jaw": 0.45,
+      "brow": 0.25
+    }
+  }
+]

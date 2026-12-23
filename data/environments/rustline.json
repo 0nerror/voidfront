@@ -1,0 +1,110 @@
+{
+  "id": "rustline",
+  "name": "The Rustline",
+  "nebula": {
+    "seed": 58.6,
+    "void": "#120b07",
+    "deep": "#3b220f",
+    "body": "#8a4d1c",
+    "warm": "#e0832b",
+    "bright": "#ffe0a0",
+    "cool": "#3d6f86",
+    "coreDirection": [
+      -0.15,
+      0.3,
+      -0.95
+    ],
+    "density": 1.15
+  },
+  "stars": {
+    "count": 5000,
+    "heroCount": 44,
+    "seed": 2168
+  },
+  "sun": {
+    "color": "#ffedc8",
+    "halo": "#ffae4a",
+    "size": 6.2
+  },
+  "planets": [
+    {
+      "kind": "rock",
+      "position": [
+        -520,
+        -210,
+        -600
+      ],
+      "radius": 250,
+      "seed": 21.5,
+      "colors": [
+        "#3a2415",
+        "#7d4a24",
+        "#c98a4a",
+        "#f0d09a"
+      ],
+      "atmosphere": "#ffbe7a",
+      "ring": {
+        "inner": 1.2,
+        "outer": 2.4,
+        "colors": [
+          "#b98a58",
+          "#5a3f30"
+        ],
+        "tilt": [
+          -0.2,
+          0,
+          0.22
+        ]
+      }
+    },
+    {
+      "kind": "rock",
+      "position": [
+        430,
+        310,
+        -560
+      ],
+      "radius": 40,
+      "seed": 2.2,
+      "colors": [
+        "#40505a",
+        "#7b8f96",
+        "#b8c2bc",
+        "#e6e2cf"
+      ],
+      "atmosphere": "#a9c4cc"
+    }
+  ],
+  "gate": {
+    "position": [
+      260,
+      -60,
+      -730
+    ],
+    "radius": 26,
+    "rotation": [
+      0.5,
+      0.1,
+      0.3
+    ]
+  },
+  "asteroids": {
+    "count": 200,
+    "seed": 644,
+    "inner": 70,
+    "outer": 1500,
+    "minSize": 1.5,
+    "maxSize": 52,
+    "thickness": 200,
+    "rock": {
+      "base": "#a07a58",
+      "vein": "#ffd35a",
+      "shadowTint": "#33183a",
+      "lightTint": "#fff0c8"
+    }
+  },
+  "dust": {
+    "count": 420,
+    "radius": 110
+  }
+}

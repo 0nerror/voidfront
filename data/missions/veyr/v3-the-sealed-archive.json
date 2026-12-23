@@ -1,0 +1,396 @@
+{
+  "id": "v3-the-sealed-archive",
+  "title": "The Sealed Archive",
+  "type": "rescue",
+  "act": 2,
+  "location": "The Rust Maze",
+  "threat": 2,
+  "sector": "rust-maze",
+  "start": {
+    "at": [
+      0,
+      80,
+      2100
+    ],
+    "yawDeg": 0
+  },
+  "after": [
+    "v2-hammer-the-anvil"
+  ],
+  "description": "An Archive courier was lost in the Rust Maze with six scholars and a sealed case. The scholars are in escape pods. The Kharad are in the area. The Archive has asked only about the case.",
+  "briefing": [
+    {
+      "who": "roe",
+      "text": "The case must not be opened. The scholars should also be recovered, if convenient."
+    },
+    {
+      "who": "thessal",
+      "text": "The scholars will be recovered. The case, if convenient."
+    },
+    {
+      "who": "roe",
+      "text": "I did not hear that, Legate."
+    },
+    {
+      "who": "maro",
+      "text": "He heard it."
+    }
+  ],
+  "advice": "Fly close to a pod and stay beside it to take it aboard. Salvagers will be after them too.",
+  "units": [
+    {
+      "id": "wing",
+      "ship": "vdm-falx",
+      "count": 2,
+      "team": "friendly",
+      "at": {
+        "from": "player",
+        "distance": 60,
+        "bearingDeg": [
+          -90,
+          0
+        ]
+      },
+      "pilots": [
+        "maro",
+        "cinna"
+      ],
+      "wing": true,
+      "order": {
+        "kind": "escort",
+        "units": [
+          "player"
+        ]
+      }
+    },
+    {
+      "id": "wreck",
+      "ship": "obj-wreck",
+      "team": "neutral",
+      "at": [
+        -150,
+        -30,
+        -700
+      ],
+      "name": "Courier wreck",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "pod-a",
+      "ship": "obj-pod",
+      "team": "neutral",
+      "at": [
+        -350,
+        60,
+        -100
+      ],
+      "name": "Pod 1",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "pod-b",
+      "ship": "obj-pod",
+      "team": "neutral",
+      "at": [
+        300,
+        -40,
+        -850
+      ],
+      "name": "Pod 2",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "pod-c",
+      "ship": "obj-pod",
+      "team": "neutral",
+      "at": [
+        -900,
+        90,
+        -1300
+      ],
+      "name": "Pod 3",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "case",
+      "ship": "obj-core",
+      "team": "neutral",
+      "at": [
+        -120,
+        70,
+        -640
+      ],
+      "name": "Sealed case",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "jackals",
+      "ship": "khx-jackal",
+      "count": 1,
+      "at": {
+        "from": "player",
+        "distance": 1500,
+        "bearingDeg": [
+          40,
+          10
+        ]
+      },
+      "when": {
+        "near": {
+          "unit": "pod-a",
+          "range": 500
+        }
+      }
+    },
+    {
+      "id": "magpies",
+      "ship": "khx-magpie",
+      "count": 2,
+      "at": {
+        "from": "player",
+        "distance": 1600,
+        "bearingDeg": [
+          -60,
+          5
+        ]
+      },
+      "when": {
+        "gone": "jackals",
+        "delay": 6
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "pods",
+      "kind": "scan",
+      "text": "Take the three pods aboard",
+      "units": [
+        "pod-a",
+        "pod-b",
+        "pod-c"
+      ],
+      "range": 75,
+      "seconds": 2,
+      "collect": true
+    },
+    {
+      "id": "case",
+      "kind": "scan",
+      "text": "Recover the sealed case",
+      "units": [
+        "case"
+      ],
+      "range": 75,
+      "seconds": 2.5,
+      "collect": true
+    },
+    {
+      "id": "salvagers",
+      "kind": "destroy",
+      "text": "Drive off the salvagers",
+      "units": [
+        "jackals",
+        "magpies"
+      ],
+      "when": {
+        "arrived": "jackals"
+      },
+      "optional": true
+    }
+  ],
+  "beats": [
+    {
+      "when": {
+        "at": 2
+      },
+      "say": [
+        {
+          "who": "cinna",
+          "text": "How does anybody live in this?"
+        },
+        {
+          "who": "maro",
+          "text": "Carefully, and at a profit."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "jackals"
+      },
+      "say": [
+        {
+          "who": "varga",
+          "text": "Finders keepers, tin soldiers!"
+        },
+        {
+          "who": "maro",
+          "text": "Salvagers. See them off."
+        }
+      ]
+    },
+    {
+      "when": {
+        "near": {
+          "unit": "pod-b",
+          "range": 200
+        }
+      },
+      "say": [
+        {
+          "who": "thessal",
+          "text": "Pod two is sending. They say they have read it. They say we have to read it."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "magpies"
+      },
+      "say": [
+        {
+          "who": "cinna",
+          "text": "More of them. These ones are fast."
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "case"
+      },
+      "say": [
+        {
+          "who": "roe",
+          "text": "You have the case. Do not open it."
+        },
+        {
+          "who": "adrast",
+          "text": "It is already open. The lock was burned through from inside."
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "pods"
+      },
+      "say": [
+        {
+          "who": "maro",
+          "text": "That is all of them. Six souls. Take them home."
+        }
+      ]
+    }
+  ],
+  "consequences": {
+    "flags": [
+      "evidence.archive"
+    ],
+    "reputation": {
+      "veyr": 4
+    },
+    "trust": {
+      "maro": 5,
+      "adrast": 6,
+      "thessal": 5
+    }
+  },
+  "bonus": {
+    "salvagers": {
+      "flags": [],
+      "reputation": {
+        "kharad": -6
+      },
+      "trust": {
+        "cinna": 4
+      }
+    }
+  },
+  "credits": 900,
+  "won": [
+    {
+      "who": "adrast",
+      "text": "It is a record of the First Closing. We did not build the line, Legate. We inherited it. Somebody set our grandparents to guard a door, and told them it was a border."
+    },
+    {
+      "who": "roe",
+      "text": "I am required to burn that. I find that I have mislaid my matches."
+    }
+  ],
+  "lost": [
+    {
+      "who": "thessal",
+      "text": "Six people are still out there. So the answer is again."
+    }
+  ],
+  "choice": {
+    "prompt": "The Archive will ask what was in the case.",
+    "options": [
+      {
+        "id": "report",
+        "label": "Report it as sealed and send it up",
+        "reply": [
+          {
+            "who": "roe",
+            "text": "Correct, and safe. I will remember that you were both."
+          },
+          {
+            "who": "maro",
+            "text": "Three hundred years of people being correct and safe."
+          }
+        ],
+        "effects": {
+          "flags": [
+            "archive.obeyed"
+          ],
+          "reputation": {
+            "veyr": 8
+          },
+          "trust": {
+            "roe": 10,
+            "maro": -8,
+            "adrast": -6
+          }
+        }
+      },
+      {
+        "id": "read",
+        "label": "Read it aloud to the whole Cohort",
+        "reply": [
+          {
+            "who": "cinna",
+            "text": "A door. We are guarding a door. My brother died for a door."
+          },
+          {
+            "who": "thessal",
+            "text": "Your brother died so that it stayed shut. Now you know what that was worth. I wish I had."
+          }
+        ],
+        "effects": {
+          "flags": [
+            "archive.read"
+          ],
+          "reputation": {
+            "veyr": -6
+          },
+          "trust": {
+            "cinna": 10,
+            "maro": 12,
+            "thessal": 8,
+            "roe": -4
+          }
+        }
+      }
+    ]
+  }
+}

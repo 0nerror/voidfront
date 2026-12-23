@@ -1,0 +1,51 @@
+{
+  "id": "kharad",
+  "title": "What the Dead Owe",
+  "pages": [
+    "The Bazaar drops anchor at the foot of the Gate, and for the first time in ninety years it does not pick it up again.",
+    "A crew is taken on. The pay is poor, the hours are endless, and there is a list of people waiting to join that is as long as the market deck.",
+    "They sing the whole verse now, all of it, at the start of every shift. It is a list of directions. The last line is new. It says: we are here."
+  ],
+  "epilogues": [
+    {
+      "requires": {
+        "flags": [
+          "verse.sung"
+        ]
+      },
+      "text": "Ninepence’s family name is cut into the ring beside the old one. She is asked if she would like it larger. She says that it should be the same size."
+    },
+    {
+      "requires": {
+        "flags": [
+          "verse.sold"
+        ]
+      },
+      "text": "The three old wrecks are in a Dominion museum. There is a plan to steal them back. There is a queue for that as well."
+    },
+    {
+      "requires": {
+        "flags": [
+          "road.open"
+        ]
+      },
+      "text": "The road to the Gate stays free. Mother Tarrow has had the toll booth made into a very profitable tea shop."
+    },
+    {
+      "requires": {
+        "flags": [
+          "road.toll"
+        ]
+      },
+      "text": "Everybody pays the toll. It goes into a jar marked For The Door. To general astonishment, that is where it is spent."
+    },
+    {
+      "requires": {
+        "flags": [
+          "lost.osk"
+        ]
+      },
+      "text": "His boots are on a shelf behind the bar. They are not for sale. People have asked."
+    }
+  ]
+}

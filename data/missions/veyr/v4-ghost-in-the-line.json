@@ -1,0 +1,328 @@
+{
+  "id": "v4-ghost-in-the-line",
+  "title": "Ghost in the Line",
+  "type": "search-and-destroy",
+  "act": 2,
+  "location": "The Ember line",
+  "threat": 3,
+  "sector": "ember-line",
+  "start": {
+    "at": [
+      -300,
+      40,
+      1700
+    ],
+    "yawDeg": 0
+  },
+  "after": [
+    "v3-the-sealed-archive"
+  ],
+  "description": "Somebody is blinding the relays one at a time. No ship has been seen. Tesh says that a ship you cannot see is only a ship you have not bumped into.",
+  "briefing": [
+    {
+      "who": "adrast",
+      "text": "Two Sylari jammers, by the taste of it. They sing at the relays until the relays fall asleep."
+    },
+    {
+      "who": "cinna",
+      "text": "How do we find something that is not on the radar?"
+    },
+    {
+      "who": "maro",
+      "text": "You fly at the place where the radar is worst."
+    },
+    {
+      "who": "thessal",
+      "text": "Hunt them down. They will have friends."
+    }
+  ],
+  "advice": "Jammers do not show on radar until you are close. Follow the waypoints. A better radar helps.",
+  "units": [
+    {
+      "id": "wing",
+      "ship": "vdm-falx",
+      "count": 2,
+      "team": "friendly",
+      "at": {
+        "from": "player",
+        "distance": 60,
+        "bearingDeg": [
+          -90,
+          0
+        ]
+      },
+      "pilots": [
+        "maro",
+        "cinna"
+      ],
+      "wing": true,
+      "order": {
+        "kind": "escort",
+        "units": [
+          "player"
+        ]
+      }
+    },
+    {
+      "id": "relay-a",
+      "ship": "obj-veyr-relay",
+      "team": "friendly",
+      "at": [
+        -1300,
+        30,
+        -300
+      ],
+      "name": "North relay",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "relay-b",
+      "ship": "obj-veyr-relay",
+      "team": "friendly",
+      "at": [
+        1300,
+        -40,
+        -1500
+      ],
+      "name": "South relay",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "ghost-a",
+      "ship": "syl-veil",
+      "at": [
+        -1500,
+        160,
+        -700
+      ],
+      "yawDeg": 90,
+      "order": {
+        "kind": "hold",
+        "at": [
+          -1400,
+          160,
+          -600
+        ]
+      }
+    },
+    {
+      "id": "guard-a",
+      "ship": "syl-wisp",
+      "count": 1,
+      "at": {
+        "from": "ghost-a",
+        "distance": 500,
+        "bearingDeg": [
+          120,
+          10
+        ]
+      },
+      "when": {
+        "near": {
+          "unit": "ghost-a",
+          "range": 1000
+        }
+      }
+    },
+    {
+      "id": "ghost-b",
+      "ship": "syl-veil",
+      "at": [
+        1500,
+        120,
+        -1900
+      ],
+      "yawDeg": 0,
+      "order": {
+        "kind": "hold",
+        "at": [
+          1450,
+          120,
+          -1850
+        ]
+      }
+    },
+    {
+      "id": "guard-b",
+      "ship": "syl-wisp",
+      "count": 1,
+      "at": {
+        "from": "ghost-b",
+        "distance": 600,
+        "bearingDeg": [
+          60,
+          10
+        ]
+      },
+      "when": {
+        "near": {
+          "unit": "ghost-b",
+          "range": 1100
+        }
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "search-a",
+      "kind": "reach",
+      "text": "Search near the north relay",
+      "at": [
+        -1400,
+        120,
+        -450
+      ],
+      "radius": 520
+    },
+    {
+      "id": "ghost-a",
+      "kind": "destroy",
+      "text": "Destroy the first jammer",
+      "units": [
+        "ghost-a"
+      ],
+      "when": {
+        "done": "search-a"
+      }
+    },
+    {
+      "id": "search-b",
+      "kind": "reach",
+      "text": "Search near the south relay",
+      "at": [
+        1350,
+        80,
+        -1750
+      ],
+      "radius": 520,
+      "when": {
+        "done": "ghost-a"
+      }
+    },
+    {
+      "id": "ghost-b",
+      "kind": "destroy",
+      "text": "Destroy the second jammer",
+      "units": [
+        "ghost-b"
+      ],
+      "when": {
+        "done": "search-b"
+      }
+    },
+    {
+      "id": "guards",
+      "kind": "destroy",
+      "text": "Destroy their escorts",
+      "units": [
+        "guard-a",
+        "guard-b"
+      ],
+      "optional": true
+    }
+  ],
+  "beats": [
+    {
+      "when": {
+        "at": 2
+      },
+      "say": [
+        {
+          "who": "maro",
+          "text": "Eyes open. Look for the place where the stars go soft."
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "search-a"
+      },
+      "say": [
+        {
+          "who": "cinna",
+          "text": "There! It was right there the whole time!"
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "guard-a"
+      },
+      "say": [
+        {
+          "who": "maro",
+          "text": "And there are the friends."
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "ghost-a"
+      },
+      "say": [
+        {
+          "who": "adrast",
+          "text": "North relay is waking up. The other one moved off south."
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "search-b"
+      },
+      "say": [
+        {
+          "who": "kesh",
+          "text": "Oh, they found us. Hello! Goodbye!"
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "ghost-b"
+      },
+      "say": [
+        {
+          "who": "aluen",
+          "text": "You keep it from sleeping. Do you not hear that it is in pain?"
+        },
+        {
+          "who": "thessal",
+          "text": "That was their Speaker. On our command band. Asking, not threatening."
+        }
+      ]
+    }
+  ],
+  "consequences": {
+    "flags": [],
+    "reputation": {
+      "veyr": 6,
+      "sylari": -5
+    },
+    "trust": {
+      "maro": 4,
+      "adrast": 3
+    }
+  },
+  "credits": 1300,
+  "won": [
+    {
+      "who": "adrast",
+      "text": "The relays are a lullaby. No, the opposite. They are a hand over its mouth. And the Sylari have been trying to lift the hand away."
+    },
+    {
+      "who": "thessal",
+      "text": "Nobody on this whole frontier has the entire story. Including, I begin to think, the Emperor."
+    }
+  ],
+  "lost": [
+    {
+      "who": "maro",
+      "text": "A ghost got the better of you. It happens. Go back and be rude to it."
+    }
+  ]
+}

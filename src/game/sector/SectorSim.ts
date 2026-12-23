@@ -88,6 +88,7 @@ export class SectorSim {
     this.ordnance.clear();
     this.events = [];
     this.player.place(this.spawn.position, this.spawn.quaternion, START_SPEED);
+    this.player.harm = difficulty.harm;
     this.gunnery = { friendly: 1.1, hostile: 0.7 + difficulty.aimErrorDeg };
     if (!this.assignment) return;
     const { mission, roster } = this.assignment;

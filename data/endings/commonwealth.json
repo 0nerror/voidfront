@@ -1,0 +1,59 @@
+{
+  "id": "commonwealth",
+  "title": "The Long Watch",
+  "pages": [
+    "The Gate closes over eleven days, with a sound like a very large animal lying down. Commonwealth engineers weld the last seam themselves.",
+    "They build a station at its foot and give it a dull name, so that nobody will visit. A light burns there day and night. Somebody is always awake.",
+    "The other three fleets watch from a distance, and sign a treaty that says they trust the Commonwealth. None of them do. All of them keep to it."
+  ],
+  "epilogues": [
+    {
+      "requires": {
+        "flags": [
+          "mercy.unbowed"
+        ]
+      },
+      "text": "The crew of the Unbowed ask to be allowed to stand the third shift. It turns out that nobody is better at standing still and looking at a door."
+    },
+    {
+      "requires": {
+        "flags": [
+          "left.unbowed"
+        ]
+      },
+      "text": "Eighty-one of the crew of the Unbowed were alive when the tugs arrived. Okoro read the other names aloud at the foot of the Gate. It took a long time."
+    },
+    {
+      "requires": {
+        "flags": [
+          "truth.told"
+        ]
+      },
+      "text": "There is a new report on the loss of TCS Cassander. It is four hundred lines long, and it begins with the names."
+    },
+    {
+      "requires": {
+        "flags": [
+          "truth.held"
+        ]
+      },
+      "text": "Two admirals retire early, on grounds of health. Brandt sends flowers to neither."
+    },
+    {
+      "requires": {
+        "flags": [
+          "lost.lindqvist"
+        ]
+      },
+      "text": "There is a drinking game in the pilots’ mess, called Left Turn. New pilots are told the rules, but not at once what it is named for."
+    },
+    {
+      "requires": {
+        "flags": [
+          "lost.okoro"
+        ]
+      },
+      "text": "The convoys to Corrigan still run. The lead transport is always called Ferry."
+    }
+  ]
+}

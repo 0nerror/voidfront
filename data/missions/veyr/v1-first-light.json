@@ -1,0 +1,259 @@
+{
+  "id": "v1-first-light",
+  "title": "First Light",
+  "type": "interception",
+  "act": 1,
+  "location": "The Ember line",
+  "threat": 1,
+  "sector": "ember-line",
+  "start": {
+    "at": [
+      0,
+      60,
+      1100
+    ],
+    "yawDeg": 0
+  },
+  "description": "Commonwealth raiders come over the line at first light, when the sun is behind them. The relay they want has stood for three hundred years. Nobody has told you what it does.",
+  "briefing": [
+    {
+      "who": "thessal",
+      "text": "You are new to the Ninth, so I will say this once. The line does not break."
+    },
+    {
+      "who": "cinna",
+      "text": "And if it does?"
+    },
+    {
+      "who": "maro",
+      "text": "Then you are not there to see it, Aspirant."
+    },
+    {
+      "who": "thessal",
+      "text": "Commonwealth interceptors, inbound for the relay. Meet them before they reach it."
+    }
+  ],
+  "advice": "Any fighter. Go out to meet them. Do not wait by the relay.",
+  "units": [
+    {
+      "id": "wing",
+      "ship": "vdm-falx",
+      "count": 2,
+      "team": "friendly",
+      "at": {
+        "from": "player",
+        "distance": 60,
+        "bearingDeg": [
+          -90,
+          0
+        ]
+      },
+      "pilots": [
+        "maro",
+        "cinna"
+      ],
+      "wing": true,
+      "order": {
+        "kind": "escort",
+        "units": [
+          "player"
+        ]
+      }
+    },
+    {
+      "id": "relay",
+      "ship": "obj-veyr-relay",
+      "team": "friendly",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "name": "Ember relay",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "dawn",
+      "ship": "tcn-stiletto",
+      "count": 2,
+      "at": [
+        500,
+        250,
+        -2600
+      ],
+      "yawDeg": 170,
+      "when": {
+        "at": 3
+      },
+      "order": {
+        "kind": "assault",
+        "units": [
+          "relay"
+        ]
+      }
+    },
+    {
+      "id": "follow",
+      "ship": "tcn-halberd",
+      "count": 2,
+      "at": [
+        -1000,
+        100,
+        -2500
+      ],
+      "yawDeg": 200,
+      "when": {
+        "gone": "dawn",
+        "delay": 5
+      },
+      "order": {
+        "kind": "assault",
+        "units": [
+          "relay"
+        ]
+      }
+    },
+    {
+      "id": "last",
+      "ship": "tcn-stiletto",
+      "count": 2,
+      "at": [
+        1500,
+        200,
+        -2200
+      ],
+      "yawDeg": 140,
+      "when": {
+        "gone": "follow",
+        "delay": 5
+      },
+      "order": {
+        "kind": "assault",
+        "units": [
+          "relay"
+        ]
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "raiders",
+      "kind": "destroy",
+      "text": "Stop the raiders",
+      "units": [
+        "dawn",
+        "follow",
+        "last"
+      ]
+    },
+    {
+      "id": "relay",
+      "kind": "protect",
+      "text": "Keep the relay standing",
+      "units": [
+        "relay"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "when": {
+        "at": 1.5
+      },
+      "say": [
+        {
+          "who": "maro",
+          "text": "Ninth Cohort, form on me. Slowly. We are a wall, not a race."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "dawn"
+      },
+      "say": [
+        {
+          "who": "thessal",
+          "text": "Two, out of the sun. Exactly on time. I almost admire it."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "follow"
+      },
+      "say": [
+        {
+          "who": "cinna",
+          "text": "Two more! Heavier ones!"
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "last"
+      },
+      "say": [
+        {
+          "who": "maro",
+          "text": "Last pair. They always keep a last pair."
+        }
+      ]
+    },
+    {
+      "when": {
+        "hurt": {
+          "unit": "relay",
+          "below": 0.5
+        }
+      },
+      "say": [
+        {
+          "who": "adrast",
+          "text": "The relay is failing. Please understand that I am not permitted to say why that is terrible."
+        }
+      ]
+    },
+    {
+      "when": {
+        "gone": "last"
+      },
+      "say": [
+        {
+          "who": "maro",
+          "text": "The line holds."
+        }
+      ]
+    }
+  ],
+  "consequences": {
+    "flags": [],
+    "reputation": {
+      "veyr": 5,
+      "terran": -3
+    },
+    "trust": {
+      "maro": 4,
+      "cinna": 4
+    }
+  },
+  "credits": 0,
+  "won": [
+    {
+      "who": "thessal",
+      "text": "The relay stands. You will do."
+    },
+    {
+      "who": "adrast",
+      "text": "You asked what it is for. I am sorry. The honest answer is that it makes a noise, and we have been ordered never to let it stop."
+    }
+  ],
+  "lost": [
+    {
+      "who": "maro",
+      "text": "The line bent. We straighten it. That is all a line is."
+    }
+  ]
+}

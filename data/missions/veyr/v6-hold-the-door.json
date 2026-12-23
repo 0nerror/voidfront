@@ -1,0 +1,420 @@
+{
+  "id": "v6-hold-the-door",
+  "title": "Hold the Door",
+  "type": "survival",
+  "act": 3,
+  "location": "The foot of the Gate",
+  "threat": 5,
+  "sector": "gate-foot",
+  "start": {
+    "at": [
+      0,
+      80,
+      1500
+    ],
+    "yawDeg": 0
+  },
+  "after": [
+    "v5-the-unmaking-yard"
+  ],
+  "description": "The relays are failing, the Gate is waking, and Kest is on the way with a cruiser. Three hundred years of standing here come down to three minutes.",
+  "briefing": [
+    {
+      "who": "thessal",
+      "text": "I have no speech. We hold the door. We have always held the door. Today we know that it is one."
+    },
+    {
+      "who": "maro",
+      "text": "Permission to say that I am enjoying this, Legate."
+    },
+    {
+      "who": "thessal",
+      "text": "Denied. Noted. Launch."
+    }
+  ],
+  "advice": "Two enemies at once: the Gate’s machines and Kest’s cruiser. Keep the last relay alive.",
+  "units": [
+    {
+      "id": "wing",
+      "ship": "vdm-falx",
+      "count": 2,
+      "team": "friendly",
+      "at": {
+        "from": "player",
+        "distance": 60,
+        "bearingDeg": [
+          -90,
+          0
+        ]
+      },
+      "pilots": [
+        "maro",
+        "cinna"
+      ],
+      "wing": true,
+      "order": {
+        "kind": "escort",
+        "units": [
+          "player"
+        ]
+      }
+    },
+    {
+      "id": "relay",
+      "ship": "obj-veyr-relay",
+      "team": "friendly",
+      "at": [
+        0,
+        40,
+        300
+      ],
+      "name": "The last relay",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "scutum",
+      "ship": "vdm-scutum",
+      "team": "friendly",
+      "at": [
+        -350,
+        0,
+        600
+      ],
+      "yawDeg": 0,
+      "name": "VDS Threshold"
+    },
+    {
+      "id": "machines",
+      "ship": "anc-sentinel",
+      "count": 3,
+      "at": [
+        200,
+        300,
+        -1500
+      ],
+      "yawDeg": 180,
+      "when": {
+        "at": 6
+      },
+      "order": {
+        "kind": "assault",
+        "units": [
+          "relay"
+        ]
+      }
+    },
+    {
+      "id": "kest",
+      "ship": "vdm-praetor",
+      "at": [
+        1900,
+        60,
+        1900
+      ],
+      "yawDeg": 60,
+      "name": "VDS Kest’s Claim",
+      "when": {
+        "at": 40
+      },
+      "order": {
+        "kind": "assault",
+        "units": [
+          "relay"
+        ]
+      }
+    },
+    {
+      "id": "kest-wing",
+      "ship": "vdm-spatha",
+      "count": 2,
+      "at": {
+        "from": "kest",
+        "distance": 400,
+        "bearingDeg": [
+          -90,
+          10
+        ]
+      },
+      "when": {
+        "at": 42
+      }
+    },
+    {
+      "id": "machines-more",
+      "ship": "anc-sentinel",
+      "count": 3,
+      "at": [
+        -700,
+        120,
+        -1500
+      ],
+      "yawDeg": 200,
+      "when": {
+        "at": 85
+      },
+      "order": {
+        "kind": "assault",
+        "units": [
+          "relay"
+        ]
+      }
+    },
+    {
+      "id": "allies",
+      "ship": "tcn-halberd",
+      "count": 3,
+      "team": "friendly",
+      "at": {
+        "from": "player",
+        "distance": 1600,
+        "bearingDeg": [
+          -130,
+          5
+        ]
+      },
+      "when": {
+        "at": 100
+      },
+      "doctrine": "terran-wing"
+    },
+    {
+      "id": "resolute",
+      "ship": "tcn-resolute",
+      "team": "friendly",
+      "at": [
+        -1700,
+        40,
+        1900
+      ],
+      "yawDeg": -50,
+      "name": "TCS Resolute",
+      "when": {
+        "at": 104
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "hold",
+      "kind": "survive",
+      "text": "Hold until the relay is retuned",
+      "seconds": 170
+    },
+    {
+      "id": "relay",
+      "kind": "protect",
+      "text": "Keep the last relay standing",
+      "units": [
+        "relay"
+      ]
+    },
+    {
+      "id": "kest",
+      "kind": "disable",
+      "text": "Break the cruiser’s bridge",
+      "unit": "kest",
+      "system": "Bridge",
+      "when": {
+        "arrived": "kest"
+      },
+      "optional": true
+    }
+  ],
+  "beats": [
+    {
+      "when": {
+        "at": 2
+      },
+      "say": [
+        {
+          "who": "adrast",
+          "text": "Retuning. It has only ever told the Gate to be quiet. I am teaching it to ask."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "machines"
+      },
+      "say": [
+        {
+          "who": "maro",
+          "text": "Here they come. Prettier than I expected."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "kest"
+      },
+      "say": [
+        {
+          "who": "kest",
+          "text": "Stand aside, Ninth. I will open it, or I will own the pieces."
+        },
+        {
+          "who": "thessal",
+          "text": "Admiral. The line is over here."
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "kest"
+      },
+      "say": [
+        {
+          "who": "cinna",
+          "text": "Their bridge is gone! They are drifting!"
+        }
+      ]
+    },
+    {
+      "when": {
+        "at": 75
+      },
+      "say": [
+        {
+          "who": "keeper",
+          "text": "CHILDREN OF THE WARDENS. YOU KEPT THE WATCH. YOU FORGOT WHY."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "allies"
+      },
+      "say": [
+        {
+          "who": "marrin",
+          "text": "Ninth Cohort, this is the Resolute. We heard you could use a hand. I object to all of this, for the record."
+        }
+      ]
+    },
+    {
+      "when": {
+        "at": 140
+      },
+      "say": [
+        {
+          "who": "keeper",
+          "text": "IT STIRS. MEND THE DOOR, OR BREAK IT, OR STAND ASIDE. THERE IS NO FOURTH THING."
+        }
+      ]
+    }
+  ],
+  "consequences": {
+    "flags": [
+      "gate.spoken"
+    ],
+    "reputation": {
+      "veyr": 8
+    },
+    "trust": {
+      "maro": 8,
+      "thessal": 8,
+      "cinna": 5
+    }
+  },
+  "bonus": {
+    "kest": {
+      "flags": [
+        "kest.beaten"
+      ],
+      "reputation": {},
+      "trust": {}
+    }
+  },
+  "credits": 4000,
+  "won": [
+    {
+      "who": "adrast",
+      "text": "It will do as we ask, once. The wardens it speaks of were us. It set us here. It just never expected it to take so long."
+    },
+    {
+      "who": "thessal",
+      "text": "The Emperor is a year away by courier. So it is us. Well?"
+    }
+  ],
+  "lost": [
+    {
+      "who": "maro",
+      "text": "Not dead. Not finished. Up."
+    }
+  ],
+  "choice": {
+    "prompt": "The Ninth Cohort has the Gate’s attention.",
+    "options": [
+      {
+        "id": "seal",
+        "label": "Seal it, and take up the watch again, with open eyes",
+        "reply": [
+          {
+            "who": "maro",
+            "text": "The line holds."
+          },
+          {
+            "who": "cinna",
+            "text": "The line holds."
+          }
+        ],
+        "effects": {
+          "flags": [
+            "ending.dominion"
+          ],
+          "reputation": {},
+          "trust": {}
+        },
+        "ending": "dominion"
+      },
+      {
+        "id": "unity",
+        "label": "Teach the watch to everyone, and close it together",
+        "reply": [
+          {
+            "who": "thessal",
+            "text": "A line with four sides. I have never drawn one of those."
+          }
+        ],
+        "effects": {
+          "flags": [
+            "ending.unity"
+          ],
+          "reputation": {},
+          "trust": {}
+        },
+        "requires": {
+          "evidence": 4,
+          "reputation": {
+            "terran": 0
+          }
+        },
+        "ending": "unity"
+      },
+      {
+        "id": "break",
+        "label": "Break it, and make sure nobody ever has to stand here again",
+        "reply": [
+          {
+            "who": "adrast",
+            "text": "That is not how doors work."
+          },
+          {
+            "who": "cinna",
+            "text": "Then let us find out how they do."
+          }
+        ],
+        "effects": {
+          "flags": [
+            "ending.collapse"
+          ],
+          "reputation": {},
+          "trust": {}
+        },
+        "ending": "collapse"
+      }
+    ]
+  }
+}

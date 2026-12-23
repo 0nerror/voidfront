@@ -1,0 +1,110 @@
+{
+  "id": "verdant-drift",
+  "name": "The Verdant Drift",
+  "nebula": {
+    "seed": 47.3,
+    "void": "#03110f",
+    "deep": "#0a3a37",
+    "body": "#13806b",
+    "warm": "#8fd05a",
+    "bright": "#f3ffb8",
+    "cool": "#2a6fd0",
+    "coreDirection": [
+      0.2,
+      -0.25,
+      -0.95
+    ],
+    "density": 1.1
+  },
+  "stars": {
+    "count": 5000,
+    "heroCount": 44,
+    "seed": 1750
+  },
+  "sun": {
+    "color": "#f6ffd8",
+    "halo": "#5fe0a0",
+    "size": 5.0
+  },
+  "planets": [
+    {
+      "kind": "gas",
+      "position": [
+        -480,
+        180,
+        -680
+      ],
+      "radius": 190,
+      "seed": 7.7,
+      "colors": [
+        "#0d4a45",
+        "#2f9c7d",
+        "#c8e8a4",
+        "#f2f7d6"
+      ],
+      "atmosphere": "#7dffd0",
+      "ring": {
+        "inner": 1.28,
+        "outer": 1.9,
+        "colors": [
+          "#9fd8c0",
+          "#3f7f8f"
+        ],
+        "tilt": [
+          0.3,
+          0,
+          -0.5
+        ]
+      }
+    },
+    {
+      "kind": "rock",
+      "position": [
+        600,
+        -120,
+        -420
+      ],
+      "radius": 52,
+      "seed": 14.2,
+      "colors": [
+        "#1d4d3a",
+        "#4f9a5a",
+        "#a7d08a",
+        "#f0f4d0"
+      ],
+      "atmosphere": "#8fffc8"
+    }
+  ],
+  "gate": {
+    "position": [
+      340,
+      40,
+      -690
+    ],
+    "radius": 36,
+    "rotation": [
+      0.3,
+      0.2,
+      0.1
+    ]
+  },
+  "asteroids": {
+    "count": 200,
+    "seed": 520,
+    "inner": 70,
+    "outer": 1500,
+    "minSize": 1.5,
+    "maxSize": 52,
+    "thickness": 200,
+    "rock": {
+      "base": "#7aa08c",
+      "vein": "#b8ff6a",
+      "shadowTint": "#0c2f4a",
+      "lightTint": "#f4ffd8"
+    }
+  },
+  "dust": {
+    "count": 420,
+    "radius": 110
+  }
+}

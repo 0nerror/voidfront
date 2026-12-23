@@ -11,6 +11,8 @@ export type Course =
   | { kind: 'drift' };
 
 const FIGHTING_RANGE = 1300;
+/** With nothing its size to fight, a warship patrols a circle this wide about where it stood. */
+const PATROL = 700;
 
 /** Steers a large ship or a transport. Its turrets look after themselves. */
 export class Captain {
@@ -18,6 +20,9 @@ export class Captain {
   private leg = 0;
   private readonly heading = new Vector3();
   private readonly to = new Vector3();
+
+  private readonly home = new Vector3();
+  private placed = false;
 
   constructor(readonly craft: Craft) {}
 
@@ -34,6 +39,10 @@ export class Captain {
     const { craft, course } = this;
     const { flight, controls } = craft;
     Object.assign(controls, neutralPilot());
+    if (!this.placed) {
+      this.placed = true;
+      this.home.copy(flight.position);
+    }
     if (course.kind === 'drift') return;
     if (course.kind === 'sail') {
       const goal = course.path[this.leg];
@@ -61,7 +70,11 @@ export class Captain {
       }
     }
     if (!foe) {
-      this.steer(flight.getForward(this.heading).setY(0).normalize(), 0.3);
+      this.to.copy(this.home).sub(flight.position);
+      const out = this.to.length();
+      flight.getForward(this.heading).setY(0).normalize();
+      if (out > PATROL) this.heading.addScaledVector(this.to, clamp((out - PATROL) / 400, 0, 2) / out).normalize();
+      this.steer(this.heading, 0.3);
       return;
     }
     this.to.copy(foe.flight.position).sub(flight.position).normalize();

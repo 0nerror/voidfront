@@ -1,0 +1,80 @@
+{
+  "id": "gate-throat",
+  "name": "The Gate, at its foot",
+  "nebula": {
+    "seed": 11.7,
+    "void": "#080720",
+    "deep": "#241a66",
+    "body": "#8a1f8a",
+    "warm": "#ff5a48",
+    "bright": "#ffdc8a",
+    "cool": "#18c0c8",
+    "coreDirection": [
+      0,
+      0.12,
+      -1
+    ],
+    "density": 1.35
+  },
+  "stars": {
+    "count": 5000,
+    "heroCount": 44,
+    "seed": 432
+  },
+  "sun": {
+    "color": "#fff0c4",
+    "halo": "#ff9a4a",
+    "size": 4.0
+  },
+  "planets": [
+    {
+      "kind": "gas",
+      "position": [
+        640,
+        -300,
+        -460
+      ],
+      "radius": 130,
+      "seed": 3.1,
+      "colors": [
+        "#0c2f6b",
+        "#1a86a3",
+        "#f0cf9a",
+        "#d9603a"
+      ],
+      "atmosphere": "#58d4ff"
+    }
+  ],
+  "gate": {
+    "position": [
+      0,
+      95,
+      -560
+    ],
+    "radius": 250,
+    "rotation": [
+      0.06,
+      0.12,
+      0.2
+    ]
+  },
+  "asteroids": {
+    "count": 200,
+    "seed": 128,
+    "inner": 70,
+    "outer": 1500,
+    "minSize": 1.5,
+    "maxSize": 52,
+    "thickness": 200,
+    "rock": {
+      "base": "#8a7fa6",
+      "vein": "#5ef2da",
+      "shadowTint": "#1b1650",
+      "lightTint": "#ffe2bd"
+    }
+  },
+  "dust": {
+    "count": 600,
+    "radius": 110
+  }
+}

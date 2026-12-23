@@ -1,0 +1,53 @@
+[
+  {
+    "id": "keeper",
+    "name": "The Keeper",
+    "callsign": "Keeper",
+    "faction": "ancient",
+    "role": "outsider",
+    "bio": "A voice in the Gate’s own frequency. It speaks each people’s language with a very old accent.",
+    "portrait": {
+      "skin": "#6f7f88",
+      "hair": "#c9a24a",
+      "style": "crest",
+      "eyes": "#4dffe6",
+      "feature": "mask",
+      "jaw": 0.5,
+      "brow": 0
+    }
+  },
+  {
+    "id": "kest",
+    "name": "Admiral Varro Kest",
+    "callsign": "Kest",
+    "faction": "veyr",
+    "role": "outsider",
+    "bio": "Commands the yards behind the Ember line. Kest reads the oldest Dominion records as a promise: whoever holds the Gate holds the key to every door behind it.",
+    "portrait": {
+      "skin": "#d9b08c",
+      "hair": "#5c5c66",
+      "style": "crop",
+      "eyes": "#9a1f1f",
+      "feature": "scar",
+      "jaw": 0.75,
+      "brow": 0.5
+    }
+  },
+  {
+    "id": "marrin",
+    "name": "Captain Sela Marrin",
+    "callsign": "Marrin",
+    "faction": "terran",
+    "role": "outsider",
+    "bio": "Captain of the frigate TCS Resolute. Marrin will follow an order into a wall, but will log an objection first.",
+    "portrait": {
+      "skin": "#caa07a",
+      "hair": "#4a2c1c",
+      "style": "crop",
+      "eyes": "#38618c",
+      "feature": "none",
+      "jaw": 0.55,
+      "brow": 0.2
+    }
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "id": "corrigan-roads",
+  "name": "Corrigan roads",
+  "environment": "cassander-reach",
+  "lighting": "cold-watch",
+  "spawn": {
+    "position": [
+      0,
+      0,
+      1400
+    ],
+    "yawDeg": 0
+  },
+  "boundary": 4600,
+  "ships": [],
+  "belts": [
+    {
+      "center": [
+        1900,
+        -150,
+        -900
+      ],
+      "count": 90,
+      "seed": 71,
+      "inner": 0,
+      "outer": 700,
+      "minSize": 5,
+      "maxSize": 85,
+      "thickness": 260
+    },
+    {
+      "center": [
+        -2000,
+        100,
+        700
+      ],
+      "count": 70,
+      "seed": 72,
+      "inner": 0,
+      "outer": 600,
+      "minSize": 5,
+      "maxSize": 70,
+      "thickness": 260
+    }
+  ]
+}

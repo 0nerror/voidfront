@@ -1,0 +1,373 @@
+{
+  "id": "t5-the-praetors-door",
+  "title": "The Praetor’s Door",
+  "type": "capital-engagement",
+  "act": 3,
+  "location": "The Ember line",
+  "threat": 4,
+  "sector": "ember-line",
+  "start": {
+    "at": [
+      -300,
+      120,
+      2300
+    ],
+    "yawDeg": 0
+  },
+  "after": [
+    "t4-corrigan-stands"
+  ],
+  "classes": [
+    "bomber",
+    "heavy-fighter",
+    "experimental"
+  ],
+  "issue": "tcn-maul",
+  "description": "A Dominion cruiser guards the only clear road to the Gate. The Resolute will take her head on. Vigil will take her apart.",
+  "briefing": [
+    {
+      "who": "marrin",
+      "text": "Resolute can trade broadsides with a Praetor for about four minutes. I would like it to be over in three."
+    },
+    {
+      "who": "vale",
+      "text": "Shield generator first. Until that goes, you are only polishing her."
+    },
+    {
+      "who": "halloran",
+      "text": "There is something strange about where she is parked. Her best guns are pointing the wrong way."
+    },
+    {
+      "who": "vale",
+      "text": "Then come in from the other side."
+    }
+  ],
+  "advice": "You need a bomber or a heavy fighter. Press the ship system key to aim at one part of the cruiser.",
+  "units": [
+    {
+      "id": "wing",
+      "ship": "tcn-halberd",
+      "count": 2,
+      "team": "friendly",
+      "at": {
+        "from": "player",
+        "distance": 60,
+        "bearingDeg": [
+          -90,
+          0
+        ]
+      },
+      "pilots": [
+        "okoro",
+        "lindqvist"
+      ],
+      "wing": true,
+      "order": {
+        "kind": "escort",
+        "units": [
+          "player"
+        ]
+      }
+    },
+    {
+      "id": "resolute",
+      "ship": "tcn-resolute",
+      "team": "friendly",
+      "at": [
+        250,
+        0,
+        1900
+      ],
+      "name": "TCS Resolute"
+    },
+    {
+      "id": "praetor",
+      "ship": "vdm-praetor",
+      "at": [
+        0,
+        40,
+        -1100
+      ],
+      "yawDeg": 0,
+      "name": "VDS Unbowed"
+    },
+    {
+      "id": "pickets",
+      "ship": "vdm-pilum",
+      "count": 3,
+      "at": [
+        -500,
+        200,
+        -500
+      ],
+      "yawDeg": 180
+    },
+    {
+      "id": "reserve",
+      "ship": "vdm-spatha",
+      "count": 2,
+      "at": {
+        "from": "praetor",
+        "distance": 1600,
+        "bearingDeg": [
+          150,
+          10
+        ]
+      },
+      "when": {
+        "done": "shields",
+        "delay": 6
+      }
+    },
+    {
+      "id": "relay",
+      "ship": "obj-veyr-relay",
+      "at": [
+        1500,
+        60,
+        -1900
+      ],
+      "name": "Dominion relay",
+      "order": {
+        "kind": "drift"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "shields",
+      "kind": "disable",
+      "text": "Knock out the cruiser’s shield generator",
+      "unit": "praetor",
+      "system": "Shield generator"
+    },
+    {
+      "id": "praetor",
+      "kind": "destroy",
+      "text": "Destroy the Unbowed",
+      "units": [
+        "praetor"
+      ],
+      "when": {
+        "done": "shields"
+      }
+    },
+    {
+      "id": "resolute",
+      "kind": "protect",
+      "text": "Keep the Resolute alive",
+      "units": [
+        "resolute"
+      ],
+      "optional": true
+    },
+    {
+      "id": "relay",
+      "kind": "scan",
+      "text": "Read the Dominion relay",
+      "units": [
+        "relay"
+      ],
+      "range": 260,
+      "seconds": 6,
+      "optional": true
+    }
+  ],
+  "beats": [
+    {
+      "when": {
+        "at": 2
+      },
+      "say": [
+        {
+          "who": "marrin",
+          "text": "Resolute, all batteries. For the record, I object to this plan. Opening fire."
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "shields"
+      },
+      "say": [
+        {
+          "who": "vale",
+          "text": "Her shields are down! Everything you have, now!"
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "reserve"
+      },
+      "say": [
+        {
+          "who": "okoro",
+          "text": "Heavy fighters behind her. Somebody woke the reserves."
+        }
+      ]
+    },
+    {
+      "when": {
+        "near": {
+          "unit": "relay",
+          "range": 500
+        }
+      },
+      "say": [
+        {
+          "who": "halloran",
+          "text": "That relay is not talking to their fleet. It is talking to the Gate. No, it is shouting over it."
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "relay"
+      },
+      "say": [
+        {
+          "who": "halloran",
+          "text": "I have it. The whole Ember line, every gun. They face inward. They were never guarding their border from us. They are guarding all of us from that."
+        }
+      ]
+    },
+    {
+      "when": {
+        "hurt": {
+          "unit": "resolute",
+          "below": 0.4
+        }
+      },
+      "say": [
+        {
+          "who": "marrin",
+          "text": "Resolute is holding together out of habit. Faster would be good."
+        }
+      ]
+    },
+    {
+      "when": {
+        "hurt": {
+          "unit": "praetor",
+          "below": 0.25
+        }
+      },
+      "say": [
+        {
+          "who": "lindqvist",
+          "text": "She is coming apart!"
+        }
+      ]
+    }
+  ],
+  "consequences": {
+    "flags": [],
+    "reputation": {
+      "terran": 8,
+      "veyr": -8
+    },
+    "trust": {
+      "lindqvist": 5,
+      "vale": 5
+    }
+  },
+  "bonus": {
+    "relay": {
+      "flags": [
+        "evidence.picket"
+      ],
+      "reputation": {},
+      "trust": {
+        "halloran": 8
+      }
+    },
+    "resolute": {
+      "flags": [
+        "resolute.lives"
+      ],
+      "reputation": {},
+      "trust": {
+        "okoro": 3
+      }
+    }
+  },
+  "credits": 2000,
+  "won": [
+    {
+      "who": "marrin",
+      "text": "Three minutes, forty seconds. I withdraw my objection."
+    },
+    {
+      "who": "vale",
+      "text": "There are lifeboats in the water. Dominion crew. Fleet wants to know what we are doing about them."
+    }
+  ],
+  "lost": [
+    {
+      "who": "marrin",
+      "text": "We are towing what is left of my ship home. Bring a bigger hammer next time."
+    }
+  ],
+  "choice": {
+    "prompt": "Two hundred Dominion sailors are adrift with nine hours of air. The advance on the Gate is waiting.",
+    "options": [
+      {
+        "id": "rescue",
+        "label": "Stop and pick them up",
+        "reply": [
+          {
+            "who": "okoro",
+            "text": "Good. That is the job. It was always the job."
+          },
+          {
+            "who": "brandt",
+            "text": "One of them outranks everybody in this room. They would like to talk about the Gate."
+          }
+        ],
+        "effects": {
+          "flags": [
+            "mercy.unbowed"
+          ],
+          "reputation": {
+            "veyr": 22,
+            "terran": -4
+          },
+          "trust": {
+            "okoro": 12,
+            "vale": 6,
+            "brandt": 4,
+            "lindqvist": -3
+          }
+        }
+      },
+      {
+        "id": "advance",
+        "label": "Mark them for the rescue tugs and press on",
+        "reply": [
+          {
+            "who": "vale",
+            "text": "Tugs in seven hours. It will have to do."
+          },
+          {
+            "who": "okoro",
+            "text": "Seven. And they have nine. I will be watching the clock."
+          }
+        ],
+        "effects": {
+          "flags": [
+            "left.unbowed"
+          ],
+          "reputation": {
+            "terran": 8,
+            "veyr": -10
+          },
+          "trust": {
+            "okoro": -12,
+            "lindqvist": 4
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,137 @@
+[
+  {
+    "id": "tarrow",
+    "name": "Mother Jun Tarrow",
+    "callsign": "Toll",
+    "faction": "kharad",
+    "role": "commander",
+    "bio": "Runs the Bazaar, which is a ship, a market and an argument. Tarrow has buried three husbands and sold the coffins on.",
+    "portrait": {
+      "skin": "#c08a5e",
+      "hair": "#e6ddd0",
+      "style": "braids",
+      "eyes": "#7a4a1a",
+      "feature": "lines",
+      "jaw": 0.6,
+      "brow": 0.2
+    }
+  },
+  {
+    "id": "osk",
+    "name": "Big Osk",
+    "callsign": "Slow",
+    "faction": "kharad",
+    "role": "wingman",
+    "bio": "Talks slowly, turns slowly, and is always there first. Nobody has worked out how.",
+    "portrait": {
+      "skin": "#7d5536",
+      "hair": "#3a2a20",
+      "style": "bald",
+      "eyes": "#8a6a3a",
+      "feature": "goggles",
+      "jaw": 0.95,
+      "brow": -0.1
+    },
+    "barks": {
+      "kill": [
+        "He was in a hurry.",
+        "That will be worth something.",
+        "Mind the bits."
+      ],
+      "hurt": [
+        "That was my good wing.",
+        "Still flying. Mostly."
+      ],
+      "ack": [
+        "Aye.",
+        "Going. Slowly.",
+        "If you like."
+      ],
+      "praise": [
+        "You can stay.",
+        "Now that was tidy.",
+        "I will buy you a drink. One."
+      ],
+      "lost": [
+        "Well. There goes the deposit.",
+        "Do not sell my boots."
+      ]
+    }
+  },
+  {
+    "id": "varga",
+    "name": "Pip Varga",
+    "callsign": "Matchstick",
+    "faction": "kharad",
+    "role": "hotshot",
+    "bio": "Built their first ship from a cargo lifter and two arguments. Varga owes money to everyone on this list.",
+    "portrait": {
+      "skin": "#e2b48c",
+      "hair": "#f2b91d",
+      "style": "curls",
+      "eyes": "#3a8fd0",
+      "feature": "scar",
+      "jaw": 0.25,
+      "brow": -0.3
+    },
+    "barks": {
+      "kill": [
+        "Dibs on the engine!",
+        "Boom! Lovely.",
+        "That is rent paid."
+      ],
+      "hurt": [
+        "Hey! I only just painted that!",
+        "I am leaking something. Is it blue? Is blue bad?"
+      ],
+      "ack": [
+        "Yes, boss.",
+        "Sure, why not.",
+        "This is a terrible idea. Going."
+      ],
+      "praise": [
+        "I am telling everyone I taught you that.",
+        "Beautiful. Disgusting. Beautiful.",
+        "Marry me."
+      ],
+      "lost": [
+        "Bail out, bail out! Somebody salvage me!",
+        "My mother told me to be a cook!"
+      ]
+    }
+  },
+  {
+    "id": "dole",
+    "name": "Fenwick Dole",
+    "callsign": "Spanner",
+    "faction": "kharad",
+    "role": "specialist",
+    "bio": "Can tell you what any wreck died of, and what it is worth. Dole has never found one that died of the Gate. That bothers them.",
+    "portrait": {
+      "skin": "#d8a87a",
+      "hair": "#5a5048",
+      "style": "swept",
+      "eyes": "#ffb020",
+      "feature": "goggles",
+      "jaw": 0.55,
+      "brow": 0
+    }
+  },
+  {
+    "id": "ninepence",
+    "name": "Sister Ninepence",
+    "callsign": "Whisper",
+    "faction": "kharad",
+    "role": "intelligence",
+    "bio": "Keeps the songs. Kharad history is sung, never written, so that nobody can sell it. Ninepence knows a verse that is not supposed to exist.",
+    "portrait": {
+      "skin": "#a9704a",
+      "hair": "#4a2f5a",
+      "style": "hood",
+      "eyes": "#c89aff",
+      "feature": "markings",
+      "jaw": 0.4,
+      "brow": 0.1
+    }
+  }
+]

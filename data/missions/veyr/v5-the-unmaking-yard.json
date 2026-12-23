@@ -1,0 +1,409 @@
+{
+  "id": "v5-the-unmaking-yard",
+  "title": "The Unmaking Yard",
+  "type": "sabotage",
+  "act": 3,
+  "location": "Kest’s yards",
+  "threat": 4,
+  "sector": "ember-yards",
+  "start": {
+    "at": [
+      -1500,
+      160,
+      2200
+    ],
+    "yawDeg": -30
+  },
+  "after": [
+    "v4-ghost-in-the-line"
+  ],
+  "classes": [
+    "bomber",
+    "heavy-fighter",
+    "experimental",
+    "multirole-fighter"
+  ],
+  "issue": "vdm-spatha",
+  "description": "Admiral Kest is not strengthening the line. Kest is building a lance to break the Gate open. The yard is Dominion. So is every ship guarding it. So are you.",
+  "briefing": [
+    {
+      "who": "adrast",
+      "text": "He means to cut the door out of its frame and own whatever is on the other side."
+    },
+    {
+      "who": "roe",
+      "text": "The Archive did not authorise this. The Archive has also not forbidden it. I have checked twice."
+    },
+    {
+      "who": "thessal",
+      "text": "I am ordering you to fire on the Dominion’s own yard. You may refuse. I would think no less of you."
+    },
+    {
+      "who": "maro",
+      "text": "The line does not break. Not even from behind."
+    }
+  ],
+  "advice": "The lance charges sit in canisters round the yard. Destroy those and leave the yard, and the people in it, alone.",
+  "units": [
+    {
+      "id": "wing",
+      "ship": "vdm-falx",
+      "count": 2,
+      "team": "friendly",
+      "at": {
+        "from": "player",
+        "distance": 60,
+        "bearingDeg": [
+          -90,
+          0
+        ]
+      },
+      "pilots": [
+        "maro",
+        "cinna"
+      ],
+      "wing": true,
+      "order": {
+        "kind": "escort",
+        "units": [
+          "player"
+        ]
+      }
+    },
+    {
+      "id": "yard",
+      "ship": "obj-shipyard",
+      "team": "neutral",
+      "at": [
+        0,
+        -40,
+        -500
+      ],
+      "name": "Kest’s yard",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "charge-a",
+      "ship": "obj-cargo",
+      "count": 1,
+      "at": [
+        -520,
+        60,
+        -300
+      ],
+      "name": "Lance charge",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "charge-b",
+      "ship": "obj-cargo",
+      "count": 1,
+      "at": [
+        480,
+        120,
+        -820
+      ],
+      "name": "Lance charge",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "charge-c",
+      "ship": "obj-cargo",
+      "count": 1,
+      "at": [
+        60,
+        -330,
+        -260
+      ],
+      "name": "Lance charge",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "plans",
+      "ship": "obj-core",
+      "team": "neutral",
+      "at": [
+        620,
+        330,
+        -300
+      ],
+      "name": "Kest’s plans",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "guards",
+      "ship": "vdm-pilum",
+      "count": 2,
+      "at": [
+        200,
+        300,
+        -100
+      ],
+      "yawDeg": 180
+    },
+    {
+      "id": "corvette",
+      "ship": "vdm-scutum",
+      "at": [
+        900,
+        20,
+        -1300
+      ],
+      "yawDeg": 90,
+      "name": "VDS Doorkeeper",
+      "order": {
+        "kind": "hold",
+        "at": [
+          400,
+          40,
+          -900
+        ]
+      }
+    },
+    {
+      "id": "alarm",
+      "ship": "vdm-falx",
+      "count": 2,
+      "at": {
+        "from": "yard",
+        "distance": 1900,
+        "bearingDeg": [
+          140,
+          10
+        ]
+      },
+      "when": {
+        "gone": "charge-a",
+        "delay": 8
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "charges",
+      "kind": "destroy",
+      "text": "Destroy the three lance charges",
+      "units": [
+        "charge-a",
+        "charge-b",
+        "charge-c"
+      ]
+    },
+    {
+      "id": "plans",
+      "kind": "scan",
+      "text": "Steal the plans for the lance",
+      "units": [
+        "plans"
+      ],
+      "range": 90,
+      "seconds": 3,
+      "collect": true,
+      "optional": true
+    },
+    {
+      "id": "away",
+      "kind": "reach",
+      "text": "Get clear of the yard",
+      "at": [
+        -1700,
+        160,
+        2500
+      ],
+      "radius": 320,
+      "when": {
+        "done": "charges"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "when": {
+        "at": 2
+      },
+      "say": [
+        {
+          "who": "maro",
+          "text": "No banners today. Nobody sings about this one."
+        }
+      ]
+    },
+    {
+      "when": {
+        "near": {
+          "unit": "yard",
+          "range": 1300
+        }
+      },
+      "say": [
+        {
+          "who": "kest",
+          "text": "Ninth Cohort, you are not expected. State your business."
+        },
+        {
+          "who": "maro",
+          "text": "Maintenance."
+        }
+      ]
+    },
+    {
+      "when": {
+        "gone": "charge-a"
+      },
+      "say": [
+        {
+          "who": "kest",
+          "text": "Traitors in the yard! Launch everything!"
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "alarm"
+      },
+      "say": [
+        {
+          "who": "cinna",
+          "text": "They are ours. I trained with some of them."
+        },
+        {
+          "who": "thessal",
+          "text": "Break their engines if you can. Break their hearts if you must. Keep moving."
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "plans"
+      },
+      "say": [
+        {
+          "who": "adrast",
+          "text": "I have the drawings. Emperor’s teeth. He knew. He knew there was something behind it, and he meant to make it a subject."
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "charges"
+      },
+      "say": [
+        {
+          "who": "kest",
+          "text": "You have not saved the Gate. You have only made certain that somebody else opens it first!"
+        }
+      ]
+    }
+  ],
+  "consequences": {
+    "flags": [
+      "lance.broken"
+    ],
+    "reputation": {
+      "veyr": -6,
+      "terran": 4
+    },
+    "trust": {
+      "maro": 6,
+      "thessal": 8
+    }
+  },
+  "bonus": {
+    "plans": {
+      "flags": [
+        "evidence.weapon"
+      ],
+      "reputation": {},
+      "trust": {
+        "adrast": 8
+      }
+    }
+  },
+  "credits": 2200,
+  "won": [
+    {
+      "who": "roe",
+      "text": "I have written the report. It says that there was an accident in the yard. It is the first lie I have ever filed. It was surprisingly easy."
+    },
+    {
+      "who": "thessal",
+      "text": "Kest is running for the Gate with what is left. The Commonwealth are already there. I would like to know what we say to them."
+    }
+  ],
+  "lost": [
+    {
+      "who": "thessal",
+      "text": "They think it was a drill that went wrong. That story will work exactly once more."
+    }
+  ],
+  "choice": {
+    "prompt": "A Commonwealth carrier is holding at the foot of the Gate, under attack by its machines. The Ninth could reach it first.",
+    "options": [
+      {
+        "id": "truce",
+        "label": "Offer the Commonwealth a truce",
+        "reply": [
+          {
+            "who": "maro",
+            "text": "I have been shooting at them for thirty years. I will need a moment."
+          },
+          {
+            "who": "cinna",
+            "text": "I would like to meet one. Is that strange?"
+          }
+        ],
+        "effects": {
+          "flags": [
+            "truce.offered"
+          ],
+          "reputation": {
+            "terran": 24,
+            "veyr": -6
+          },
+          "trust": {
+            "maro": 4,
+            "cinna": 6,
+            "thessal": 4
+          }
+        }
+      },
+      {
+        "id": "alone",
+        "label": "The Ninth goes alone",
+        "reply": [
+          {
+            "who": "thessal",
+            "text": "Three hundred years alone. One more day will not kill us."
+          },
+          {
+            "who": "adrast",
+            "text": "It very well might."
+          }
+        ],
+        "effects": {
+          "flags": [
+            "ninth.alone"
+          ],
+          "reputation": {
+            "veyr": 10,
+            "terran": -6
+          },
+          "trust": {
+            "cinna": 4,
+            "adrast": -4
+          }
+        }
+      }
+    ]
+  }
+}

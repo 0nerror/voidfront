@@ -1,0 +1,32 @@
+{
+  "id": "ember-yards",
+  "name": "Kest yards",
+  "environment": "ember-march",
+  "lighting": "red-alert",
+  "spawn": {
+    "position": [
+      0,
+      0,
+      1400
+    ],
+    "yawDeg": 0
+  },
+  "boundary": 4400,
+  "ships": [],
+  "belts": [
+    {
+      "center": [
+        0,
+        -420,
+        -300
+      ],
+      "count": 150,
+      "seed": 139,
+      "inner": 500,
+      "outer": 2300,
+      "minSize": 4,
+      "maxSize": 60,
+      "thickness": 160
+    }
+  ]
+}

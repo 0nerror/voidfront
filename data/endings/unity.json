@@ -1,0 +1,51 @@
+{
+  "id": "unity",
+  "title": "The Open Table",
+  "pages": [
+    "Four fleets arrive at the foot of the Gate with their guns run out. Nobody fires. Each of them is waiting for one of the others to do something stupid, and for once nobody does.",
+    "The Commonwealth has the pattern of the break. The Dominion has the record of the closing. The Sylari can hear when it hurts. The Kharad know how the last crew did it. None of it is any use without the rest.",
+    "It takes nineteen days. On the last one the Gate does not close. It mends. From the far side comes a sound that has not been heard in four thousand years: somebody knocking, politely, and then waiting for an answer.",
+    "WE HELD IT, says the voice of the Gate. IT IS ENDED. MAY WE COME OUT NOW?"
+  ],
+  "epilogues": [
+    {
+      "requires": {
+        "flags": [],
+        "evidence": 8
+      },
+      "text": "Every piece of the truth is on the table, from all four sides, and so the first thing that the builders are handed is not a weapon, or a treaty. It is a full account of what everybody got wrong. They read it for a long time. One of them starts to laugh."
+    },
+    {
+      "requires": {
+        "flags": [
+          "mercy.unbowed"
+        ]
+      },
+      "text": "The Dominion’s ambassador is a sailor who was once picked out of the dark by a Commonwealth pilot. She asks for that pilot by name."
+    },
+    {
+      "requires": {
+        "flags": [
+          "truce.offered"
+        ]
+      },
+      "text": "Tesh and Okoro are seen sharing a table. They are comparing the number of ships they have each brought home."
+    },
+    {
+      "requires": {
+        "flags": [
+          "parley"
+        ]
+      },
+      "text": "It is Captain Marrin who proposes the toast. She objects to it first, for the record."
+    },
+    {
+      "requires": {
+        "flags": [
+          "verse.sung"
+        ]
+      },
+      "text": "Ninepence sings the welcome. It is the same verse. It was always meant for this."
+    }
+  ]
+}

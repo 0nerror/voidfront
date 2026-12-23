@@ -1,0 +1,426 @@
+{
+  "id": "k6-what-the-dead-owe",
+  "title": "What the Dead Owe",
+  "type": "defense",
+  "act": 3,
+  "location": "The foot of the Gate",
+  "threat": 5,
+  "sector": "gate-foot",
+  "start": {
+    "at": [
+      0,
+      80,
+      1500
+    ],
+    "yawDeg": 0
+  },
+  "after": [
+    "k5-cut-the-big-one"
+  ],
+  "description": "Dole can put the ring back. It needs a tug, a crew of lunatics, and nobody shooting at them. The Gate’s machines will be shooting at them.",
+  "briefing": [
+    {
+      "who": "dole",
+      "text": "I weld the ring on. The Gate wakes up. Then it either thanks me or eats me."
+    },
+    {
+      "who": "tarrow",
+      "text": "Four thousand years of interest on one debt. Let us see if they take cash."
+    },
+    {
+      "who": "ninepence",
+      "text": "They will not take cash, Mother."
+    },
+    {
+      "who": "osk",
+      "text": "Then they can have mine. I was only going to drink it."
+    }
+  ],
+  "advice": "Keep the tug alive. The machines go for it first.",
+  "units": [
+    {
+      "id": "wing",
+      "ship": "khx-jackal",
+      "count": 2,
+      "team": "friendly",
+      "at": {
+        "from": "player",
+        "distance": 60,
+        "bearingDeg": [
+          -90,
+          0
+        ]
+      },
+      "pilots": [
+        "osk",
+        "varga"
+      ],
+      "wing": true,
+      "order": {
+        "kind": "escort",
+        "units": [
+          "player"
+        ]
+      }
+    },
+    {
+      "id": "tug",
+      "ship": "khx-tinker",
+      "team": "friendly",
+      "at": [
+        0,
+        0,
+        1200
+      ],
+      "name": "Dole’s tug",
+      "order": {
+        "kind": "sail",
+        "path": [
+          [
+            0,
+            60,
+            -350
+          ]
+        ],
+        "leave": false,
+        "throttle": 0.5
+      }
+    },
+    {
+      "id": "scrapjaw",
+      "ship": "khx-scrapjaw",
+      "team": "friendly",
+      "at": [
+        420,
+        -40,
+        1100
+      ],
+      "name": "Scrapjaw"
+    },
+    {
+      "id": "first",
+      "ship": "anc-sentinel",
+      "count": 3,
+      "at": [
+        300,
+        260,
+        -1500
+      ],
+      "yawDeg": 180,
+      "when": {
+        "at": 7
+      },
+      "order": {
+        "kind": "assault",
+        "units": [
+          "tug"
+        ]
+      }
+    },
+    {
+      "id": "second",
+      "ship": "anc-sentinel",
+      "count": 3,
+      "at": [
+        -900,
+        160,
+        -1300
+      ],
+      "yawDeg": 200,
+      "when": {
+        "gone": "first",
+        "delay": 6
+      },
+      "order": {
+        "kind": "assault",
+        "units": [
+          "tug"
+        ]
+      }
+    },
+    {
+      "id": "custodian",
+      "ship": "anc-custodian",
+      "at": [
+        250,
+        140,
+        -2400
+      ],
+      "yawDeg": 180,
+      "when": {
+        "gone": "first",
+        "delay": 20
+      }
+    },
+    {
+      "id": "third",
+      "ship": "anc-sentinel",
+      "count": 3,
+      "at": [
+        900,
+        60,
+        -1300
+      ],
+      "yawDeg": 160,
+      "when": {
+        "gone": "second",
+        "delay": 6
+      },
+      "order": {
+        "kind": "assault",
+        "units": [
+          "tug"
+        ]
+      }
+    },
+    {
+      "id": "friends",
+      "ship": "syl-thistle",
+      "count": 3,
+      "team": "friendly",
+      "at": {
+        "from": "player",
+        "distance": 1500,
+        "bearingDeg": [
+          130,
+          8
+        ]
+      },
+      "when": {
+        "gone": "second",
+        "delay": 8
+      },
+      "doctrine": "sylari-dance"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "machines",
+      "kind": "destroy",
+      "text": "Hold off the machines",
+      "units": [
+        "first",
+        "second",
+        "third"
+      ]
+    },
+    {
+      "id": "tug",
+      "kind": "protect",
+      "text": "Keep Dole’s tug alive",
+      "units": [
+        "tug"
+      ]
+    },
+    {
+      "id": "custodian",
+      "kind": "destroy",
+      "text": "Destroy the Custodian",
+      "units": [
+        "custodian"
+      ],
+      "when": {
+        "arrived": "custodian"
+      },
+      "optional": true
+    }
+  ],
+  "beats": [
+    {
+      "when": {
+        "at": 2
+      },
+      "say": [
+        {
+          "who": "dole",
+          "text": "Welding torch, sandwiches, will and testament. Off we go."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "first"
+      },
+      "say": [
+        {
+          "who": "osk",
+          "text": "Here come the bailiffs."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "custodian"
+      },
+      "say": [
+        {
+          "who": "varga",
+          "text": "Oh, it has got a mum!"
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "friends"
+      },
+      "say": [
+        {
+          "who": "kesh",
+          "text": "Hello, thieves! We heard the song! We brought the chorus!"
+        },
+        {
+          "who": "varga",
+          "text": "I think that I am in love."
+        }
+      ]
+    },
+    {
+      "when": {
+        "hurt": {
+          "unit": "tug",
+          "below": 0.5
+        }
+      },
+      "say": [
+        {
+          "who": "dole",
+          "text": "I am on fire! Only a bit! Carry on!"
+        }
+      ]
+    },
+    {
+      "when": {
+        "gone": "second"
+      },
+      "say": [
+        {
+          "who": "keeper",
+          "text": "YOU CAME BACK. WE KEPT YOUR PLACE."
+        },
+        {
+          "who": "ninepence",
+          "text": "It knows us. It remembers the crew."
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "machines"
+      },
+      "say": [
+        {
+          "who": "dole",
+          "text": "Last weld. Everybody hold on to something that you own."
+        }
+      ]
+    }
+  ],
+  "consequences": {
+    "flags": [
+      "gate.spoken"
+    ],
+    "reputation": {
+      "kharad": 10
+    },
+    "trust": {
+      "osk": 8,
+      "varga": 8,
+      "dole": 8,
+      "ninepence": 6
+    }
+  },
+  "credits": 4000,
+  "won": [
+    {
+      "who": "dole",
+      "text": "It is holding. It is only waiting for somebody to say what happens now."
+    },
+    {
+      "who": "tarrow",
+      "text": "I have run markets all my life. Never had one go so quiet. Go on, then."
+    }
+  ],
+  "lost": [
+    {
+      "who": "dole",
+      "text": "I have more sandwiches. Go again."
+    }
+  ],
+  "choice": {
+    "prompt": "The heirs of the Gate’s last crew have come home. It wants its orders.",
+    "options": [
+      {
+        "id": "keep",
+        "label": "Take the old job back, and mind the door",
+        "reply": [
+          {
+            "who": "osk",
+            "text": "Does it pay?"
+          },
+          {
+            "who": "tarrow",
+            "text": "It will."
+          }
+        ],
+        "effects": {
+          "flags": [
+            "ending.kharad"
+          ],
+          "reputation": {},
+          "trust": {}
+        },
+        "ending": "kharad"
+      },
+      {
+        "id": "unity",
+        "label": "Hire everybody. It is a very big door",
+        "reply": [
+          {
+            "who": "varga",
+            "text": "A crew with Dominion lads on it? They will want uniforms."
+          },
+          {
+            "who": "ninepence",
+            "text": "Then we will teach them the song."
+          }
+        ],
+        "effects": {
+          "flags": [
+            "ending.unity"
+          ],
+          "reputation": {},
+          "trust": {}
+        },
+        "requires": {
+          "evidence": 4,
+          "reputation": {
+            "sylari": 0
+          }
+        },
+        "ending": "unity"
+      },
+      {
+        "id": "strip",
+        "label": "Open it, and see what it is worth",
+        "reply": [
+          {
+            "who": "ninepence",
+            "text": "You read the ring. You know what it said."
+          },
+          {
+            "who": "tarrow",
+            "text": "It said when it is safe. It is never safe."
+          }
+        ],
+        "effects": {
+          "flags": [
+            "ending.collapse"
+          ],
+          "reputation": {},
+          "trust": {}
+        },
+        "ending": "collapse"
+      }
+    ]
+  }
+}

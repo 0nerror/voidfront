@@ -1,0 +1,46 @@
+{
+  "id": "bazaar-roads",
+  "name": "Bazaar roads",
+  "environment": "rustline",
+  "lighting": "dust-light",
+  "spawn": {
+    "position": [
+      0,
+      0,
+      1400
+    ],
+    "yawDeg": 0
+  },
+  "boundary": 4600,
+  "ships": [],
+  "belts": [
+    {
+      "center": [
+        1700,
+        -150,
+        -700
+      ],
+      "count": 110,
+      "seed": 303,
+      "inner": 0,
+      "outer": 850,
+      "minSize": 6,
+      "maxSize": 90,
+      "thickness": 320
+    },
+    {
+      "center": [
+        -1700,
+        120,
+        900
+      ],
+      "count": 110,
+      "seed": 304,
+      "inner": 0,
+      "outer": 850,
+      "minSize": 6,
+      "maxSize": 90,
+      "thickness": 320
+    }
+  ]
+}

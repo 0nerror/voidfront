@@ -191,7 +191,7 @@ export const capitalSchema = z.object({
       prefix: z.string().min(1),
       hull: z.number().positive(),
       turnRateDeg: z.number().positive(),
-      prefers: z.enum(['fighter', 'capital']),
+      prefers: z.enum(['fighter', 'capital', 'capital-only']),
     }),
   ),
 });
@@ -365,6 +365,8 @@ export const difficultySchema = z.object({
   /** Chances of answering a gun threat and a missile. */
   evade: z.number().min(0).max(1),
   decoy: z.number().min(0).max(1),
+  /** Share of incoming damage the player's own ship takes. Everyone else always takes all of it. */
+  harm: z.number().positive().max(1),
 });
 
 export const encounterSchema = z.object({
@@ -486,7 +488,7 @@ export const labShotSchema = z.object({
   id: z.string().regex(/^[a-z-]+$/),
   name: z.string().min(1),
   caption: z.string().min(1),
-  subject: z.enum(['fighter', 'capital']),
+  subject: z.enum(['fighter', 'capital', 'capital-only']),
   /** Position along the demo flight path, 0..1 */
   start: z.number().min(0).max(1),
   speed: z.number().nonnegative(),

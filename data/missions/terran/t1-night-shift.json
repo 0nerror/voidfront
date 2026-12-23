@@ -1,0 +1,340 @@
+{
+  "id": "t1-night-shift",
+  "title": "Night Shift",
+  "type": "patrol",
+  "act": 1,
+  "location": "Cassander Reach",
+  "threat": 1,
+  "sector": "cassander-field",
+  "start": {
+    "at": [
+      0,
+      0,
+      1400
+    ],
+    "yawDeg": 0
+  },
+  "description": "Three sensor buoys on the edge of the Reach have started talking when nobody asked them anything. Fly the line, wake them up one at a time, and come home.",
+  "briefing": [
+    {
+      "who": "vale",
+      "text": "Routine patrol. Three buoys, one lap, home before the coffee goes cold."
+    },
+    {
+      "who": "halloran",
+      "text": "They have been transmitting on a band we never gave them. I would love to know who taught them that."
+    },
+    {
+      "who": "lindqvist",
+      "text": "Commander, has a routine patrol ever once been routine?"
+    },
+    {
+      "who": "vale",
+      "text": "Keep your wing close, Ensign, and we may find out."
+    }
+  ],
+  "advice": "Anything flies here. Get within 180 metres of a buoy and stay there until it answers.",
+  "units": [
+    {
+      "id": "wing",
+      "ship": "tcn-halberd",
+      "count": 2,
+      "team": "friendly",
+      "at": {
+        "from": "player",
+        "distance": 60,
+        "bearingDeg": [
+          -90,
+          0
+        ]
+      },
+      "pilots": [
+        "okoro",
+        "lindqvist"
+      ],
+      "wing": true,
+      "order": {
+        "kind": "escort",
+        "units": [
+          "player"
+        ]
+      }
+    },
+    {
+      "id": "buoys-near",
+      "ship": "obj-beacon",
+      "team": "neutral",
+      "at": [
+        -420,
+        40,
+        420
+      ],
+      "name": "Buoy 1",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "buoys-mid",
+      "ship": "obj-beacon",
+      "team": "neutral",
+      "at": [
+        420,
+        -70,
+        -420
+      ],
+      "name": "Buoy 2",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "buoys-far",
+      "ship": "obj-beacon",
+      "team": "neutral",
+      "at": [
+        1500,
+        90,
+        -1050
+      ],
+      "name": "Buoy 3",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "cassander",
+      "ship": "obj-terran-wreck",
+      "team": "neutral",
+      "at": [
+        -1550,
+        -40,
+        -1500
+      ],
+      "yawDeg": 40,
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "raiders",
+      "ship": "vdm-falx",
+      "count": 2,
+      "at": {
+        "from": "player",
+        "distance": 1900,
+        "bearingDeg": [
+          -20,
+          8
+        ]
+      },
+      "when": {
+        "near": {
+          "unit": "buoys-mid",
+          "range": 600
+        }
+      }
+    },
+    {
+      "id": "hunters",
+      "ship": "vdm-falx",
+      "count": 2,
+      "at": {
+        "from": "player",
+        "distance": 2000,
+        "bearingDeg": [
+          35,
+          -6
+        ]
+      },
+      "when": {
+        "gone": "raiders",
+        "delay": 6
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "buoys",
+      "kind": "scan",
+      "text": "Check the three buoys",
+      "units": [
+        "buoys-near",
+        "buoys-mid",
+        "buoys-far"
+      ],
+      "range": 180,
+      "seconds": 2.5
+    },
+    {
+      "id": "raiders",
+      "kind": "destroy",
+      "text": "Drive off the Dominion interceptors",
+      "units": [
+        "raiders",
+        "hunters"
+      ],
+      "when": {
+        "arrived": "raiders"
+      }
+    },
+    {
+      "id": "wreck",
+      "kind": "scan",
+      "text": "Fly past the wreck of the Cassander",
+      "units": [
+        "cassander"
+      ],
+      "range": 260,
+      "seconds": 4,
+      "optional": true
+    }
+  ],
+  "beats": [
+    {
+      "when": {
+        "at": 2
+      },
+      "say": [
+        {
+          "who": "okoro",
+          "text": "Vigil Two, on your left. Nice quiet night."
+        },
+        {
+          "who": "lindqvist",
+          "text": "Vigil Three. Do not say quiet."
+        }
+      ]
+    },
+    {
+      "when": {
+        "near": {
+          "unit": "buoys-near",
+          "range": 260
+        }
+      },
+      "say": [
+        {
+          "who": "halloran",
+          "text": "Reading you through the buoy. It is repeating a pattern. Eleven beats, a rest, eleven beats."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "raiders"
+      },
+      "say": [
+        {
+          "who": "vale",
+          "text": "Two contacts, no transponders. Dominion interceptors. Weapons free."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "hunters"
+      },
+      "say": [
+        {
+          "who": "okoro",
+          "text": "Second pair, coming in high. They wanted us looking the other way."
+        }
+      ]
+    },
+    {
+      "when": {
+        "gone": "hunters"
+      },
+      "say": [
+        {
+          "who": "lindqvist",
+          "text": "And stay out!"
+        },
+        {
+          "who": "okoro",
+          "text": "They were not here for us, you know. They were here for the buoys."
+        }
+      ]
+    },
+    {
+      "when": {
+        "near": {
+          "unit": "cassander",
+          "range": 700
+        }
+      },
+      "say": [
+        {
+          "who": "okoro",
+          "text": "There she is. Nine years. I knew some of them."
+        },
+        {
+          "who": "vale",
+          "text": "Give her some room, Vigil. That is a grave."
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "wreck"
+      },
+      "say": [
+        {
+          "who": "halloran",
+          "text": "Odd. Drive failure, the report says. That hull is burned from the front."
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "buoys"
+      },
+      "say": [
+        {
+          "who": "halloran",
+          "text": "All three, same eleven beats. Nobody is jamming them. They are listening to something, and singing along."
+        }
+      ]
+    }
+  ],
+  "consequences": {
+    "flags": [],
+    "reputation": {
+      "terran": 5,
+      "veyr": -3
+    },
+    "trust": {
+      "okoro": 3,
+      "lindqvist": 5
+    }
+  },
+  "bonus": {
+    "wreck": {
+      "flags": [
+        "saw.cassander"
+      ],
+      "reputation": {},
+      "trust": {
+        "vale": 4
+      }
+    }
+  },
+  "credits": 0,
+  "won": [
+    {
+      "who": "vale",
+      "text": "Good work. Dominion interceptors shooting at buoys. Somebody over there is nervous."
+    },
+    {
+      "who": "halloran",
+      "text": "The signal comes from the Gate. Which is not supposed to have anything left to say."
+    }
+  ],
+  "lost": [
+    {
+      "who": "vale",
+      "text": "We have you on the beacon. Get some rest. The buoys are not going anywhere."
+    }
+  ]
+}

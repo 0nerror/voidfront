@@ -1,0 +1,319 @@
+{
+  "id": "k4-bazaar-burning",
+  "title": "Bazaar Burning",
+  "type": "defense",
+  "act": 2,
+  "location": "The Bazaar",
+  "threat": 4,
+  "sector": "bazaar-roads",
+  "start": {
+    "at": [
+      250,
+      140,
+      700
+    ],
+    "yawDeg": 0
+  },
+  "after": [
+    "k3-grandmothers-map"
+  ],
+  "description": "The Dominion has come for its stolen relay core, with corvettes. The Bazaar can move at walking pace. Eleven thousand people live there, and most of them are arguing about whether to leave.",
+  "briefing": [
+    {
+      "who": "tarrow",
+      "text": "I have offered to sell them their core back. They have offered to set fire to my house."
+    },
+    {
+      "who": "dole",
+      "text": "I can get the engines hot in three minutes. Maybe four. Maybe not at all."
+    },
+    {
+      "who": "tarrow",
+      "text": "Then we need three minutes, or four, or a miracle. Go and be one."
+    }
+  ],
+  "advice": "Corvettes shoot slowly and hit hard. Kill their engines and they stop being anybody’s problem.",
+  "units": [
+    {
+      "id": "wing",
+      "ship": "khx-jackal",
+      "count": 2,
+      "team": "friendly",
+      "at": {
+        "from": "player",
+        "distance": 60,
+        "bearingDeg": [
+          -90,
+          0
+        ]
+      },
+      "pilots": [
+        "osk",
+        "varga"
+      ],
+      "wing": true,
+      "order": {
+        "kind": "escort",
+        "units": [
+          "player"
+        ]
+      }
+    },
+    {
+      "id": "bazaar",
+      "ship": "khx-bazaar",
+      "team": "friendly",
+      "at": [
+        0,
+        -80,
+        0
+      ],
+      "name": "The Bazaar",
+      "order": {
+        "kind": "sail",
+        "path": [
+          [
+            0,
+            -80,
+            -900
+          ]
+        ],
+        "leave": false,
+        "throttle": 0.2
+      }
+    },
+    {
+      "id": "tinker",
+      "ship": "khx-tinker",
+      "team": "friendly",
+      "at": [
+        -480,
+        40,
+        200
+      ],
+      "name": "Tinker"
+    },
+    {
+      "id": "scouts",
+      "ship": "vdm-pilum",
+      "count": 2,
+      "at": [
+        400,
+        200,
+        -2800
+      ],
+      "yawDeg": 180,
+      "when": {
+        "at": 6
+      }
+    },
+    {
+      "id": "corvette-a",
+      "ship": "vdm-scutum",
+      "at": [
+        -700,
+        60,
+        -2900
+      ],
+      "yawDeg": 170,
+      "name": "VDS Ledgerline",
+      "when": {
+        "at": 15
+      },
+      "order": {
+        "kind": "assault",
+        "units": [
+          "bazaar"
+        ]
+      }
+    },
+    {
+      "id": "bombers",
+      "ship": "vdm-onager",
+      "count": 2,
+      "at": [
+        1500,
+        240,
+        -2500
+      ],
+      "yawDeg": 150,
+      "when": {
+        "at": 48
+      },
+      "order": {
+        "kind": "assault",
+        "units": [
+          "bazaar"
+        ]
+      }
+    },
+    {
+      "id": "corvette-b",
+      "ship": "vdm-scutum",
+      "at": [
+        1100,
+        20,
+        -2900
+      ],
+      "yawDeg": 160,
+      "name": "VDS Arrears",
+      "when": {
+        "at": 62
+      },
+      "order": {
+        "kind": "assault",
+        "units": [
+          "bazaar"
+        ]
+      }
+    },
+    {
+      "id": "last",
+      "ship": "vdm-falx",
+      "count": 3,
+      "at": {
+        "from": "bazaar",
+        "distance": 2300,
+        "bearingDeg": [
+          -60,
+          8
+        ]
+      },
+      "when": {
+        "gone": "bombers",
+        "delay": 10
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "attack",
+      "kind": "destroy",
+      "text": "Destroy the corvettes and the bombers",
+      "units": [
+        "corvette-a",
+        "corvette-b",
+        "bombers"
+      ]
+    },
+    {
+      "id": "bazaar",
+      "kind": "protect",
+      "text": "Save the Bazaar",
+      "units": [
+        "bazaar"
+      ]
+    },
+    {
+      "id": "tinker",
+      "kind": "protect",
+      "text": "Keep the Tinker flying",
+      "units": [
+        "tinker"
+      ],
+      "optional": true
+    }
+  ],
+  "beats": [
+    {
+      "when": {
+        "at": 1.5
+      },
+      "say": [
+        {
+          "who": "osk",
+          "text": "That is home, that is. Nobody burns home."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "corvette-a"
+      },
+      "say": [
+        {
+          "who": "varga",
+          "text": "Big one! Very big one! Two big ones if you count my hands shaking!"
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "bombers"
+      },
+      "say": [
+        {
+          "who": "ninepence",
+          "text": "Bombers, going for the market deck. There are children on the market deck."
+        }
+      ]
+    },
+    {
+      "when": {
+        "hurt": {
+          "unit": "bazaar",
+          "below": 0.6
+        }
+      },
+      "say": [
+        {
+          "who": "tarrow",
+          "text": "That was the spice hall! Do you know what spices COST?"
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "corvette-b"
+      },
+      "say": [
+        {
+          "who": "dole",
+          "text": "Second corvette. Engines are at sixty percent. I am kicking them."
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "attack"
+      },
+      "say": [
+        {
+          "who": "tarrow",
+          "text": "They are burning. We are not. Drinks are half price. Do not tell anybody."
+        }
+      ]
+    }
+  ],
+  "consequences": {
+    "flags": [
+      "bazaar.stands"
+    ],
+    "reputation": {
+      "kharad": 10,
+      "veyr": -5
+    },
+    "trust": {
+      "osk": 6,
+      "varga": 6,
+      "tarrow": 6
+    }
+  },
+  "credits": 1500,
+  "won": [
+    {
+      "who": "tarrow",
+      "text": "Eleven thousand people, and every one of them has told me how they would have done it."
+    },
+    {
+      "who": "dole",
+      "text": "The core we took kept a relay singing at the Gate. Without it that relay has gone quiet, and the Gate has gone loud. Mother, I think that we broke something."
+    }
+  ],
+  "lost": [
+    {
+      "who": "tarrow",
+      "text": "I have been burned out of better places. Up. Again."
+    }
+  ]
+}

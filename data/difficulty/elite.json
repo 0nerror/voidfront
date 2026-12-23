@@ -9,5 +9,6 @@
   "attackers": 3,
   "missileSeconds": 8.5,
   "evade": 0.92,
-  "decoy": 0.88
+  "decoy": 0.88,
+  "harm": 1
 }

@@ -1,0 +1,217 @@
+[
+  {
+    "id": "f-terran",
+    "title": "The Terran Commonwealth",
+    "topic": "Factions",
+    "text": [
+      "Forty worlds, one parliament, and a fleet built by committee. The Commonwealth believes that any problem can be solved if everybody sits down together. It is right more often than its enemies would like.",
+      "Its ships are modular and easy to mend. Its pilots are taught that missiles are cheaper than letters home."
+    ]
+  },
+  {
+    "id": "f-veyr",
+    "title": "The Veyr Dominion",
+    "topic": "Factions",
+    "text": [
+      "An empire of oaths. A Dominion soldier swears to a line, a legate and an emperor, in that order. They fight in formation, share their targets, and do not retreat until they are told to.",
+      "Dominion armour is laid down in ribs and plates, with a crown of vanes over the bridge. The crown has no purpose that anybody has ever explained."
+    ]
+  },
+  {
+    "id": "f-sylari",
+    "title": "The Sylari Collective",
+    "topic": "Factions",
+    "text": [
+      "The Sylari do not build ships. They raise them. A hull takes nine years to grow, and is spoken to throughout.",
+      "They fight in pairs, turning about one another. They rely on speed, shields and confusion, because a grown hull heals slowly and is mourned when it does not."
+    ]
+  },
+  {
+    "id": "f-kharad",
+    "title": "The Kharad Expanse",
+    "topic": "Factions",
+    "text": [
+      "Not a nation. A habit. The Kharad live on the wrecks along the Rustline, and make their ships from anything that will hold a weld.",
+      "No two are alike, and none is the same on both sides. Their pilots wait among the rocks with the engines cold, and settle matters at close range."
+    ]
+  },
+  {
+    "id": "g-gate",
+    "title": "The Gate",
+    "topic": "The Gate",
+    "text": [
+      "A ring a thousand kilometres round, broken in one place. It was old before any of the four peoples had learned to fly. The wreckage of the break lies thrown outward, away from it."
+    ]
+  },
+  {
+    "id": "g-beats",
+    "title": "Eleven beats",
+    "topic": "The Gate",
+    "text": [
+      "The buoys, the relays and the wrecks all carry one signal: eleven beats and a rest. It is not a code. It does not change. The Sylari say that it is a pulse."
+    ],
+    "requires": {
+      "flags": [
+        "evidence.pulse"
+      ]
+    }
+  },
+  {
+    "id": "g-cassander",
+    "title": "The last hour of the Cassander",
+    "topic": "The Gate",
+    "text": [
+      "TCS Cassander reached the foot of the Gate nine years ago and sent one ping. It was answered. Fourteen minutes later a ship of no known kind came out from behind the ring, and fired once.",
+      "The first report said all of this. The second report, which replaced it, is four lines long."
+    ],
+    "requires": {
+      "flags": [
+        "evidence.cassander"
+      ]
+    }
+  },
+  {
+    "id": "g-picket",
+    "title": "Guns facing inward",
+    "topic": "The Gate",
+    "text": [
+      "Every fixed gun on the Ember line is trained on the Gate, not on the Commonwealth. The relays between them broadcast noise on one frequency, without a stop. It is the frequency of the eleven beats."
+    ],
+    "requires": {
+      "flags": [
+        "evidence.picket"
+      ]
+    }
+  },
+  {
+    "id": "g-archive",
+    "title": "The First Closing",
+    "topic": "The Gate",
+    "text": [
+      "From the sealed record: They went in and drew it shut behind them. To us they gave the outer watch. They said: keep it quiet, and keep it shut, and we will send word when it is done.",
+      "No word was sent. The watch became a post, and the post a border, and the border an empire."
+    ],
+    "requires": {
+      "flags": [
+        "evidence.archive"
+      ]
+    }
+  },
+  {
+    "id": "g-weapon",
+    "title": "Kest’s lance",
+    "topic": "The Gate",
+    "text": [
+      "The drawings show a lance the length of a cruiser, meant for one shot at the old wound. A note in the margin says: something on the far side leans on it. We need only cut, and it will do the rest."
+    ],
+    "requires": {
+      "flags": [
+        "evidence.weapon"
+      ]
+    }
+  },
+  {
+    "id": "a-what",
+    "title": "What Aetherium is",
+    "topic": "Aetherium",
+    "text": [
+      "Found nowhere but near the Gate. A thimble of it will run a cruiser for a month. It is found in drifts and veins, always along the line of the break, and there is always a little more than there was last year."
+    ]
+  },
+  {
+    "id": "a-scar",
+    "title": "Scar tissue",
+    "topic": "Aetherium",
+    "text": [
+      "Aetherium is not what the Gate burns. It is what the Gate bleeds. Raw, it is no use to it. Refined, it closes the wound.",
+      "The Gate cannot refine it. So it sang until somebody came who could."
+    ],
+    "requires": {
+      "flags": [
+        "evidence.hunger"
+      ]
+    }
+  },
+  {
+    "id": "p-corrigan",
+    "title": "Corrigan Station",
+    "topic": "Places",
+    "text": [
+      "A refinery, a school and four thousand people, eleven days’ flight from the nearest thing that could be called a town. The Commonwealth calls it a forward supply point. The people who live there call it Corrigan, and mend shoes."
+    ]
+  },
+  {
+    "id": "p-maze",
+    "title": "The Rust Maze",
+    "topic": "Places",
+    "text": [
+      "Nobody knows how many wrecks are in the Maze. The Kharad know how many are left, which is a different number."
+    ]
+  },
+  {
+    "id": "p-grove",
+    "title": "The Quiet Grove",
+    "topic": "Places",
+    "text": [
+      "A ship, a forest and a city of twelve thousand. The Sylari vote in their sleep there, and wake up having decided."
+    ]
+  },
+  {
+    "id": "p-line",
+    "title": "The Ember line",
+    "topic": "Places",
+    "text": [
+      "Three hundred years old and four thousand kilometres long. Dominion children are told that the stars would go out if the line broke. It is meant as a figure of speech."
+    ]
+  },
+  {
+    "id": "h-signal",
+    "title": "The signal",
+    "topic": "History",
+    "text": [
+      "In one ten-year span, the Commonwealth, the Sylari and half a dozen lesser powers all detected the same faint call from an empty part of the map. Every one of them thought that they were the only ones."
+    ]
+  },
+  {
+    "id": "h-song",
+    "title": "The verse that is not sung",
+    "topic": "History",
+    "text": [
+      "Left at the broken moon, down past the widow, and there she lies who would not leave the door.",
+      "The hulls at the end of those directions are Kharad work, and four thousand years old."
+    ],
+    "requires": {
+      "flags": [
+        "evidence.song"
+      ]
+    }
+  },
+  {
+    "id": "h-heirs",
+    "title": "Writing on the ring",
+    "topic": "History",
+    "text": [
+      "Cut into the inner face of the Gate, in old Kharad script, where only somebody working on it would see: We stay outside, so that somebody can open it again when it is safe."
+    ],
+    "requires": {
+      "flags": [
+        "evidence.heirs"
+      ]
+    }
+  },
+  {
+    "id": "h-builders",
+    "title": "The builders",
+    "topic": "History",
+    "text": [
+      "They were not destroyed. Something was coming along the network, from door to door, and they could not stop it. So they went to meet it, and shut the doors behind them, with themselves on the wrong side.",
+      "Something broke this door from within. It was either the thing they went to hold, or somebody trying to come home."
+    ],
+    "requires": {
+      "flags": [
+        "evidence.cassander"
+      ],
+      "evidence": 4
+    }
+  }
+]

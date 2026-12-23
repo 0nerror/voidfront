@@ -1,0 +1,137 @@
+[
+  {
+    "id": "aluen",
+    "name": "Speaker Aluen",
+    "callsign": "Canopy",
+    "faction": "sylari",
+    "role": "commander",
+    "bio": "Speaks for the Quiet Grove when the Grove cannot agree with itself. Aluen has heard the Gate since childhood and calls it a voice in another room.",
+    "portrait": {
+      "skin": "#a9d8c2",
+      "hair": "#1f7a5c",
+      "style": "fronds",
+      "eyes": "#e8c23a",
+      "feature": "markings",
+      "jaw": 0.35,
+      "brow": -0.15
+    }
+  },
+  {
+    "id": "ithil",
+    "name": "Ithil Moss-on-Stone",
+    "callsign": "Stillwater",
+    "faction": "sylari",
+    "role": "wingman",
+    "bio": "Flew for three seasons before speaking to the squadron. What Moss said then was: turn earlier.",
+    "portrait": {
+      "skin": "#86c2ae",
+      "hair": "#c8e6d0",
+      "style": "crest",
+      "eyes": "#4fd0ff",
+      "feature": "lines",
+      "jaw": 0.45,
+      "brow": 0.05
+    },
+    "barks": {
+      "kill": [
+        "It is quiet there now.",
+        "Returned.",
+        "That one is finished."
+      ],
+      "hurt": [
+        "I am torn.",
+        "The bark is broken. The wood is not."
+      ],
+      "ack": [
+        "I hear.",
+        "I turn.",
+        "Yes."
+      ],
+      "praise": [
+        "You turned earlier. Good.",
+        "The Grove will remember that.",
+        "Like water."
+      ],
+      "lost": [
+        "Plant something for me.",
+        "I am falling. It is not so bad."
+      ]
+    }
+  },
+  {
+    "id": "kesh",
+    "name": "Kesh Quickthorn",
+    "callsign": "Quickthorn",
+    "faction": "sylari",
+    "role": "hotshot",
+    "bio": "Grown for the garden, ran off to the fighters. Quickthorn hums on an open channel and will not be told.",
+    "portrait": {
+      "skin": "#bfe6b0",
+      "hair": "#e05aa0",
+      "style": "fronds",
+      "eyes": "#ff7ac8",
+      "feature": "markings",
+      "jaw": 0.2,
+      "brow": -0.4
+    },
+    "barks": {
+      "kill": [
+        "Snip!",
+        "Too slow, too slow!",
+        "Pretty lights!"
+      ],
+      "hurt": [
+        "Petals! They hit my petals!",
+        "Ouch! Rude!"
+      ],
+      "ack": [
+        "Going, going!",
+        "Oh good.",
+        "Watch this."
+      ],
+      "praise": [
+        "Ooh. Do it again.",
+        "You are nearly as good as me.",
+        "I am going to steal that."
+      ],
+      "lost": [
+        "Oh. That was the important one.",
+        "Catch me!"
+      ]
+    }
+  },
+  {
+    "id": "orrin",
+    "name": "Orrin of the Loom",
+    "callsign": "Loom",
+    "faction": "sylari",
+    "role": "specialist",
+    "bio": "Grows ships. Orrin’s hands are stained green to the elbow, and they apologise to hulls before cutting them.",
+    "portrait": {
+      "skin": "#9ccfd6",
+      "hair": "#2e4a7a",
+      "style": "long",
+      "eyes": "#b8ff6a",
+      "feature": "none",
+      "jaw": 0.4,
+      "brow": -0.1
+    }
+  },
+  {
+    "id": "nacre",
+    "name": "Nacre Undertow",
+    "callsign": "Undertow",
+    "faction": "sylari",
+    "role": "intelligence",
+    "bio": "Lived four years on a Commonwealth station as someone else. Undertow came back with good coffee and a poor opinion of everyone.",
+    "portrait": {
+      "skin": "#c6dcea",
+      "hair": "#0f2f3f",
+      "style": "bun",
+      "eyes": "#20c9b8",
+      "feature": "mask",
+      "jaw": 0.35,
+      "brow": 0.2
+    }
+  }
+]

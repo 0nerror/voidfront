@@ -10,6 +10,8 @@ const TURN_SECONDS = 6;
 const RECONSIDER = 1.2;
 /** Escorts answer anything this close to their charge. */
 const ESCORT_RANGE = 1500;
+/** Seconds a hit is held against whoever landed it. */
+const GRUDGE = 7;
 const HOLD_RANGE = 2200;
 /** Pilots further than this from the player are simulated at a third of the rate. */
 const DISTANT = 2600;
@@ -93,10 +95,17 @@ export class Squadron {
         continue;
       }
       const held = this.choice.get(brain);
-      const target = this.nearest(brain.craft, candidates, taken, held ?? null);
+      const target = this.provoked(brain.craft, foes) ?? this.nearest(brain.craft, candidates, taken, held ?? null);
       if (target) taken.add(target);
       this.choice.set(brain, target);
     }
+  }
+
+  /** A fighter sent after something else still turns on whoever is shooting it. A bomber does not. */
+  private provoked(craft: Craft, foes: readonly Craft[]): Craft | null {
+    const by = craft.lastHitBy;
+    if (this.orders.kind !== 'assault' || craft.def.class === 'bomber' || !by?.alive || by.large || craft.sinceHit > GRUDGE || !foes.includes(by)) return null;
+    return by.flight.position.distanceTo(craft.flight.position) < ESCORT_RANGE ? by : null;
   }
 
   private eligible(foes: readonly Craft[]): readonly Craft[] {

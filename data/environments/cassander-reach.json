@@ -1,0 +1,110 @@
+{
+  "id": "cassander-reach",
+  "name": "Cassander Reach",
+  "nebula": {
+    "seed": 23.4,
+    "void": "#040a1c",
+    "deep": "#0d2350",
+    "body": "#1f4f93",
+    "warm": "#6f8fd8",
+    "bright": "#d9f1ff",
+    "cool": "#23b7c9",
+    "coreDirection": [
+      0.6,
+      0.15,
+      -0.8
+    ],
+    "density": 0.85
+  },
+  "stars": {
+    "count": 5000,
+    "heroCount": 44,
+    "seed": 865
+  },
+  "sun": {
+    "color": "#eaf6ff",
+    "halo": "#6fb4ff",
+    "size": 4.2
+  },
+  "planets": [
+    {
+      "kind": "rock",
+      "position": [
+        -430,
+        -260,
+        -640
+      ],
+      "radius": 230,
+      "seed": 5.2,
+      "colors": [
+        "#1d3a5f",
+        "#4d7ba3",
+        "#b9d4e6",
+        "#f3f8fb"
+      ],
+      "atmosphere": "#8fd0ff"
+    },
+    {
+      "kind": "gas",
+      "position": [
+        620,
+        190,
+        -420
+      ],
+      "radius": 58,
+      "seed": 9.1,
+      "colors": [
+        "#30346b",
+        "#6b79c4",
+        "#c3c8ee",
+        "#e9d6c8"
+      ],
+      "atmosphere": "#a4b4ff",
+      "ring": {
+        "inner": 1.4,
+        "outer": 2.3,
+        "colors": [
+          "#a9b6d8",
+          "#54608f"
+        ],
+        "tilt": [
+          0.25,
+          0,
+          0.4
+        ]
+      }
+    }
+  ],
+  "gate": {
+    "position": [
+      210,
+      120,
+      -720
+    ],
+    "radius": 30,
+    "rotation": [
+      0.1,
+      0.42,
+      0.2
+    ]
+  },
+  "asteroids": {
+    "count": 200,
+    "seed": 257,
+    "inner": 70,
+    "outer": 1500,
+    "minSize": 1.5,
+    "maxSize": 52,
+    "thickness": 200,
+    "rock": {
+      "base": "#7f8ca8",
+      "vein": "#6fd6ff",
+      "shadowTint": "#101b4a",
+      "lightTint": "#eaf2ff"
+    }
+  },
+  "dust": {
+    "count": 420,
+    "radius": 110
+  }
+}

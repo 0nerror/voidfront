@@ -1,0 +1,350 @@
+{
+  "id": "s5-blackout",
+  "title": "Blackout",
+  "type": "sabotage",
+  "act": 3,
+  "location": "Corrigan roads",
+  "threat": 4,
+  "sector": "corrigan-roads",
+  "start": {
+    "at": [
+      -900,
+      200,
+      2400
+    ],
+    "yawDeg": -15
+  },
+  "after": [
+    "s4-the-open-hand"
+  ],
+  "classes": [
+    "ew-fighter",
+    "bomber",
+    "experimental"
+  ],
+  "issue": "syl-veil",
+  "description": "The Commonwealth frigate Resolute is taking refined Aetherium to the Gate, as fast as she can go. Stop her engines. Do not sink her. There are three hundred people aboard, and you have met some of them.",
+  "briefing": [
+    {
+      "who": "nacre",
+      "text": "I know this ship. I served coffee on it. Engines aft, low, badly shielded. They complained about it all the time."
+    },
+    {
+      "who": "kesh",
+      "text": "Why stop them at all? If it is hurt, and that heals it?"
+    },
+    {
+      "who": "aluen",
+      "text": "Because we do not know what it wants to do once it can stand."
+    },
+    {
+      "who": "ithil",
+      "text": "Stop the ship. Not the hearts."
+    }
+  ],
+  "advice": "Ion guns strip shields and stop systems. Aim at the engines with the ship system key. If the frigate is destroyed, you have failed.",
+  "units": [
+    {
+      "id": "wing",
+      "ship": "syl-thistle",
+      "count": 2,
+      "team": "friendly",
+      "at": {
+        "from": "player",
+        "distance": 60,
+        "bearingDeg": [
+          -90,
+          0
+        ]
+      },
+      "pilots": [
+        "ithil",
+        "kesh"
+      ],
+      "wing": true,
+      "order": {
+        "kind": "escort",
+        "units": [
+          "player"
+        ]
+      }
+    },
+    {
+      "id": "resolute",
+      "ship": "tcn-resolute",
+      "at": [
+        0,
+        0,
+        300
+      ],
+      "yawDeg": 0,
+      "name": "TCS Resolute",
+      "order": {
+        "kind": "sail",
+        "path": [
+          [
+            0,
+            0,
+            -3600
+          ]
+        ],
+        "leave": true,
+        "throttle": 0.34
+      }
+    },
+    {
+      "id": "drover",
+      "ship": "tcn-drover",
+      "count": 2,
+      "team": "neutral",
+      "at": [
+        300,
+        40,
+        500
+      ],
+      "yawDeg": 0,
+      "name": "Drover",
+      "order": {
+        "kind": "sail",
+        "path": [
+          [
+            300,
+            40,
+            -3600
+          ]
+        ],
+        "leave": true,
+        "throttle": 0.25
+      }
+    },
+    {
+      "id": "guard",
+      "ship": "tcn-halberd",
+      "count": 2,
+      "at": [
+        250,
+        160,
+        700
+      ],
+      "yawDeg": 0,
+      "order": {
+        "kind": "escort",
+        "units": [
+          "resolute"
+        ]
+      }
+    },
+    {
+      "id": "scramble",
+      "ship": "tcn-stiletto",
+      "count": 2,
+      "at": {
+        "from": "resolute",
+        "distance": 1700,
+        "bearingDeg": [
+          -120,
+          8
+        ]
+      },
+      "when": {
+        "hurt": {
+          "unit": "resolute",
+          "below": 0.93
+        },
+        "delay": 4
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "engines",
+      "kind": "disable",
+      "text": "Stop the frigate’s engines, without sinking her",
+      "unit": "resolute",
+      "system": "Engines",
+      "intact": true
+    },
+    {
+      "id": "away",
+      "kind": "reach",
+      "text": "Slip away",
+      "at": [
+        -1900,
+        240,
+        2300
+      ],
+      "radius": 320,
+      "when": {
+        "done": "engines"
+      }
+    },
+    {
+      "id": "cargo",
+      "kind": "scan",
+      "text": "Look inside the transports",
+      "units": [
+        "drover"
+      ],
+      "range": 170,
+      "seconds": 2.5,
+      "optional": true
+    }
+  ],
+  "beats": [
+    {
+      "when": {
+        "at": 2
+      },
+      "say": [
+        {
+          "who": "nacre",
+          "text": "Dark and quiet. Follow the Resolute’s wake. Her lookouts are looking forward. They always are."
+        }
+      ]
+    },
+    {
+      "when": {
+        "near": {
+          "unit": "resolute",
+          "range": 900
+        }
+      },
+      "say": [
+        {
+          "who": "marrin",
+          "text": "Resolute to all hands, contacts astern! Why does nobody ever listen to me about the stern?"
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "scramble"
+      },
+      "say": [
+        {
+          "who": "ithil",
+          "text": "They have called for wings. Finish it."
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "cargo"
+      },
+      "say": [
+        {
+          "who": "orrin",
+          "text": "Four hundred tonnes, all refined. That would close a third of the wound in an hour."
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "engines"
+      },
+      "say": [
+        {
+          "who": "nacre",
+          "text": "Her lights are out, and she is still breathing. Lovely. Go."
+        }
+      ]
+    }
+  ],
+  "consequences": {
+    "flags": [
+      "resolute.stopped"
+    ],
+    "reputation": {
+      "sylari": 6,
+      "terran": -6
+    },
+    "trust": {
+      "ithil": 5,
+      "nacre": 6
+    }
+  },
+  "bonus": {
+    "cargo": {
+      "flags": [
+        "saw.cargo"
+      ],
+      "reputation": {},
+      "trust": {
+        "orrin": 4
+      }
+    }
+  },
+  "credits": 2000,
+  "won": [
+    {
+      "who": "nacre",
+      "text": "Not one death. I checked twice. Marrin is composing a very long complaint."
+    },
+    {
+      "who": "aluen",
+      "text": "That leaves the Aetherium. It is ours to spend now. All of it."
+    }
+  ],
+  "lost": [
+    {
+      "who": "ithil",
+      "text": "Too loud. Or too much. Again, softer."
+    }
+  ],
+  "choice": {
+    "prompt": "Four hundred tonnes of refined Aetherium are drifting with nobody at the helm.",
+    "options": [
+      {
+        "id": "feed",
+        "label": "Send some to the Gate, to ease it",
+        "reply": [
+          {
+            "who": "orrin",
+            "text": "It stopped shaking. Just for a moment. Did you hear?"
+          },
+          {
+            "who": "nacre",
+            "text": "I heard. So did everybody else."
+          }
+        ],
+        "effects": {
+          "flags": [
+            "gate.fed"
+          ],
+          "reputation": {
+            "sylari": 8,
+            "veyr": -10
+          },
+          "trust": {
+            "orrin": 10,
+            "nacre": -4
+          }
+        }
+      },
+      {
+        "id": "return",
+        "label": "Give it back, and ask to talk",
+        "reply": [
+          {
+            "who": "marrin",
+            "text": "You stop my ship, you do not hurt a soul, and now you want a meeting. I object. Where and when?"
+          }
+        ],
+        "effects": {
+          "flags": [
+            "parley"
+          ],
+          "reputation": {
+            "terran": 18,
+            "veyr": 6
+          },
+          "trust": {
+            "nacre": 8,
+            "ithil": 6,
+            "orrin": -4
+          }
+        }
+      }
+    ]
+  }
+}

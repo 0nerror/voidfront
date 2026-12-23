@@ -1,0 +1,272 @@
+{
+  "id": "s3-thorns",
+  "title": "Thorns",
+  "type": "interception",
+  "act": 2,
+  "location": "Grove Anchorage",
+  "threat": 3,
+  "sector": "grove-anchorage",
+  "start": {
+    "at": [
+      200,
+      100,
+      1200
+    ],
+    "yawDeg": 0
+  },
+  "after": [
+    "s2-seedfall"
+  ],
+  "description": "The Dominion has traced the voice that keeps waking its relays. Bombers are on the way to the Quiet Grove. Twelve thousand people sleep in its branches.",
+  "briefing": [
+    {
+      "who": "nacre",
+      "text": "Four bombers, with escorts. They believe that we are sabotaging their line."
+    },
+    {
+      "who": "kesh",
+      "text": "Are we?"
+    },
+    {
+      "who": "nacre",
+      "text": "A little."
+    },
+    {
+      "who": "aluen",
+      "text": "We asked them to stop hurting it, and we did not ask politely. Now we have thorns to grow."
+    }
+  ],
+  "advice": "Go out to meet the bombers. Onagers are slow to turn. Get behind them.",
+  "units": [
+    {
+      "id": "wing",
+      "ship": "syl-thistle",
+      "count": 2,
+      "team": "friendly",
+      "at": {
+        "from": "player",
+        "distance": 60,
+        "bearingDeg": [
+          -90,
+          0
+        ]
+      },
+      "pilots": [
+        "ithil",
+        "kesh"
+      ],
+      "wing": true,
+      "order": {
+        "kind": "escort",
+        "units": [
+          "player"
+        ]
+      }
+    },
+    {
+      "id": "grove",
+      "ship": "syl-grove",
+      "team": "friendly",
+      "at": [
+        0,
+        -80,
+        300
+      ],
+      "order": {
+        "kind": "drift"
+      },
+      "name": "The Quiet Grove"
+    },
+    {
+      "id": "reed",
+      "ship": "syl-reed",
+      "team": "friendly",
+      "at": [
+        500,
+        30,
+        -200
+      ],
+      "name": "Reed"
+    },
+    {
+      "id": "bombers",
+      "ship": "vdm-onager",
+      "count": 2,
+      "at": [
+        -300,
+        250,
+        -3200
+      ],
+      "yawDeg": 180,
+      "when": {
+        "at": 5
+      },
+      "order": {
+        "kind": "assault",
+        "units": [
+          "grove"
+        ]
+      }
+    },
+    {
+      "id": "escort",
+      "ship": "vdm-falx",
+      "count": 2,
+      "at": [
+        -200,
+        330,
+        -3000
+      ],
+      "yawDeg": 180,
+      "when": {
+        "at": 6
+      }
+    },
+    {
+      "id": "bombers-b",
+      "ship": "vdm-onager",
+      "count": 2,
+      "at": [
+        1700,
+        100,
+        -2700
+      ],
+      "yawDeg": 150,
+      "when": {
+        "at": 48
+      },
+      "order": {
+        "kind": "assault",
+        "units": [
+          "grove"
+        ]
+      }
+    },
+    {
+      "id": "escort-b",
+      "ship": "vdm-pilum",
+      "count": 2,
+      "at": [
+        1600,
+        220,
+        -2600
+      ],
+      "yawDeg": 150,
+      "when": {
+        "at": 50
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "bombers",
+      "kind": "destroy",
+      "text": "Stop all four bombers",
+      "units": [
+        "bombers",
+        "bombers-b"
+      ]
+    },
+    {
+      "id": "grove",
+      "kind": "protect",
+      "text": "Protect the Quiet Grove",
+      "units": [
+        "grove"
+      ]
+    },
+    {
+      "id": "escorts",
+      "kind": "destroy",
+      "text": "Destroy their escorts",
+      "units": [
+        "escort",
+        "escort-b"
+      ],
+      "optional": true
+    }
+  ],
+  "beats": [
+    {
+      "when": {
+        "arrived": "bombers"
+      },
+      "say": [
+        {
+          "who": "ithil",
+          "text": "There. Low sun. Two heavy, two light."
+        }
+      ]
+    },
+    {
+      "when": {
+        "hurt": {
+          "unit": "grove",
+          "below": 0.85
+        }
+      },
+      "say": [
+        {
+          "who": "aluen",
+          "text": "They have burned the south gallery. Nobody was sleeping there. Tonight."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "bombers-b"
+      },
+      "say": [
+        {
+          "who": "kesh",
+          "text": "Second lot! From the other side! That is cheating!"
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "bombers"
+      },
+      "say": [
+        {
+          "who": "cinna",
+          "text": "Ninth Cohort, withdraw. Withdraw! We were told that it was a weapon. That is a city!"
+        },
+        {
+          "who": "nacre",
+          "text": "That was on an open band. They wanted us to hear it."
+        }
+      ]
+    }
+  ],
+  "consequences": {
+    "flags": [
+      "grove.stands"
+    ],
+    "reputation": {
+      "sylari": 8,
+      "veyr": -4
+    },
+    "trust": {
+      "ithil": 5,
+      "kesh": 4
+    }
+  },
+  "credits": 1200,
+  "won": [
+    {
+      "who": "aluen",
+      "text": "They did not know what we were. They were told, and they believed it. I have done the same to them."
+    },
+    {
+      "who": "orrin",
+      "text": "The Grove will scar. It is allowed to."
+    }
+  ],
+  "lost": [
+    {
+      "who": "aluen",
+      "text": "We moved the sleepers inward. We can lose a branch. Not another."
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "id": "s2-seedfall",
+  "title": "Seedfall",
+  "type": "escort",
+  "act": 1,
+  "location": "The Rust Maze",
+  "threat": 2,
+  "sector": "rust-maze",
+  "start": {
+    "at": [
+      100,
+      60,
+      2300
+    ],
+    "yawDeg": 0
+  },
+  "after": [
+    "s1-the-gate-hums"
+  ],
+  "description": "Two Seeds carry the cuttings for a new grove. The short way is through Kharad space. The long way takes a year. Cuttings live for a month.",
+  "briefing": [
+    {
+      "who": "aluen",
+      "text": "Everything we will be is in those two hulls. I would prefer that they arrived."
+    },
+    {
+      "who": "nacre",
+      "text": "The Kharad charge a toll. I have offered to pay it. They have asked what is in the ships, which means that they mean to take them."
+    },
+    {
+      "who": "kesh",
+      "text": "Then they pay the toll."
+    },
+    {
+      "who": "ithil",
+      "text": "That was nearly wise."
+    }
+  ],
+  "advice": "Kharad pilots wait until you are among the rocks. Stay close to the Seeds.",
+  "units": [
+    {
+      "id": "wing",
+      "ship": "syl-thistle",
+      "count": 2,
+      "team": "friendly",
+      "at": {
+        "from": "player",
+        "distance": 60,
+        "bearingDeg": [
+          -90,
+          0
+        ]
+      },
+      "pilots": [
+        "ithil",
+        "kesh"
+      ],
+      "wing": true,
+      "order": {
+        "kind": "escort",
+        "units": [
+          "player"
+        ]
+      }
+    },
+    {
+      "id": "seeds",
+      "ship": "syl-seed",
+      "count": 2,
+      "team": "friendly",
+      "at": [
+        0,
+        0,
+        1900
+      ],
+      "yawDeg": 0,
+      "order": {
+        "kind": "sail",
+        "path": [
+          [
+            0,
+            0,
+            300
+          ],
+          [
+            0,
+            30,
+            -2900
+          ]
+        ],
+        "leave": true,
+        "throttle": 1
+      },
+      "name": "Seed"
+    },
+    {
+      "id": "ambush",
+      "ship": "khx-jackal",
+      "count": 2,
+      "at": {
+        "from": "seeds",
+        "distance": 1100,
+        "bearingDeg": [
+          70,
+          10
+        ]
+      },
+      "when": {
+        "at": 14
+      },
+      "order": {
+        "kind": "assault",
+        "units": [
+          "seeds"
+        ]
+      }
+    },
+    {
+      "id": "ambush-b",
+      "ship": "khx-bruiser",
+      "count": 2,
+      "at": {
+        "from": "seeds",
+        "distance": 1500,
+        "bearingDeg": [
+          -55,
+          -6
+        ]
+      },
+      "when": {
+        "gone": "ambush",
+        "delay": 9
+      },
+      "order": {
+        "kind": "assault",
+        "units": [
+          "seeds"
+        ]
+      }
+    },
+    {
+      "id": "ambush-c",
+      "ship": "khx-magpie",
+      "count": 3,
+      "at": {
+        "from": "seeds",
+        "distance": 1500,
+        "bearingDeg": [
+          30,
+          12
+        ]
+      },
+      "when": {
+        "gone": "ambush-b",
+        "delay": 8
+      },
+      "order": {
+        "kind": "assault",
+        "units": [
+          "seeds"
+        ]
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "seeds",
+      "kind": "depart",
+      "text": "See both Seeds through the Maze",
+      "units": [
+        "seeds"
+      ],
+      "keep": 1
+    },
+    {
+      "id": "ambush",
+      "kind": "destroy",
+      "text": "Break the ambush",
+      "units": [
+        "ambush",
+        "ambush-b"
+      ],
+      "when": {
+        "arrived": "ambush"
+      },
+      "optional": true
+    }
+  ],
+  "beats": [
+    {
+      "when": {
+        "at": 2
+      },
+      "say": [
+        {
+          "who": "nacre",
+          "text": "Entering the Maze. They will have seen us by now. They see everything they can sell."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "ambush"
+      },
+      "say": [
+        {
+          "who": "kesh",
+          "text": "Rocks! Moving rocks! Those are not rocks!"
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "ambush-b"
+      },
+      "say": [
+        {
+          "who": "osk",
+          "text": "Morning. That is a lot of green for one lane."
+        },
+        {
+          "who": "ithil",
+          "text": "Heavy ones. Go around their noses."
+        }
+      ]
+    },
+    {
+      "when": {
+        "hurt": {
+          "unit": "seeds",
+          "below": 0.5
+        }
+      },
+      "say": [
+        {
+          "who": "orrin",
+          "text": "A Seed is bleeding. Please. There are children in there. They are trees, but they are children."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "ambush-c"
+      },
+      "say": [
+        {
+          "who": "nacre",
+          "text": "Last throw. They are quick and they are poor. Be quick."
+        }
+      ]
+    }
+  ],
+  "consequences": {
+    "flags": [],
+    "reputation": {
+      "sylari": 5,
+      "kharad": -3
+    },
+    "trust": {
+      "ithil": 4,
+      "kesh": 3
+    }
+  },
+  "credits": 500,
+  "won": [
+    {
+      "who": "aluen",
+      "text": "There will be shade there in a hundred years. Thank you. You will not see it, and you did it anyway."
+    },
+    {
+      "who": "nacre",
+      "text": "I counted their hulls. Half of them were patched with Gate metal. They have been living on that corpse for a very long time."
+    }
+  ],
+  "lost": [
+    {
+      "who": "orrin",
+      "text": "I kept a few cuttings back. I always do. Try once more."
+    }
+  ]
+}

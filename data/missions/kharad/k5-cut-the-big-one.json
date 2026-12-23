@@ -1,0 +1,360 @@
+{
+  "id": "k5-cut-the-big-one",
+  "title": "Cut the Big One",
+  "type": "bombing",
+  "act": 3,
+  "location": "The Ember line",
+  "threat": 5,
+  "sector": "ember-line",
+  "start": {
+    "at": [
+      -600,
+      140,
+      2600
+    ],
+    "yawDeg": 0
+  },
+  "after": [
+    "k4-bazaar-burning"
+  ],
+  "classes": [
+    "bomber",
+    "heavy-fighter",
+    "experimental"
+  ],
+  "issue": "khx-sledge",
+  "description": "The battleship Basilarch is towing half the Gate’s broken ring away for the Dominion’s yards. She is seven hundred metres of armour. She also has a kitchen, a bridge, and a man named Doss who owes Varga money.",
+  "briefing": [
+    {
+      "who": "varga",
+      "text": "Doss says the shield generator is behind the keep. He also says that he does not owe me money, so he may be lying."
+    },
+    {
+      "who": "dole",
+      "text": "You cannot sink her. Do not try to sink her. Blind her and stop her. Shields, then the citadel, then go away very fast."
+    },
+    {
+      "who": "osk",
+      "text": "Fast. Right."
+    },
+    {
+      "who": "tarrow",
+      "text": "That ring belongs to us. The song says so. Bring me my inheritance."
+    }
+  ],
+  "advice": "Bring torpedoes. Take out the shield generator, then the citadel. Stay close to the hull, where the big guns cannot follow you.",
+  "units": [
+    {
+      "id": "wing",
+      "ship": "khx-jackal",
+      "count": 2,
+      "team": "friendly",
+      "at": {
+        "from": "player",
+        "distance": 60,
+        "bearingDeg": [
+          -90,
+          0
+        ]
+      },
+      "pilots": [
+        "osk",
+        "varga"
+      ],
+      "wing": true,
+      "order": {
+        "kind": "escort",
+        "units": [
+          "player"
+        ]
+      }
+    },
+    {
+      "id": "scrapjaw",
+      "ship": "khx-scrapjaw",
+      "team": "friendly",
+      "at": [
+        300,
+        -40,
+        2300
+      ],
+      "name": "Scrapjaw"
+    },
+    {
+      "id": "basilarch",
+      "ship": "vdm-basilarch",
+      "at": [
+        0,
+        60,
+        -900
+      ],
+      "yawDeg": 200,
+      "name": "VDS Basilarch",
+      "order": {
+        "kind": "sail",
+        "path": [
+          [
+            900,
+            60,
+            1200
+          ],
+          [
+            2600,
+            60,
+            2600
+          ]
+        ],
+        "leave": false,
+        "throttle": 0.3
+      }
+    },
+    {
+      "id": "guard",
+      "ship": "vdm-falx",
+      "count": 3,
+      "at": [
+        200,
+        320,
+        -300
+      ],
+      "yawDeg": 180
+    },
+    {
+      "id": "guard-b",
+      "ship": "vdm-pilum",
+      "count": 2,
+      "at": {
+        "from": "basilarch",
+        "distance": 1500,
+        "bearingDeg": [
+          60,
+          12
+        ]
+      },
+      "when": {
+        "done": "shields",
+        "delay": 5
+      }
+    },
+    {
+      "id": "ring",
+      "ship": "obj-node",
+      "team": "neutral",
+      "at": [
+        -500,
+        120,
+        -1700
+      ],
+      "name": "The towed ring",
+      "order": {
+        "kind": "drift"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "shields",
+      "kind": "disable",
+      "text": "Destroy the Basilarch’s shield generator",
+      "unit": "basilarch",
+      "system": "Shield generator"
+    },
+    {
+      "id": "bridge",
+      "kind": "disable",
+      "text": "Destroy her citadel",
+      "unit": "basilarch",
+      "system": "Citadel",
+      "when": {
+        "done": "shields"
+      }
+    },
+    {
+      "id": "ring",
+      "kind": "scan",
+      "text": "Read the towed ring",
+      "units": [
+        "ring"
+      ],
+      "range": 280,
+      "seconds": 6,
+      "optional": true
+    },
+    {
+      "id": "away",
+      "kind": "reach",
+      "text": "Run for it",
+      "at": [
+        -1200,
+        160,
+        3000
+      ],
+      "radius": 350,
+      "when": {
+        "done": "bridge"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "when": {
+        "at": 2
+      },
+      "say": [
+        {
+          "who": "osk",
+          "text": "That is big."
+        },
+        {
+          "who": "varga",
+          "text": "That is so big. I hate it. Which part is Doss in?"
+        }
+      ]
+    },
+    {
+      "when": {
+        "near": {
+          "unit": "basilarch",
+          "range": 900
+        }
+      },
+      "say": [
+        {
+          "who": "dole",
+          "text": "Get in under her guns. The big ones cannot look down."
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "shields"
+      },
+      "say": [
+        {
+          "who": "dole",
+          "text": "Her shields are off! The citadel next. The pointy hat with the crown on."
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "ring"
+      },
+      "say": [
+        {
+          "who": "ninepence",
+          "text": "There is writing on the inside of the ring. Kharad script. It says: we stay outside, so that somebody can open it again when it is safe."
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "bridge"
+      },
+      "say": [
+        {
+          "who": "varga",
+          "text": "No bridge! Nobody driving! Time to go, time to go!"
+        }
+      ]
+    }
+  ],
+  "consequences": {
+    "flags": [],
+    "reputation": {
+      "kharad": 10,
+      "veyr": -8
+    },
+    "trust": {
+      "varga": 6,
+      "dole": 5,
+      "osk": 4
+    }
+  },
+  "bonus": {
+    "ring": {
+      "flags": [
+        "evidence.heirs"
+      ],
+      "reputation": {},
+      "trust": {
+        "ninepence": 10
+      }
+    }
+  },
+  "credits": 3000,
+  "won": [
+    {
+      "who": "tarrow",
+      "text": "You cut the biggest ship in the Dominion in the middle of its own line, in a flying toolbox. I am putting that on a sign."
+    },
+    {
+      "who": "ninepence",
+      "text": "The builders went in. We stayed out, to mind the door. Then we forgot, and picked its pockets for four thousand years."
+    }
+  ],
+  "lost": [
+    {
+      "who": "dole",
+      "text": "I said do not try to sink her. Did you try to sink her?"
+    }
+  ],
+  "choice": {
+    "prompt": "The Commonwealth and the Sylari have both asked for passage through the Expanse to the Gate.",
+    "options": [
+      {
+        "id": "free",
+        "label": "Let them through for nothing",
+        "reply": [
+          {
+            "who": "varga",
+            "text": "For NOTHING?"
+          },
+          {
+            "who": "osk",
+            "text": "Heard her sing, did you not? Nothing."
+          }
+        ],
+        "effects": {
+          "flags": [
+            "road.open"
+          ],
+          "reputation": {
+            "terran": 18,
+            "sylari": 18,
+            "kharad": -6
+          },
+          "trust": {
+            "ninepence": 8,
+            "tarrow": -6,
+            "osk": 5
+          }
+        }
+      },
+      {
+        "id": "toll",
+        "label": "Everybody pays. Everybody always pays",
+        "reply": [
+          {
+            "who": "tarrow",
+            "text": "A fair price for a fair road. It is what we are."
+          }
+        ],
+        "effects": {
+          "flags": [
+            "road.toll"
+          ],
+          "reputation": {
+            "kharad": 8,
+            "terran": -4,
+            "sylari": -4
+          },
+          "trust": {
+            "tarrow": 8,
+            "varga": 5
+          }
+        }
+      }
+    ]
+  }
+}

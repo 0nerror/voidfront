@@ -3,7 +3,7 @@
   "name": "Heavy laser",
   "kind": "gun",
   "sound": "laser-heavy",
-  "damage": 8,
+  "damage": 13,
   "shieldFactor": 0.8,
   "hullFactor": 1.25,
   "speed": 580,

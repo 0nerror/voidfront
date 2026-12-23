@@ -1,0 +1,38 @@
+{
+  "id": "commonwealth",
+  "order": 1,
+  "faction": "terran",
+  "title": "The Long Watch",
+  "premise": "You fly for the Terran Commonwealth, from the carrier Meridian Ark. The buoys along the frontier have started to sing, a ship lost nine years ago was not lost the way the report says, and the war is about to stop making sense.",
+  "ship": "tcn-halberd",
+  "squad": [
+    "vale",
+    "okoro",
+    "lindqvist",
+    "halloran",
+    "brandt"
+  ],
+  "prologue": [
+    "Eleven years ago four civilizations followed a signal to the same dead machine. The Commonwealth came to share it. That lasted for eighteen months.",
+    "You are the newest pilot in Vigil Squadron. The coffee is bad. The company is better."
+  ],
+  "acts": [
+    "Act one: Bread and buoys",
+    "Act two: Nine years cold",
+    "Act three: The door"
+  ],
+  "missions": [
+    "t1-night-shift",
+    "t2-bread-and-fuel",
+    "t3-nine-years-cold",
+    "t4-corrigan-stands",
+    "t5-the-praetors-door",
+    "t6-the-long-watch"
+  ],
+  "reputation": {
+    "terran": 10,
+    "veyr": -20,
+    "sylari": 0,
+    "kharad": -5
+  }
+}

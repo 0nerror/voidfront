@@ -1,0 +1,38 @@
+{
+  "id": "collective",
+  "order": 3,
+  "faction": "sylari",
+  "title": "The Listening",
+  "premise": "You fly for the Sylari Collective, whose ships are grown and whose cities sleep in their branches. The Gate has been humming since you were a child. Now it has started to call.",
+  "ship": "syl-thistle",
+  "squad": [
+    "aluen",
+    "ithil",
+    "kesh",
+    "orrin",
+    "nacre"
+  ],
+  "prologue": [
+    "The others came to the Gate to own it. The Sylari came because it sounded like somebody in pain.",
+    "You have been told that you turn too late. It is meant kindly."
+  ],
+  "acts": [
+    "Act one: The hum",
+    "Act two: Thorns",
+    "Act three: The voice"
+  ],
+  "missions": [
+    "s1-the-gate-hums",
+    "s2-seedfall",
+    "s3-thorns",
+    "s4-the-open-hand",
+    "s5-blackout",
+    "s6-the-listening"
+  ],
+  "reputation": {
+    "sylari": 10,
+    "terran": 0,
+    "veyr": -10,
+    "kharad": 0
+  }
+}

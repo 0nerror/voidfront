@@ -1,0 +1,326 @@
+{
+  "id": "t4-corrigan-stands",
+  "title": "Corrigan Stands",
+  "type": "defense",
+  "act": 2,
+  "location": "Corrigan Station",
+  "threat": 3,
+  "sector": "corrigan-roads",
+  "start": {
+    "at": [
+      300,
+      120,
+      900
+    ],
+    "yawDeg": -20
+  },
+  "after": [
+    "t3-nine-years-cold"
+  ],
+  "description": "A Dominion strike group has crossed the line for Corrigan Station. Four thousand people live there, and most of them mend shoes. Hold until the attack breaks.",
+  "briefing": [
+    {
+      "who": "vale",
+      "text": "They have never hit a civilian station before. Something has changed."
+    },
+    {
+      "who": "brandt",
+      "text": "Corrigan’s refinery doubled its output last month. It is the largest store of refined Aetherium on our side."
+    },
+    {
+      "who": "lindqvist",
+      "text": "So blow it up ourselves and go home?"
+    },
+    {
+      "who": "okoro",
+      "text": "My sister lives there, Skip."
+    },
+    {
+      "who": "lindqvist",
+      "text": "So not that, then."
+    }
+  ],
+  "advice": "The corvettes carry heavy guns but few of them. Rockets and torpedoes make short work of their engines.",
+  "units": [
+    {
+      "id": "wing",
+      "ship": "tcn-halberd",
+      "count": 2,
+      "team": "friendly",
+      "at": {
+        "from": "player",
+        "distance": 60,
+        "bearingDeg": [
+          -90,
+          0
+        ]
+      },
+      "pilots": [
+        "okoro",
+        "lindqvist"
+      ],
+      "wing": true,
+      "order": {
+        "kind": "escort",
+        "units": [
+          "player"
+        ]
+      }
+    },
+    {
+      "id": "corrigan",
+      "ship": "obj-station",
+      "team": "friendly",
+      "at": [
+        0,
+        -60,
+        0
+      ],
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "warden",
+      "ship": "tcn-warden",
+      "team": "friendly",
+      "at": [
+        -420,
+        40,
+        260
+      ],
+      "yawDeg": 30,
+      "name": "TCS Hearthlight"
+    },
+    {
+      "id": "scouts",
+      "ship": "vdm-falx",
+      "count": 3,
+      "at": [
+        600,
+        260,
+        -2700
+      ],
+      "yawDeg": 180,
+      "when": {
+        "at": 6
+      }
+    },
+    {
+      "id": "bombers-one",
+      "ship": "vdm-onager",
+      "count": 2,
+      "at": [
+        -900,
+        200,
+        -2800
+      ],
+      "yawDeg": 160,
+      "when": {
+        "at": 26
+      },
+      "order": {
+        "kind": "assault",
+        "units": [
+          "corrigan"
+        ]
+      }
+    },
+    {
+      "id": "corvettes",
+      "ship": "vdm-scutum",
+      "count": 2,
+      "at": [
+        500,
+        60,
+        -3100
+      ],
+      "yawDeg": 175,
+      "when": {
+        "at": 50
+      },
+      "order": {
+        "kind": "assault",
+        "units": [
+          "corrigan"
+        ]
+      }
+    },
+    {
+      "id": "bombers-two",
+      "ship": "vdm-onager",
+      "count": 2,
+      "at": [
+        1700,
+        300,
+        -2300
+      ],
+      "yawDeg": 140,
+      "when": {
+        "gone": "bombers-one",
+        "delay": 14
+      },
+      "order": {
+        "kind": "assault",
+        "units": [
+          "corrigan"
+        ]
+      }
+    },
+    {
+      "id": "escorts",
+      "ship": "vdm-pilum",
+      "count": 2,
+      "at": [
+        1500,
+        260,
+        -2400
+      ],
+      "yawDeg": 140,
+      "when": {
+        "gone": "bombers-one",
+        "delay": 15
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "station",
+      "kind": "protect",
+      "text": "Keep Corrigan Station standing",
+      "units": [
+        "corrigan"
+      ]
+    },
+    {
+      "id": "bombers",
+      "kind": "destroy",
+      "text": "Destroy the bombers",
+      "units": [
+        "bombers-one",
+        "bombers-two"
+      ]
+    },
+    {
+      "id": "corvettes",
+      "kind": "destroy",
+      "text": "Destroy both corvettes",
+      "units": [
+        "corvettes"
+      ],
+      "when": {
+        "arrived": "corvettes"
+      }
+    },
+    {
+      "id": "hearthlight",
+      "kind": "protect",
+      "text": "Keep the Hearthlight alive",
+      "units": [
+        "warden"
+      ],
+      "optional": true
+    }
+  ],
+  "beats": [
+    {
+      "when": {
+        "at": 1.5
+      },
+      "say": [
+        {
+          "who": "vale",
+          "text": "Vigil, you are the wall. There is nothing behind you but people."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "bombers-one"
+      },
+      "say": [
+        {
+          "who": "okoro",
+          "text": "First bombers. They will run straight at the station."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "corvettes"
+      },
+      "say": [
+        {
+          "who": "brandt",
+          "text": "Two corvettes. Scutum class. Armour like a bank vault, engines like an afterthought."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "bombers-two"
+      },
+      "say": [
+        {
+          "who": "lindqvist",
+          "text": "Second wave, with escorts! Do they not have homes?"
+        }
+      ]
+    },
+    {
+      "when": {
+        "hurt": {
+          "unit": "corrigan",
+          "below": 0.5
+        }
+      },
+      "say": [
+        {
+          "who": "okoro",
+          "text": "The station is burning. Come on, come on!"
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "corvettes"
+      },
+      "say": [
+        {
+          "who": "brandt",
+          "text": "I have their orders off the wreck. This makes no sense. They were told to destroy the Aetherium. Not take it. Destroy it."
+        }
+      ]
+    }
+  ],
+  "consequences": {
+    "flags": [
+      "corrigan.stands"
+    ],
+    "reputation": {
+      "terran": 8,
+      "veyr": -4
+    },
+    "trust": {
+      "okoro": 8,
+      "lindqvist": 4
+    }
+  },
+  "credits": 1200,
+  "won": [
+    {
+      "who": "okoro",
+      "text": "My sister says thank you, and that you fly too close to the windows."
+    },
+    {
+      "who": "brandt",
+      "text": "They crossed a border and lost six ships to burn fuel they are supposed to be fighting us for. Either they have gone mad, or they know something about it."
+    }
+  ],
+  "lost": [
+    {
+      "who": "vale",
+      "text": "We pulled people out of the ring for nine hours. I will not do it again. Nor will you."
+    }
+  ]
+}

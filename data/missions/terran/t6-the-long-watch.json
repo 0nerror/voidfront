@@ -1,0 +1,404 @@
+{
+  "id": "t6-the-long-watch",
+  "title": "The Long Watch",
+  "type": "survival",
+  "act": 3,
+  "location": "The foot of the Gate",
+  "threat": 5,
+  "sector": "gate-foot",
+  "start": {
+    "at": [
+      0,
+      80,
+      1700
+    ],
+    "yawDeg": 0
+  },
+  "after": [
+    "t5-the-praetors-door"
+  ],
+  "description": "Every refined gram of Aetherium in the Reach is moving toward the Gate, most of it by itself. The Ark goes in to find out why. Something is going to object.",
+  "briefing": [
+    {
+      "who": "halloran",
+      "text": "It needs refined Aetherium to heal. It cannot refine any itself. So it called four peoples here, and let us start a war over the stuff. We have been doing its cooking."
+    },
+    {
+      "who": "lindqvist",
+      "text": "I hate that. I hate that so much."
+    },
+    {
+      "who": "vale",
+      "text": "The Ark will hold at the foot of the Gate until Halloran can speak to it. Ninety seconds more than it wants to give us."
+    },
+    {
+      "who": "okoro",
+      "text": "And we stand between. Good. I know how to do that one."
+    }
+  ],
+  "advice": "The large one is a Custodian. You do not have to destroy it, only outlast it.",
+  "units": [
+    {
+      "id": "wing",
+      "ship": "tcn-halberd",
+      "count": 2,
+      "team": "friendly",
+      "at": {
+        "from": "player",
+        "distance": 60,
+        "bearingDeg": [
+          -90,
+          0
+        ]
+      },
+      "pilots": [
+        "okoro",
+        "lindqvist"
+      ],
+      "wing": true,
+      "order": {
+        "kind": "escort",
+        "units": [
+          "player"
+        ]
+      }
+    },
+    {
+      "id": "ark",
+      "ship": "tcn-ark",
+      "team": "friendly",
+      "at": [
+        0,
+        0,
+        1300
+      ],
+      "order": {
+        "kind": "sail",
+        "path": [
+          [
+            0,
+            40,
+            250
+          ]
+        ],
+        "leave": false,
+        "throttle": 0.6
+      },
+      "name": "TCS Meridian Ark"
+    },
+    {
+      "id": "resolute",
+      "ship": "tcn-resolute",
+      "team": "friendly",
+      "at": [
+        -560,
+        60,
+        1100
+      ],
+      "name": "TCS Resolute",
+      "condition": 0.7
+    },
+    {
+      "id": "first",
+      "ship": "anc-sentinel",
+      "count": 3,
+      "at": [
+        300,
+        300,
+        -1500
+      ],
+      "yawDeg": 180,
+      "when": {
+        "at": 8
+      }
+    },
+    {
+      "id": "second",
+      "ship": "anc-sentinel",
+      "count": 3,
+      "at": [
+        -900,
+        120,
+        -1400
+      ],
+      "yawDeg": 200,
+      "when": {
+        "at": 45
+      },
+      "order": {
+        "kind": "assault",
+        "units": [
+          "ark"
+        ]
+      }
+    },
+    {
+      "id": "custodian",
+      "ship": "anc-custodian",
+      "at": [
+        250,
+        130,
+        -2300
+      ],
+      "yawDeg": 180,
+      "when": {
+        "at": 62
+      }
+    },
+    {
+      "id": "third",
+      "ship": "anc-sentinel",
+      "count": 4,
+      "at": [
+        900,
+        -60,
+        -1200
+      ],
+      "yawDeg": 160,
+      "when": {
+        "at": 95
+      },
+      "order": {
+        "kind": "assault",
+        "units": [
+          "ark"
+        ]
+      }
+    },
+    {
+      "id": "helpers",
+      "ship": "vdm-pilum",
+      "count": 3,
+      "team": "friendly",
+      "at": {
+        "from": "player",
+        "distance": 1500,
+        "bearingDeg": [
+          120,
+          5
+        ]
+      },
+      "when": {
+        "at": 105
+      },
+      "doctrine": "veyr-line"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "hold",
+      "kind": "survive",
+      "text": "Hold while Halloran talks to the Gate",
+      "seconds": 165
+    },
+    {
+      "id": "ark",
+      "kind": "protect",
+      "text": "Keep the Meridian Ark alive",
+      "units": [
+        "ark"
+      ]
+    },
+    {
+      "id": "custodian",
+      "kind": "destroy",
+      "text": "Destroy the Custodian",
+      "units": [
+        "custodian"
+      ],
+      "when": {
+        "arrived": "custodian"
+      },
+      "optional": true
+    }
+  ],
+  "beats": [
+    {
+      "when": {
+        "at": 2
+      },
+      "say": [
+        {
+          "who": "halloran",
+          "text": "Transmitting. Eleven beats. Please be polite, please be polite."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "first"
+      },
+      "say": [
+        {
+          "who": "okoro",
+          "text": "It was not polite. Three of them, dead ahead."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "custodian"
+      },
+      "say": [
+        {
+          "who": "vale",
+          "text": "That is the thing that killed the Cassander."
+        },
+        {
+          "who": "lindqvist",
+          "text": "It is as big as a street."
+        }
+      ]
+    },
+    {
+      "when": {
+        "at": 80
+      },
+      "say": [
+        {
+          "who": "keeper",
+          "text": "YOU ARE EARLY. THE DOOR IS NOT MENDED."
+        }
+      ]
+    },
+    {
+      "when": {
+        "at": 88
+      },
+      "say": [
+        {
+          "who": "halloran",
+          "text": "It speaks our language! It speaks it badly!"
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "helpers"
+      },
+      "say": [
+        {
+          "who": "okoro",
+          "text": "Dominion fighters! They are shooting at the machines!"
+        },
+        {
+          "who": "vale",
+          "text": "Then so are we. Leave them be."
+        }
+      ]
+    },
+    {
+      "when": {
+        "at": 130
+      },
+      "say": [
+        {
+          "who": "keeper",
+          "text": "WE CLOSED IT FROM WITHIN. WHAT IS BEHIND US DOES NOT KNOCK. CHOOSE, AND BE QUICK."
+        }
+      ]
+    }
+  ],
+  "consequences": {
+    "flags": [
+      "gate.spoken"
+    ],
+    "reputation": {
+      "terran": 5
+    },
+    "trust": {
+      "halloran": 8,
+      "vale": 8
+    }
+  },
+  "credits": 4000,
+  "won": [
+    {
+      "who": "halloran",
+      "text": "It is a door. They shut it behind them, with something on the other side, and it has been cracked ever since. We can help it heal, or shatter it, or leave it bleeding."
+    },
+    {
+      "who": "vale",
+      "text": "The fleet has given me the choice. I am giving it to you. You were the one out there."
+    }
+  ],
+  "lost": [
+    {
+      "who": "vale",
+      "text": "The Ark is still in one piece. So are you, near enough. Again."
+    }
+  ],
+  "choice": {
+    "prompt": "The Gate is waiting, and it will not wait long.",
+    "options": [
+      {
+        "id": "hold",
+        "label": "Close it, and set a Commonwealth watch on it",
+        "reply": [
+          {
+            "who": "vale",
+            "text": "Then that is what we do. A long watch. Somebody has to."
+          }
+        ],
+        "effects": {
+          "flags": [
+            "ending.commonwealth"
+          ],
+          "reputation": {},
+          "trust": {}
+        },
+        "ending": "commonwealth"
+      },
+      {
+        "id": "unity",
+        "label": "Call all four fleets, and close it together",
+        "reply": [
+          {
+            "who": "halloran",
+            "text": "They will never come."
+          },
+          {
+            "who": "okoro",
+            "text": "They came just now, did they not?"
+          }
+        ],
+        "effects": {
+          "flags": [
+            "ending.unity"
+          ],
+          "reputation": {},
+          "trust": {}
+        },
+        "requires": {
+          "evidence": 4,
+          "reputation": {
+            "veyr": -20
+          }
+        },
+        "ending": "unity"
+      },
+      {
+        "id": "open",
+        "label": "Give it everything, and open the door",
+        "reply": [
+          {
+            "who": "halloran",
+            "text": "If they are wrong about what is behind it, we have found the greatest thing in history."
+          },
+          {
+            "who": "okoro",
+            "text": "And if they are right?"
+          }
+        ],
+        "effects": {
+          "flags": [
+            "ending.collapse"
+          ],
+          "reputation": {},
+          "trust": {}
+        },
+        "ending": "collapse"
+      }
+    ]
+  }
+}

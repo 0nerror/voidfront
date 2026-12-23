@@ -4,7 +4,7 @@
   "kind": "gun",
   "sound": "particle",
   "description": "",
-  "damage": 30,
+  "damage": 24,
   "shieldFactor": 1,
   "hullFactor": 1,
   "speed": 900,

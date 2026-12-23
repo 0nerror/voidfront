@@ -1,0 +1,337 @@
+{
+  "id": "k3-grandmothers-map",
+  "title": "Grandmother’s Map",
+  "type": "recon",
+  "act": 2,
+  "location": "The Rust Maze",
+  "threat": 3,
+  "sector": "rust-maze",
+  "start": {
+    "at": [
+      200,
+      80,
+      2100
+    ],
+    "yawDeg": 0
+  },
+  "after": [
+    "k2-the-toll-road"
+  ],
+  "description": "There is a verse Sister Ninepence was told never to sing. It is a list of directions. It leads to three old wrecks in the Maze that nobody has ever salvaged, which in the Expanse is unheard of.",
+  "briefing": [
+    {
+      "who": "ninepence",
+      "text": "Left at the broken moon, down past the widow, and there she lies who would not leave the door. It is a map. It has always been a map."
+    },
+    {
+      "who": "varga",
+      "text": "Three wrecks that nobody has touched? In our Maze?"
+    },
+    {
+      "who": "dole",
+      "text": "That is what frightens me. We steal the bolts out of each other’s chairs."
+    },
+    {
+      "who": "tarrow",
+      "text": "Go and see. Touch nothing. I cannot believe that I just said that."
+    }
+  ],
+  "advice": "Follow the waypoints. Read each wreck from close by. What guards them wakes when you do.",
+  "units": [
+    {
+      "id": "wing",
+      "ship": "khx-jackal",
+      "count": 2,
+      "team": "friendly",
+      "at": {
+        "from": "player",
+        "distance": 60,
+        "bearingDeg": [
+          -90,
+          0
+        ]
+      },
+      "pilots": [
+        "osk",
+        "varga"
+      ],
+      "wing": true,
+      "order": {
+        "kind": "escort",
+        "units": [
+          "player"
+        ]
+      }
+    },
+    {
+      "id": "wreck-a",
+      "ship": "obj-wreck",
+      "team": "neutral",
+      "at": [
+        -700,
+        40,
+        500
+      ],
+      "name": "The broken moon",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "wreck-b",
+      "ship": "obj-wreck",
+      "team": "neutral",
+      "at": [
+        600,
+        -120,
+        -600
+      ],
+      "yawDeg": 70,
+      "name": "The widow",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "wreck-c",
+      "ship": "obj-wreck",
+      "team": "neutral",
+      "at": [
+        -300,
+        80,
+        -1700
+      ],
+      "yawDeg": 130,
+      "name": "She who would not leave",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "guard-a",
+      "ship": "anc-sentinel",
+      "count": 2,
+      "at": {
+        "from": "wreck-b",
+        "distance": 600,
+        "bearingDeg": [
+          150,
+          20
+        ]
+      },
+      "when": {
+        "near": {
+          "unit": "wreck-b",
+          "range": 400
+        },
+        "delay": 3
+      }
+    },
+    {
+      "id": "guard-b",
+      "ship": "anc-sentinel",
+      "count": 3,
+      "at": {
+        "from": "wreck-c",
+        "distance": 600,
+        "bearingDeg": [
+          -150,
+          20
+        ]
+      },
+      "when": {
+        "near": {
+          "unit": "wreck-c",
+          "range": 400
+        },
+        "delay": 4
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "wrecks",
+      "kind": "scan",
+      "text": "Read the three old wrecks",
+      "units": [
+        "wreck-a",
+        "wreck-b",
+        "wreck-c"
+      ],
+      "range": 220,
+      "seconds": 5
+    },
+    {
+      "id": "guards",
+      "kind": "destroy",
+      "text": "Put down what guards them",
+      "units": [
+        "guard-a",
+        "guard-b"
+      ],
+      "when": {
+        "arrived": "guard-b"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "when": {
+        "at": 2
+      },
+      "say": [
+        {
+          "who": "osk",
+          "text": "My gran told me never to come this way."
+        },
+        {
+          "who": "varga",
+          "text": "My gran sold me the map."
+        }
+      ]
+    },
+    {
+      "when": {
+        "near": {
+          "unit": "wreck-a",
+          "range": 300
+        }
+      },
+      "say": [
+        {
+          "who": "dole",
+          "text": "That is a Kharad hull. One of ours. It is also four thousand years old. We have only been here for ninety."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "guard-a"
+      },
+      "say": [
+        {
+          "who": "varga",
+          "text": "The rocks have woken up! And they have guns!"
+        }
+      ]
+    },
+    {
+      "when": {
+        "near": {
+          "unit": "wreck-c",
+          "range": 300
+        }
+      },
+      "say": [
+        {
+          "who": "ninepence",
+          "text": "She who would not leave the door. There is a name on the hull. It is my name. It is my family’s name."
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "guards"
+      },
+      "say": [
+        {
+          "who": "osk",
+          "text": "That is them put to bed. Can we go home?"
+        }
+      ]
+    }
+  ],
+  "consequences": {
+    "flags": [
+      "evidence.song"
+    ],
+    "reputation": {
+      "kharad": 4
+    },
+    "trust": {
+      "osk": 4,
+      "varga": 4,
+      "ninepence": 8,
+      "dole": 5
+    }
+  },
+  "credits": 1100,
+  "won": [
+    {
+      "who": "ninepence",
+      "text": "We were here. The last time, when they closed it, our people were here. We were not thieves. We were the crew."
+    },
+    {
+      "who": "tarrow",
+      "text": "We do not tell the Bazaar that. Not until I know what it costs."
+    }
+  ],
+  "lost": [
+    {
+      "who": "ninepence",
+      "text": "The song does not say how many tries she had."
+    }
+  ],
+  "choice": {
+    "prompt": "The Expanse has always said that it owes nothing to anybody. This says otherwise.",
+    "options": [
+      {
+        "id": "sing",
+        "label": "Sing the verse in the Bazaar tonight",
+        "reply": [
+          {
+            "who": "ninepence",
+            "text": "All of it?"
+          },
+          {
+            "who": "osk",
+            "text": "All of it, Sister. I will hold the door."
+          }
+        ],
+        "effects": {
+          "flags": [
+            "verse.sung"
+          ],
+          "reputation": {
+            "kharad": -4,
+            "sylari": 12,
+            "terran": 8
+          },
+          "trust": {
+            "ninepence": 14,
+            "osk": 8,
+            "tarrow": -6
+          }
+        }
+      },
+      {
+        "id": "sell",
+        "label": "Sell the wreck sites to the highest bidder",
+        "reply": [
+          {
+            "who": "tarrow",
+            "text": "Now that is my child."
+          },
+          {
+            "who": "ninepence",
+            "text": "I will remember what you sold. So will the song."
+          }
+        ],
+        "effects": {
+          "flags": [
+            "verse.sold"
+          ],
+          "reputation": {
+            "kharad": 10,
+            "veyr": 6
+          },
+          "trust": {
+            "tarrow": 14,
+            "varga": 6,
+            "ninepence": -16
+          }
+        }
+      }
+    ]
+  }
+}

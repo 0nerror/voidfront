@@ -1,0 +1,38 @@
+{
+  "id": "expanse",
+  "order": 4,
+  "faction": "kharad",
+  "title": "What the Dead Owe",
+  "premise": "You fly for the Kharad Expanse, in a ship made of other ships. Your people have lived off the Gate’s bones for ninety years. There is a song that says it was a great deal longer.",
+  "ship": "khx-jackal",
+  "squad": [
+    "tarrow",
+    "osk",
+    "varga",
+    "dole",
+    "ninepence"
+  ],
+  "prologue": [
+    "A ship that is lost belongs to whoever finds it. That is the whole of the law, and most of the religion.",
+    "You own one ship, two debts and a very good jacket."
+  ],
+  "acts": [
+    "Act one: Finders",
+    "Act two: The verse",
+    "Act three: The debt"
+  ],
+  "missions": [
+    "k1-finders",
+    "k2-the-toll-road",
+    "k3-grandmothers-map",
+    "k4-bazaar-burning",
+    "k5-cut-the-big-one",
+    "k6-what-the-dead-owe"
+  ],
+  "reputation": {
+    "kharad": 10,
+    "terran": -5,
+    "veyr": -10,
+    "sylari": 0
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "id": "k1-finders",
+  "title": "Finders",
+  "type": "strike",
+  "act": 1,
+  "location": "The Rust Maze",
+  "threat": 1,
+  "sector": "rust-maze",
+  "start": {
+    "at": [
+      -200,
+      60,
+      1900
+    ],
+    "yawDeg": 0
+  },
+  "description": "A Dominion transport has lost its way in the Maze. By the law of the Expanse, a ship that is lost belongs to whoever finds it. You are going to make sure that it is lost.",
+  "briefing": [
+    {
+      "who": "tarrow",
+      "text": "One fat transport, two thin escorts. Take the escorts off, crack the hull, bring me what falls out."
+    },
+    {
+      "who": "varga",
+      "text": "And the crew?"
+    },
+    {
+      "who": "tarrow",
+      "text": "They have lifeboats. I am a merchant, not a monster."
+    },
+    {
+      "who": "osk",
+      "text": "There is overlap."
+    }
+  ],
+  "advice": "Use the rocks. Kharad ships are slow to turn and hard to kill. Get close and stay close.",
+  "units": [
+    {
+      "id": "wing",
+      "ship": "khx-jackal",
+      "count": 2,
+      "team": "friendly",
+      "at": {
+        "from": "player",
+        "distance": 60,
+        "bearingDeg": [
+          -90,
+          0
+        ]
+      },
+      "pilots": [
+        "osk",
+        "varga"
+      ],
+      "wing": true,
+      "order": {
+        "kind": "escort",
+        "units": [
+          "player"
+        ]
+      }
+    },
+    {
+      "id": "escorts",
+      "ship": "vdm-falx",
+      "count": 2,
+      "at": [
+        150,
+        120,
+        -500
+      ],
+      "yawDeg": 180,
+      "order": {
+        "kind": "escort",
+        "units": [
+          "porter"
+        ]
+      }
+    },
+    {
+      "id": "porter",
+      "ship": "vdm-porter",
+      "at": [
+        0,
+        20,
+        -700
+      ],
+      "yawDeg": 160,
+      "name": "Porter",
+      "order": {
+        "kind": "sail",
+        "path": [
+          [
+            500,
+            40,
+            600
+          ],
+          [
+            -400,
+            20,
+            1900
+          ]
+        ],
+        "leave": false,
+        "throttle": 0.5
+      }
+    },
+    {
+      "id": "loot-a",
+      "ship": "obj-cargo",
+      "team": "neutral",
+      "at": {
+        "from": "porter",
+        "distance": 70,
+        "bearingDeg": [
+          60,
+          10
+        ]
+      },
+      "name": "Crate",
+      "when": {
+        "gone": "porter"
+      },
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "loot-b",
+      "ship": "obj-cargo",
+      "team": "neutral",
+      "at": {
+        "from": "porter",
+        "distance": 110,
+        "bearingDeg": [
+          -90,
+          -15
+        ]
+      },
+      "name": "Crate",
+      "when": {
+        "gone": "porter"
+      },
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "late",
+      "ship": "vdm-pilum",
+      "count": 2,
+      "at": {
+        "from": "player",
+        "distance": 1700,
+        "bearingDeg": [
+          10,
+          6
+        ]
+      },
+      "when": {
+        "gone": "porter",
+        "delay": 8
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "porter",
+      "kind": "destroy",
+      "text": "Break open the transport",
+      "units": [
+        "porter"
+      ]
+    },
+    {
+      "id": "loot",
+      "kind": "scan",
+      "text": "Collect the cargo",
+      "units": [
+        "loot-a",
+        "loot-b"
+      ],
+      "range": 75,
+      "seconds": 1.5,
+      "collect": true,
+      "when": {
+        "gone": "porter",
+        "delay": 1
+      }
+    },
+    {
+      "id": "late",
+      "kind": "destroy",
+      "text": "See off the late arrivals",
+      "units": [
+        "late"
+      ],
+      "when": {
+        "arrived": "late"
+      },
+      "optional": true
+    }
+  ],
+  "beats": [
+    {
+      "when": {
+        "at": 2
+      },
+      "say": [
+        {
+          "who": "varga",
+          "text": "Look at it. Wandering about like a rich uncle."
+        }
+      ]
+    },
+    {
+      "when": {
+        "near": {
+          "unit": "porter",
+          "range": 700
+        }
+      },
+      "say": [
+        {
+          "who": "osk",
+          "text": "Morning. This is a toll."
+        }
+      ]
+    },
+    {
+      "when": {
+        "gone": "porter"
+      },
+      "say": [
+        {
+          "who": "varga",
+          "text": "Crates! Two of them! Bagsy the heavy one!"
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "late"
+      },
+      "say": [
+        {
+          "who": "osk",
+          "text": "More tin soldiers. Late for everything, those lads."
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "loot"
+      },
+      "say": [
+        {
+          "who": "dole",
+          "text": "Hold on. That is not machine parts. That is a relay core. Why would you ship one of those with only two escorts?"
+        }
+      ]
+    }
+  ],
+  "consequences": {
+    "flags": [],
+    "reputation": {
+      "kharad": 5,
+      "veyr": -4
+    },
+    "trust": {
+      "osk": 4,
+      "varga": 5
+    }
+  },
+  "credits": 400,
+  "won": [
+    {
+      "who": "tarrow",
+      "text": "Good haul. Your share is on the table. No, the other table."
+    },
+    {
+      "who": "dole",
+      "text": "That core hums, Mother. Eleven beats and a stop. I have heard that before. I cannot think where."
+    }
+  ],
+  "lost": [
+    {
+      "who": "tarrow",
+      "text": "I have already sold the cargo. So you had better go and get it."
+    }
+  ]
+}

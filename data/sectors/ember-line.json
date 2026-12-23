@@ -1,0 +1,46 @@
+{
+  "id": "ember-line",
+  "name": "The Ember line",
+  "environment": "ember-march",
+  "lighting": "forge-light",
+  "spawn": {
+    "position": [
+      0,
+      0,
+      1400
+    ],
+    "yawDeg": 0
+  },
+  "boundary": 4600,
+  "ships": [],
+  "belts": [
+    {
+      "center": [
+        1500,
+        -200,
+        -1500
+      ],
+      "count": 110,
+      "seed": 133,
+      "inner": 0,
+      "outer": 900,
+      "minSize": 6,
+      "maxSize": 95,
+      "thickness": 320
+    },
+    {
+      "center": [
+        -1900,
+        60,
+        300
+      ],
+      "count": 80,
+      "seed": 134,
+      "inner": 0,
+      "outer": 700,
+      "minSize": 6,
+      "maxSize": 80,
+      "thickness": 280
+    }
+  ]
+}

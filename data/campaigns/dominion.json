@@ -1,0 +1,38 @@
+{
+  "id": "dominion",
+  "order": 2,
+  "faction": "veyr",
+  "title": "The Iron Picket",
+  "premise": "You fly for the Ninth Cohort of the Veyr Dominion. The Cohort has held one line in space for three hundred years. Nobody will tell you why its guns point inward.",
+  "ship": "vdm-falx",
+  "squad": [
+    "thessal",
+    "maro",
+    "cinna",
+    "adrast",
+    "roe"
+  ],
+  "prologue": [
+    "The Dominion did not follow a signal to the Gate. It was already here. The histories say that the Ember line is a border.",
+    "A border has something on the other side of it."
+  ],
+  "acts": [
+    "Act one: The line",
+    "Act two: The archive",
+    "Act three: The door"
+  ],
+  "missions": [
+    "v1-first-light",
+    "v2-hammer-the-anvil",
+    "v3-the-sealed-archive",
+    "v4-ghost-in-the-line",
+    "v5-the-unmaking-yard",
+    "v6-hold-the-door"
+  ],
+  "reputation": {
+    "veyr": 10,
+    "terran": -15,
+    "sylari": -10,
+    "kharad": -10
+  }
+}

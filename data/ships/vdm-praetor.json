@@ -358,7 +358,7 @@
         "prefix": "siege",
         "hull": 600,
         "turnRateDeg": 16,
-        "prefers": "capital"
+        "prefers": "capital-only"
       }
     ]
   },

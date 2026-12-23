@@ -1,0 +1,59 @@
+{
+  "id": "dominion",
+  "title": "The Iron Picket",
+  "pages": [
+    "The line turns. For the first time in three hundred years every gun on it faces the way that the oldest orders always meant.",
+    "Admiral Kest is tried in the ruins of the yard. The sentence is to stand watch, with everybody else, and to be told why.",
+    "In the Dominion’s schools, the map of the frontier is redrawn. Where it said border, it now says door."
+  ],
+  "epilogues": [
+    {
+      "requires": {
+        "flags": [
+          "truce.offered"
+        ]
+      },
+      "text": "Once a month a Commonwealth ship docks at the line with fresh fruit and terrible coffee. Tesh pretends to object."
+    },
+    {
+      "requires": {
+        "flags": [
+          "ninth.alone"
+        ]
+      },
+      "text": "The Ninth stands alone, as it always has. It is noticeable that the relief ships arrive more often than they used to, and stay for longer."
+    },
+    {
+      "requires": {
+        "flags": [
+          "archive.read"
+        ]
+      },
+      "text": "Every recruit is read the record of the First Closing on the first night. Some leave. Most stay up late, talking."
+    },
+    {
+      "requires": {
+        "flags": [
+          "archive.obeyed"
+        ]
+      },
+      "text": "The Archive keeps the record sealed. Roe keeps a copy. By now, so does everybody."
+    },
+    {
+      "requires": {
+        "flags": [
+          "kest.beaten"
+        ]
+      },
+      "text": "What is left of Kest’s cruiser is made into a bell. It is rung every eleven hours."
+    },
+    {
+      "requires": {
+        "flags": [
+          "lost.cinna"
+        ]
+      },
+      "text": "There are two medals on the wall of the ready room, side by side, with the same family name."
+    }
+  ]
+}

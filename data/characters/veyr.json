@@ -1,0 +1,137 @@
+[
+  {
+    "id": "thessal",
+    "name": "Legate Oriane Thessal",
+    "callsign": "Bastion",
+    "faction": "veyr",
+    "role": "commander",
+    "bio": "Has held the Ember line for eleven years without being told what it is for. Thessal has started asking, which is not done.",
+    "portrait": {
+      "skin": "#c99a7a",
+      "hair": "#17121c",
+      "style": "braids",
+      "eyes": "#b3261e",
+      "feature": "scar",
+      "jaw": 0.65,
+      "brow": 0.4
+    }
+  },
+  {
+    "id": "maro",
+    "name": "Decurion Maro Tesh",
+    "callsign": "Old Iron",
+    "faction": "veyr",
+    "role": "wingman",
+    "bio": "Oldest serving pilot of the Ninth Cohort. Tesh has outlived four Legates and all of their plans.",
+    "portrait": {
+      "skin": "#a8754f",
+      "hair": "#d6d2cc",
+      "style": "crop",
+      "eyes": "#6a4a2a",
+      "feature": "beard",
+      "jaw": 0.85,
+      "brow": 0.3
+    },
+    "barks": {
+      "kill": [
+        "The line holds.",
+        "Struck from the rolls.",
+        "One. Next."
+      ],
+      "hurt": [
+        "They have found my range.",
+        "Armour is going. I am not."
+      ],
+      "ack": [
+        "By your word.",
+        "It is done.",
+        "As ordered."
+      ],
+      "praise": [
+        "Worthy.",
+        "The Cohort saw that.",
+        "Old Aurelian would have liked you."
+      ],
+      "lost": [
+        "The line does not break. Only I do.",
+        "Close the gap behind me!"
+      ]
+    }
+  },
+  {
+    "id": "cinna",
+    "name": "Aspirant Cinna Vorr",
+    "callsign": "Cinder",
+    "faction": "veyr",
+    "role": "hotshot",
+    "bio": "Bought a place in the Cohort with a dead brother’s medal. Vorr flies as if somebody were watching.",
+    "portrait": {
+      "skin": "#e8bfa0",
+      "hair": "#8e1b22",
+      "style": "long",
+      "eyes": "#d99a1c",
+      "feature": "none",
+      "jaw": 0.35,
+      "brow": 0.3
+    },
+    "barks": {
+      "kill": [
+        "For the Ninth!",
+        "Burn!",
+        "Did the Legate see?"
+      ],
+      "hurt": [
+        "I am hit! I am still here!",
+        "Shields are gone!"
+      ],
+      "ack": [
+        "At once!",
+        "Gladly.",
+        "With honour."
+      ],
+      "praise": [
+        "I will tell them I flew with you.",
+        "Magnificent!",
+        "Again!"
+      ],
+      "lost": [
+        "Tell them I did not turn!",
+        "Not yet, not yet!"
+      ]
+    }
+  },
+  {
+    "id": "adrast",
+    "name": "Artificer Quill Adrast",
+    "callsign": "Tongs",
+    "faction": "veyr",
+    "role": "specialist",
+    "bio": "Keeps the Cohort flying and the Basilarch’s lance from cooking its own crew. Adrast can read the oldest Dominion script, and wishes they could not.",
+    "portrait": {
+      "skin": "#d8b094",
+      "hair": "#4a4038",
+      "style": "hood",
+      "eyes": "#ff9a3d",
+      "feature": "visor",
+      "jaw": 0.4,
+      "brow": 0
+    }
+  },
+  {
+    "id": "roe",
+    "name": "Inquirer Halden Roe",
+    "callsign": "Candle",
+    "faction": "veyr",
+    "role": "intelligence",
+    "bio": "The Archive’s eye on the frontier. Roe has been ordered to report anyone who asks about the First Closing, and has a long list with one name missing: their own.",
+    "portrait": {
+      "skin": "#efd6c4",
+      "hair": "#26202c",
+      "style": "swept",
+      "eyes": "#8a7a9c",
+      "feature": "lines",
+      "jaw": 0.3,
+      "brow": 0.15
+    }
+  }
+]

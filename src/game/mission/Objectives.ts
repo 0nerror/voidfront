@@ -45,8 +45,13 @@ export class Objectives {
 
   /** The first active objective with a place to go to. */
   waypoint(): Vector3 | null {
+    return this.nextStop(false) ?? this.nextStop(true);
+  }
+
+  /** Required places come before optional ones. */
+  private nextStop(optional: boolean): Vector3 | null {
     for (const o of this.list) {
-      if (o.state !== 'active') continue;
+      if (o.state !== 'active' || o.def.optional !== optional) continue;
       if (o.def.kind === 'reach' && o.def.unit === 'player') return this.goal.fromArray(o.def.at);
       if (o.def.kind === 'scan') {
         const next = this.nearestUnscanned(o);

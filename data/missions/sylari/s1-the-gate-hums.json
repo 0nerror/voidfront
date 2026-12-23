@@ -1,0 +1,286 @@
+{
+  "id": "s1-the-gate-hums",
+  "title": "The Gate Hums",
+  "type": "recon",
+  "act": 1,
+  "location": "Verdant Shoal",
+  "threat": 1,
+  "sector": "verdant-shoal",
+  "start": {
+    "at": [
+      0,
+      60,
+      1800
+    ],
+    "yawDeg": 0
+  },
+  "description": "Three pieces of the Gate have drifted into the Shoal, and the young trees there are growing toward them. Listen to each. Do not touch.",
+  "briefing": [
+    {
+      "who": "aluen",
+      "text": "It has been humming in its sleep. Now the rhythm has changed. I would like to know if it is dreaming or waking."
+    },
+    {
+      "who": "kesh",
+      "text": "Can I hum back?"
+    },
+    {
+      "who": "ithil",
+      "text": "No."
+    },
+    {
+      "who": "aluen",
+      "text": "Later, perhaps."
+    }
+  ],
+  "advice": "Thistles are quick and thin. Fly close to each piece and keep still while Loom listens.",
+  "units": [
+    {
+      "id": "wing",
+      "ship": "syl-thistle",
+      "count": 2,
+      "team": "friendly",
+      "at": {
+        "from": "player",
+        "distance": 60,
+        "bearingDeg": [
+          -90,
+          0
+        ]
+      },
+      "pilots": [
+        "ithil",
+        "kesh"
+      ],
+      "wing": true,
+      "order": {
+        "kind": "escort",
+        "units": [
+          "player"
+        ]
+      }
+    },
+    {
+      "id": "node-a",
+      "ship": "obj-node",
+      "team": "neutral",
+      "at": [
+        -500,
+        40,
+        400
+      ],
+      "name": "First piece",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "node-b",
+      "ship": "obj-node",
+      "team": "neutral",
+      "at": [
+        700,
+        -80,
+        -700
+      ],
+      "name": "Second piece",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "node-c",
+      "ship": "obj-node",
+      "team": "neutral",
+      "at": [
+        -900,
+        120,
+        -1700
+      ],
+      "name": "Third piece",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "stirred",
+      "ship": "anc-sentinel",
+      "count": 2,
+      "at": {
+        "from": "node-b",
+        "distance": 700,
+        "bearingDeg": [
+          160,
+          20
+        ]
+      },
+      "when": {
+        "near": {
+          "unit": "node-b",
+          "range": 420
+        },
+        "delay": 3
+      }
+    },
+    {
+      "id": "poachers",
+      "ship": "khx-magpie",
+      "count": 2,
+      "at": {
+        "from": "player",
+        "distance": 1800,
+        "bearingDeg": [
+          20,
+          6
+        ]
+      },
+      "when": {
+        "gone": "stirred",
+        "delay": 8
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "listen",
+      "kind": "scan",
+      "text": "Listen to the three pieces",
+      "units": [
+        "node-a",
+        "node-b",
+        "node-c"
+      ],
+      "range": 260,
+      "seconds": 5
+    },
+    {
+      "id": "stirred",
+      "kind": "destroy",
+      "text": "Quiet the machines that woke",
+      "units": [
+        "stirred"
+      ],
+      "when": {
+        "arrived": "stirred"
+      }
+    },
+    {
+      "id": "poachers",
+      "kind": "destroy",
+      "text": "Drive the salvagers away from the pieces",
+      "units": [
+        "poachers"
+      ],
+      "when": {
+        "arrived": "poachers"
+      },
+      "optional": true
+    }
+  ],
+  "beats": [
+    {
+      "when": {
+        "at": 2
+      },
+      "say": [
+        {
+          "who": "kesh",
+          "text": "Oh, it tickles. Can everybody feel that?"
+        },
+        {
+          "who": "ithil",
+          "text": "Yes. Turn earlier."
+        }
+      ]
+    },
+    {
+      "when": {
+        "near": {
+          "unit": "node-a",
+          "range": 300
+        }
+      },
+      "say": [
+        {
+          "who": "orrin",
+          "text": "Eleven beats and a rest. It is not a song. It is a pulse."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "stirred"
+      },
+      "say": [
+        {
+          "who": "aluen",
+          "text": "Something was curled up beside it. Be gentle, if it will let you."
+        },
+        {
+          "who": "kesh",
+          "text": "It is not going to let us!"
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "poachers"
+      },
+      "say": [
+        {
+          "who": "varga",
+          "text": "Lovely big shiny rocks. You lot using these?"
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "listen"
+      },
+      "say": [
+        {
+          "who": "orrin",
+          "text": "All three pieces, one pulse. It is all still one creature. It has a wound a thousand kilometres wide, and it is still trying to breathe."
+        }
+      ]
+    }
+  ],
+  "consequences": {
+    "flags": [
+      "evidence.pulse"
+    ],
+    "reputation": {
+      "sylari": 5
+    },
+    "trust": {
+      "ithil": 4,
+      "kesh": 5
+    }
+  },
+  "bonus": {
+    "poachers": {
+      "flags": [],
+      "reputation": {
+        "kharad": -4
+      },
+      "trust": {}
+    }
+  },
+  "credits": 0,
+  "won": [
+    {
+      "who": "aluen",
+      "text": "Not a machine, then. Or a machine the way that we are."
+    },
+    {
+      "who": "orrin",
+      "text": "Hurt things call out, Speaker. I think that is why all of us are here."
+    }
+  ],
+  "lost": [
+    {
+      "who": "ithil",
+      "text": "You will fly better when you stop arguing with the wind."
+    }
+  ]
+}

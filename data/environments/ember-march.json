@@ -1,0 +1,97 @@
+{
+  "id": "ember-march",
+  "name": "The Ember March",
+  "nebula": {
+    "seed": 31.9,
+    "void": "#12050f",
+    "deep": "#3a0d24",
+    "body": "#a3201f",
+    "warm": "#ff6a2c",
+    "bright": "#ffd27a",
+    "cool": "#6b2f8f",
+    "coreDirection": [
+      -0.7,
+      0.05,
+      -0.7
+    ],
+    "density": 1.05
+  },
+  "stars": {
+    "count": 5000,
+    "heroCount": 44,
+    "seed": 1180
+  },
+  "sun": {
+    "color": "#ffe0b0",
+    "halo": "#ff5a2a",
+    "size": 7.5
+  },
+  "planets": [
+    {
+      "kind": "rock",
+      "position": [
+        520,
+        -240,
+        -620
+      ],
+      "radius": 210,
+      "seed": 12.6,
+      "colors": [
+        "#2a0f14",
+        "#6e1f1a",
+        "#d2542a",
+        "#ffb25a"
+      ],
+      "atmosphere": "#ff8a4a"
+    },
+    {
+      "kind": "rock",
+      "position": [
+        -560,
+        300,
+        -380
+      ],
+      "radius": 36,
+      "seed": 3.7,
+      "colors": [
+        "#4a3038",
+        "#8a5a52",
+        "#c99a7c",
+        "#ecd6b8"
+      ],
+      "atmosphere": "#c98a7a"
+    }
+  ],
+  "gate": {
+    "position": [
+      -330,
+      60,
+      -700
+    ],
+    "radius": 44,
+    "rotation": [
+      0.1,
+      -0.3,
+      0.4
+    ]
+  },
+  "asteroids": {
+    "count": 200,
+    "seed": 350,
+    "inner": 70,
+    "outer": 1500,
+    "minSize": 1.5,
+    "maxSize": 52,
+    "thickness": 200,
+    "rock": {
+      "base": "#8c6a6a",
+      "vein": "#ff9a3d",
+      "shadowTint": "#2c0d33",
+      "lightTint": "#ffdcb8"
+    }
+  },
+  "dust": {
+    "count": 420,
+    "radius": 110
+  }
+}

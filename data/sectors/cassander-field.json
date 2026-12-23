@@ -1,0 +1,46 @@
+{
+  "id": "cassander-field",
+  "name": "Cassander field",
+  "environment": "cassander-reach",
+  "lighting": "cold-watch",
+  "spawn": {
+    "position": [
+      0,
+      0,
+      1400
+    ],
+    "yawDeg": 0
+  },
+  "boundary": 4200,
+  "ships": [],
+  "belts": [
+    {
+      "center": [
+        0,
+        -60,
+        -600
+      ],
+      "count": 170,
+      "seed": 511,
+      "inner": 0,
+      "outer": 1500,
+      "minSize": 3,
+      "maxSize": 70,
+      "thickness": 420
+    },
+    {
+      "center": [
+        -1700,
+        0,
+        -400
+      ],
+      "count": 60,
+      "seed": 17,
+      "inner": 0,
+      "outer": 620,
+      "minSize": 8,
+      "maxSize": 90,
+      "thickness": 300
+    }
+  ]
+}

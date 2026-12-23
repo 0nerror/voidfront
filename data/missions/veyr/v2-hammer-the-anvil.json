@@ -1,0 +1,254 @@
+{
+  "id": "v2-hammer-the-anvil",
+  "title": "Hammer the Anvil",
+  "type": "strike",
+  "act": 1,
+  "location": "Cassander Reach",
+  "threat": 2,
+  "sector": "cassander-field",
+  "start": {
+    "at": [
+      300,
+      50,
+      2300
+    ],
+    "yawDeg": 5
+  },
+  "after": [
+    "v1-first-light"
+  ],
+  "description": "The Commonwealth has built a survey relay beside the wreck of one of its own ships. It pings the Gate every eleven seconds. The Archive wants it silent by nightfall.",
+  "briefing": [
+    {
+      "who": "roe",
+      "text": "They are asking it questions. It is of the first importance that it never answers."
+    },
+    {
+      "who": "cinna",
+      "text": "Why?"
+    },
+    {
+      "who": "roe",
+      "text": "I have made a note of that question, Aspirant."
+    },
+    {
+      "who": "thessal",
+      "text": "One relay, one corvette. Hammer the relay. The corvette is the anvil."
+    }
+  ],
+  "advice": "Rockets and plasma break large things. A Spatha would not be wasted here.",
+  "units": [
+    {
+      "id": "wing",
+      "ship": "vdm-falx",
+      "count": 2,
+      "team": "friendly",
+      "at": {
+        "from": "player",
+        "distance": 60,
+        "bearingDeg": [
+          -90,
+          0
+        ]
+      },
+      "pilots": [
+        "maro",
+        "cinna"
+      ],
+      "wing": true,
+      "order": {
+        "kind": "escort",
+        "units": [
+          "player"
+        ]
+      }
+    },
+    {
+      "id": "relay",
+      "ship": "obj-relay",
+      "at": [
+        -100,
+        20,
+        -1100
+      ],
+      "name": "Survey relay",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "warden",
+      "ship": "tcn-warden",
+      "at": [
+        300,
+        60,
+        -800
+      ],
+      "yawDeg": 180,
+      "name": "TCS Tallow"
+    },
+    {
+      "id": "guards",
+      "ship": "tcn-stiletto",
+      "count": 2,
+      "at": [
+        -500,
+        180,
+        -500
+      ],
+      "yawDeg": 180
+    },
+    {
+      "id": "second",
+      "ship": "tcn-stiletto",
+      "count": 2,
+      "at": {
+        "from": "relay",
+        "distance": 1800,
+        "bearingDeg": [
+          160,
+          8
+        ]
+      },
+      "when": {
+        "hurt": {
+          "unit": "relay",
+          "below": 0.7
+        }
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "relay",
+      "kind": "destroy",
+      "text": "Destroy the survey relay",
+      "units": [
+        "relay"
+      ]
+    },
+    {
+      "id": "tallow",
+      "kind": "destroy",
+      "text": "Destroy the corvette Tallow",
+      "units": [
+        "warden"
+      ],
+      "optional": true
+    },
+    {
+      "id": "home",
+      "kind": "reach",
+      "text": "Withdraw to the jump line",
+      "at": [
+        500,
+        60,
+        2600
+      ],
+      "radius": 280,
+      "when": {
+        "done": "relay"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "when": {
+        "at": 2
+      },
+      "say": [
+        {
+          "who": "maro",
+          "text": "That wreck is a Commonwealth frigate. Cassander, they called her."
+        },
+        {
+          "who": "cinna",
+          "text": "Did we do that?"
+        },
+        {
+          "who": "maro",
+          "text": "No. And that is all I will say about it."
+        }
+      ]
+    },
+    {
+      "when": {
+        "near": {
+          "unit": "warden",
+          "range": 1100
+        }
+      },
+      "say": [
+        {
+          "who": "thessal",
+          "text": "Corvette on the anvil. Mind her guns."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "second"
+      },
+      "say": [
+        {
+          "who": "cinna",
+          "text": "They have called for help!"
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "relay"
+      },
+      "say": [
+        {
+          "who": "roe",
+          "text": "Silence. Well struck. Come home."
+        },
+        {
+          "who": "adrast",
+          "text": "Legate, the Gate has not stopped. It is still answering. It is answering nobody."
+        }
+      ]
+    }
+  ],
+  "consequences": {
+    "flags": [],
+    "reputation": {
+      "veyr": 5,
+      "terran": -6
+    },
+    "trust": {
+      "cinna": 4,
+      "maro": 2
+    }
+  },
+  "bonus": {
+    "tallow": {
+      "flags": [],
+      "reputation": {
+        "terran": -4
+      },
+      "trust": {
+        "cinna": 5
+      }
+    }
+  },
+  "credits": 600,
+  "won": [
+    {
+      "who": "thessal",
+      "text": "A clean blow."
+    },
+    {
+      "who": "maro",
+      "text": "I flew past that wreck nine years ago, when it was warm. We could have warned them. We were ordered to watch."
+    }
+  ],
+  "lost": [
+    {
+      "who": "thessal",
+      "text": "The hammer slipped. Pick it up."
+    }
+  ]
+}

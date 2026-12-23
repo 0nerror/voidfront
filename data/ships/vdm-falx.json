@@ -50,8 +50,8 @@
     }
   },
   "durability": {
-    "hull": 62,
-    "shield": 42,
+    "hull": 74,
+    "shield": 56,
     "shieldRecharge": 7,
     "shieldDelay": 5
   },

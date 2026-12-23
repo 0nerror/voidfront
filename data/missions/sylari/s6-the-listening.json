@@ -1,0 +1,368 @@
+{
+  "id": "s6-the-listening",
+  "title": "The Listening",
+  "type": "bombing",
+  "act": 3,
+  "location": "The foot of the Gate",
+  "threat": 5,
+  "sector": "gate-foot",
+  "start": {
+    "at": [
+      0,
+      80,
+      1700
+    ],
+    "yawDeg": 0
+  },
+  "after": [
+    "s5-blackout"
+  ],
+  "classes": [
+    "bomber",
+    "heavy-fighter",
+    "experimental"
+  ],
+  "issue": "syl-nightbloom",
+  "description": "Machines have grown like scar tissue across the wound, and hold it open. Cut two growths away and the Gate can be spoken to. The surgeon is a bomber.",
+  "briefing": [
+    {
+      "who": "orrin",
+      "text": "It is defending itself from its own healing. Fevers do that."
+    },
+    {
+      "who": "kesh",
+      "text": "So we are the medicine?"
+    },
+    {
+      "who": "orrin",
+      "text": "We are the knife. Sorry. I am sorry. I always say sorry."
+    },
+    {
+      "who": "aluen",
+      "text": "The Grove comes with you. If it hears nobody else, it will hear twelve thousand of us singing."
+    }
+  ],
+  "advice": "You need a bomber or a heavy fighter. Torpedoes lock only on large targets.",
+  "units": [
+    {
+      "id": "wing",
+      "ship": "syl-thistle",
+      "count": 2,
+      "team": "friendly",
+      "at": {
+        "from": "player",
+        "distance": 60,
+        "bearingDeg": [
+          -90,
+          0
+        ]
+      },
+      "pilots": [
+        "ithil",
+        "kesh"
+      ],
+      "wing": true,
+      "order": {
+        "kind": "escort",
+        "units": [
+          "player"
+        ]
+      }
+    },
+    {
+      "id": "grove",
+      "ship": "syl-grove",
+      "team": "friendly",
+      "at": [
+        -200,
+        -60,
+        1900
+      ],
+      "order": {
+        "kind": "sail",
+        "path": [
+          [
+            -100,
+            -40,
+            900
+          ]
+        ],
+        "leave": false,
+        "throttle": 0.5
+      },
+      "name": "The Quiet Grove"
+    },
+    {
+      "id": "willow",
+      "ship": "syl-willow",
+      "team": "friendly",
+      "at": [
+        450,
+        20,
+        1500
+      ],
+      "name": "Willow"
+    },
+    {
+      "id": "growth-a",
+      "ship": "obj-node",
+      "at": [
+        -650,
+        60,
+        -700
+      ],
+      "name": "First growth",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "growth-b",
+      "ship": "obj-node",
+      "at": [
+        750,
+        140,
+        -1300
+      ],
+      "name": "Second growth",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "machines",
+      "ship": "anc-sentinel",
+      "count": 2,
+      "at": [
+        -600,
+        260,
+        -600
+      ],
+      "yawDeg": 180
+    },
+    {
+      "id": "custodian",
+      "ship": "anc-custodian",
+      "at": [
+        300,
+        100,
+        -2200
+      ],
+      "yawDeg": 180,
+      "when": {
+        "gone": "growth-a",
+        "delay": 4
+      }
+    },
+    {
+      "id": "machines-b",
+      "ship": "anc-sentinel",
+      "count": 2,
+      "at": [
+        800,
+        260,
+        -1400
+      ],
+      "yawDeg": 180,
+      "when": {
+        "gone": "growth-a",
+        "delay": 9
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "growths",
+      "kind": "destroy",
+      "text": "Cut away the two growths",
+      "units": [
+        "growth-a",
+        "growth-b"
+      ]
+    },
+    {
+      "id": "grove",
+      "kind": "protect",
+      "text": "Keep the Quiet Grove safe",
+      "units": [
+        "grove"
+      ]
+    },
+    {
+      "id": "custodian",
+      "kind": "destroy",
+      "text": "Destroy the Custodian",
+      "units": [
+        "custodian"
+      ],
+      "when": {
+        "arrived": "custodian"
+      },
+      "optional": true
+    }
+  ],
+  "beats": [
+    {
+      "when": {
+        "at": 2
+      },
+      "say": [
+        {
+          "who": "aluen",
+          "text": "Sing, everybody. Eleven, and rest. Eleven, and rest."
+        }
+      ]
+    },
+    {
+      "when": {
+        "gone": "growth-a"
+      },
+      "say": [
+        {
+          "who": "keeper",
+          "text": "THAT HURT. DO NOT STOP."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "custodian"
+      },
+      "say": [
+        {
+          "who": "ithil",
+          "text": "That one is a guardian. It does not know that we are helping."
+        }
+      ]
+    },
+    {
+      "when": {
+        "at": 70
+      },
+      "say": [
+        {
+          "who": "keeper",
+          "text": "WE SHUT OURSELVES IN WITH IT, SO THAT IT WOULD NOT COME TO YOU. IT HAS BEEN SO LONG."
+        },
+        {
+          "who": "kesh",
+          "text": "It is crying. It is as big as a moon, and it is crying."
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "growths"
+      },
+      "say": [
+        {
+          "who": "orrin",
+          "text": "Clean cuts. It can breathe. It is listening. Speaker, it is listening!"
+        }
+      ]
+    }
+  ],
+  "consequences": {
+    "flags": [
+      "gate.spoken"
+    ],
+    "reputation": {
+      "sylari": 8
+    },
+    "trust": {
+      "ithil": 8,
+      "kesh": 8,
+      "orrin": 6
+    }
+  },
+  "credits": 4000,
+  "won": [
+    {
+      "who": "aluen",
+      "text": "It is a door, and a wound, and a promise. It asks for only one thing: what do we want it to be?"
+    },
+    {
+      "who": "nacre",
+      "text": "Every fleet on the frontier will be here in an hour. Speak quickly."
+    }
+  ],
+  "lost": [
+    {
+      "who": "aluen",
+      "text": "It is still calling. That means it is still alive. So are we."
+    }
+  ],
+  "choice": {
+    "prompt": "The Gate is listening to you.",
+    "options": [
+      {
+        "id": "heal",
+        "label": "Heal it slowly, and stay with it",
+        "reply": [
+          {
+            "who": "orrin",
+            "text": "I will need more hands. And a very large garden."
+          }
+        ],
+        "effects": {
+          "flags": [
+            "ending.sylari"
+          ],
+          "reputation": {},
+          "trust": {}
+        },
+        "ending": "sylari"
+      },
+      {
+        "id": "unity",
+        "label": "Ask the others to sing as well",
+        "reply": [
+          {
+            "who": "nacre",
+            "text": "The Commonwealth cannot carry a tune."
+          },
+          {
+            "who": "aluen",
+            "text": "Neither could you, once."
+          }
+        ],
+        "effects": {
+          "flags": [
+            "ending.unity"
+          ],
+          "reputation": {},
+          "trust": {}
+        },
+        "requires": {
+          "evidence": 4,
+          "reputation": {
+            "terran": 0
+          }
+        },
+        "ending": "unity"
+      },
+      {
+        "id": "free",
+        "label": "Open it, and let them out",
+        "reply": [
+          {
+            "who": "ithil",
+            "text": "And what they are holding?"
+          },
+          {
+            "who": "aluen",
+            "text": "Nobody should be asked to hold it forever."
+          }
+        ],
+        "effects": {
+          "flags": [
+            "ending.collapse"
+          ],
+          "reputation": {},
+          "trust": {}
+        },
+        "ending": "collapse"
+      }
+    ]
+  }
+}

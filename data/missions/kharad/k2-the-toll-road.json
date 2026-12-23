@@ -1,0 +1,254 @@
+{
+  "id": "k2-the-toll-road",
+  "title": "The Toll Road",
+  "type": "interception",
+  "act": 1,
+  "location": "Bazaar roads",
+  "threat": 2,
+  "sector": "bazaar-roads",
+  "start": {
+    "at": [
+      600,
+      60,
+      1500
+    ],
+    "yawDeg": 20
+  },
+  "after": [
+    "k1-finders"
+  ],
+  "description": "A Commonwealth convoy is trying to slip past the Bazaar without paying. Stop one Drover, in one piece. A freighter that still flies is worth ten that do not.",
+  "briefing": [
+    {
+      "who": "tarrow",
+      "text": "I want it whole. Shoot the engines, not the hull. If I find holes in my new freighter I will take them out of you."
+    },
+    {
+      "who": "osk",
+      "text": "She means that. I have seen the invoice."
+    },
+    {
+      "who": "ninepence",
+      "text": "Their escorts are tired. They have flown three days without a stop. Be kind, and quick."
+    }
+  ],
+  "advice": "Pick the lead Drover, press the ship system key to choose its engines, then use guns, not rockets.",
+  "units": [
+    {
+      "id": "wing",
+      "ship": "khx-jackal",
+      "count": 2,
+      "team": "friendly",
+      "at": {
+        "from": "player",
+        "distance": 60,
+        "bearingDeg": [
+          -90,
+          0
+        ]
+      },
+      "pilots": [
+        "osk",
+        "varga"
+      ],
+      "wing": true,
+      "order": {
+        "kind": "escort",
+        "units": [
+          "player"
+        ]
+      }
+    },
+    {
+      "id": "prize",
+      "ship": "tcn-drover",
+      "at": [
+        -200,
+        10,
+        300
+      ],
+      "yawDeg": 0,
+      "name": "TCS Lucky Penny",
+      "order": {
+        "kind": "sail",
+        "path": [
+          [
+            0,
+            10,
+            -3400
+          ]
+        ],
+        "leave": true,
+        "throttle": 0.45
+      }
+    },
+    {
+      "id": "others",
+      "ship": "tcn-drover",
+      "count": 2,
+      "team": "neutral",
+      "at": [
+        200,
+        40,
+        0
+      ],
+      "yawDeg": 0,
+      "name": "Drover",
+      "order": {
+        "kind": "sail",
+        "path": [
+          [
+            250,
+            40,
+            -3400
+          ]
+        ],
+        "leave": true,
+        "throttle": 1
+      }
+    },
+    {
+      "id": "escort",
+      "ship": "tcn-halberd",
+      "count": 2,
+      "at": [
+        -150,
+        150,
+        400
+      ],
+      "yawDeg": 0,
+      "order": {
+        "kind": "escort",
+        "units": [
+          "prize"
+        ]
+      }
+    },
+    {
+      "id": "relief",
+      "ship": "tcn-stiletto",
+      "count": 2,
+      "at": {
+        "from": "prize",
+        "distance": 2000,
+        "bearingDeg": [
+          30,
+          8
+        ]
+      },
+      "when": {
+        "at": 45
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "engines",
+      "kind": "disable",
+      "text": "Stop the Lucky Penny without destroying it",
+      "unit": "prize",
+      "system": "Engines",
+      "intact": true
+    },
+    {
+      "id": "escorts",
+      "kind": "destroy",
+      "text": "Drive off the escorts",
+      "units": [
+        "escort",
+        "relief"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "when": {
+        "at": 2
+      },
+      "say": [
+        {
+          "who": "varga",
+          "text": "Toll road! Exact change only!"
+        }
+      ]
+    },
+    {
+      "when": {
+        "near": {
+          "unit": "prize",
+          "range": 700
+        }
+      },
+      "say": [
+        {
+          "who": "osk",
+          "text": "Lucky Penny, this is a robbery. Nothing personal. Mind your heads."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "relief"
+      },
+      "say": [
+        {
+          "who": "ninepence",
+          "text": "Two more, fast ones. Somebody paid them to care."
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "engines"
+      },
+      "say": [
+        {
+          "who": "osk",
+          "text": "She has stopped. Lovely. Do not scratch her."
+        }
+      ]
+    },
+    {
+      "when": {
+        "hurt": {
+          "unit": "prize",
+          "below": 0.35
+        }
+      },
+      "say": [
+        {
+          "who": "tarrow",
+          "text": "I can see that from here! Mind my freighter!"
+        }
+      ]
+    }
+  ],
+  "consequences": {
+    "flags": [],
+    "reputation": {
+      "kharad": 5,
+      "terran": -4
+    },
+    "trust": {
+      "osk": 5,
+      "varga": 3
+    }
+  },
+  "credits": 900,
+  "won": [
+    {
+      "who": "tarrow",
+      "text": "Not a mark on it. Well, some marks. Lovely thing."
+    },
+    {
+      "who": "dole",
+      "text": "The hold is full of refined Aetherium. All of them were. They are taking it to the Gate, Mother. Everybody is taking it to the Gate, and not one of them can tell me whose idea it was."
+    }
+  ],
+  "lost": [
+    {
+      "who": "osk",
+      "text": "We do it again. With less enthusiasm."
+    }
+  ]
+}

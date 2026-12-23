@@ -69,6 +69,8 @@ export class Craft {
   sinceHit = Infinity;
   /** Seconds until systems come back after an ion or EMP hit. */
   disrupted = 0;
+  /** Share of enemy fire taken. Below 1 only for the player, at the lower difficulties. */
+  harm = 1;
   /** 0..1, how much friendly jamming covers this ship now. */
   cover = 0;
   /** Who last hurt this ship, for kill credit. */
@@ -186,7 +188,8 @@ export class Craft {
    * Returns true if this destroyed the ship. Factors scale the damage to each layer. `at` is
    * where it landed, in ship space, so that large ships can lose the system under it.
    */
-  damage(amount: number, events: SimEvent[], by: Craft | null = null, shieldFactor = 1, hullFactor = 1, at: Vector3 | null = null): boolean {
+  damage(raw: number, events: SimEvent[], by: Craft | null = null, shieldFactor = 1, hullFactor = 1, at: Vector3 | null = null): boolean {
+    const amount = by ? raw * this.harm : raw; // rocks make no allowances
     if (amount <= 0 || !this.alive || this.team === 'neutral') return false;
     this.sinceHit = 0;
     if (by) {

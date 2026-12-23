@@ -1,0 +1,51 @@
+{
+  "id": "collapse",
+  "title": "The Shattered Gate",
+  "pages": [
+    "It opens. For the length of one breath it is the most beautiful thing that anybody has ever seen.",
+    "Then what is behind it stops waiting.",
+    "The Gate does not close again. It breaks, all along the old wound, and the break runs on into the dark, from door to door to door, across the whole of the network.",
+    "The fleets hold for six hours. It is long enough for the transports to run. Four peoples scatter, on forty thousand ships, with no home behind them and the light of eleven suns going out one after another."
+  ],
+  "epilogues": [
+    {
+      "requires": {
+        "flags": [
+          "corrigan.stands"
+        ]
+      },
+      "text": "Corrigan’s people get away. Somebody had once drilled them in how to leave quickly."
+    },
+    {
+      "requires": {
+        "flags": [
+          "bazaar.stands"
+        ]
+      },
+      "text": "The Bazaar takes in anybody who can hold on to it. There is no toll."
+    },
+    {
+      "requires": {
+        "flags": [
+          "grove.stands"
+        ]
+      },
+      "text": "The Quiet Grove goes last, and slowly, singing, so that the others can find each other in the dark."
+    },
+    {
+      "requires": {
+        "flags": [
+          "lance.broken"
+        ]
+      },
+      "text": "If Kest’s lance had been finished, there would have been no six hours. Nobody knows that but the Ninth."
+    },
+    {
+      "requires": {
+        "flags": [],
+        "evidence": 4
+      },
+      "text": "And on one of those ships there is a pilot who knows what the Gate was, and how it was closed, the first time. It can be done again. It will need four peoples."
+    }
+  ]
+}

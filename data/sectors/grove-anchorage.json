@@ -1,0 +1,46 @@
+{
+  "id": "grove-anchorage",
+  "name": "Grove anchorage",
+  "environment": "verdant-drift",
+  "lighting": "canopy-light",
+  "spawn": {
+    "position": [
+      0,
+      0,
+      1400
+    ],
+    "yawDeg": 0
+  },
+  "boundary": 4600,
+  "ships": [],
+  "belts": [
+    {
+      "center": [
+        -1900,
+        -100,
+        -600
+      ],
+      "count": 90,
+      "seed": 207,
+      "inner": 0,
+      "outer": 800,
+      "minSize": 5,
+      "maxSize": 90,
+      "thickness": 340
+    },
+    {
+      "center": [
+        1800,
+        120,
+        900
+      ],
+      "count": 70,
+      "seed": 208,
+      "inner": 0,
+      "outer": 650,
+      "minSize": 5,
+      "maxSize": 70,
+      "thickness": 300
+    }
+  ]
+}

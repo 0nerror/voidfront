@@ -8,7 +8,7 @@ import type { SectorSim } from '../sector/SectorSim';
 import { FighterBrain } from './FighterBrain';
 
 /** A fighter this close is dealt with before anything else. */
-const NUISANCE = 900;
+const NUISANCE = 1300;
 
 /**
  * Flies the player's ship through a mission by reading its objectives, using only the player's
@@ -18,6 +18,7 @@ export class MissionPilot {
   readonly brain: FighterBrain;
   private readonly post = { position: new Vector3(), speed: 0 };
   private decide = 0;
+  private leaving = false;
 
   constructor(private readonly sim: SectorSim, skill: DifficultyDef, rng: Random) {
     this.brain = new FighterBrain(sim.player, doctrines.get('terran-wing'), skill, rng);
@@ -34,6 +35,8 @@ export class MissionPilot {
     const goal = sim.mission?.waypoint();
     brain.post = goal || this.post.speed >= 0 ? this.post : null;
     if (goal) this.post.position.copy(goal);
+    // The ship picks a target by itself when it has none; going somewhere means ignoring it
+    if (this.leaving) sim.player.target = null;
     brain.think(dt, sim.world, sim.sector.boundary);
     // Things worth looking at are not worth ramming
     const scanning = sim.mission?.objectives.list.some((o) => o.state === 'active' && o.def.kind === 'scan');
@@ -49,12 +52,16 @@ export class MissionPilot {
     const fighters = hostiles.filter((h) => !h.large && h.def.class !== 'object');
     const active = mission?.objectives.list.filter((o) => o.state === 'active' && !o.def.optional) ?? [];
     const wanted = this.wanted(active);
+    // With the work done, running home beats winning the argument
+    this.leaving = active.length > 0 && active.every((o) => o.def.kind === 'reach' || o.def.kind === 'protect') && player.shield > 0;
     let target = near(wanted);
     const pest = near(fighters);
     const pestilent = pest !== null && pest.flight.position.distanceTo(player.flight.position) < NUISANCE;
     if (pestilent && (!target || (target.large && player.def.class !== 'bomber'))) target = pest;
     // Somewhere to be beats a fight nobody asked for
     if (!target && !mission?.waypoint()) target = pest ?? near(hostiles);
+    this.leaving &&= !!mission?.waypoint();
+    if (this.leaving) target = null;
     if (target !== player.target) {
       player.target = target;
       player.targetPart = null;

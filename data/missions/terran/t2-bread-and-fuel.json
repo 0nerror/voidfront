@@ -1,0 +1,301 @@
+{
+  "id": "t2-bread-and-fuel",
+  "title": "Bread and Fuel",
+  "type": "escort",
+  "act": 1,
+  "location": "Corrigan roads",
+  "threat": 2,
+  "sector": "corrigan-roads",
+  "start": {
+    "at": [
+      150,
+      60,
+      2500
+    ],
+    "yawDeg": 0
+  },
+  "after": [
+    "t1-night-shift"
+  ],
+  "description": "Three Drover transports are carrying food out and refined Aetherium back. Corrigan Station has eleven days of the first and the fleet has four of the second. See them to the jump line.",
+  "briefing": [
+    {
+      "who": "vale",
+      "text": "Three transports. If two get through, Corrigan eats. If all three do, I buy the drinks."
+    },
+    {
+      "who": "okoro",
+      "text": "The trick is not to chase. They want you to chase."
+    },
+    {
+      "who": "lindqvist",
+      "text": "What if I chase very quickly?"
+    },
+    {
+      "who": "brandt",
+      "text": "Expect bombers. The Dominion knows our schedule better than our own quartermaster does."
+    }
+  ],
+  "advice": "Shoot bombers first. They ignore you and go for the freighters.",
+  "units": [
+    {
+      "id": "wing",
+      "ship": "tcn-halberd",
+      "count": 2,
+      "team": "friendly",
+      "at": {
+        "from": "player",
+        "distance": 60,
+        "bearingDeg": [
+          -90,
+          0
+        ]
+      },
+      "pilots": [
+        "okoro",
+        "lindqvist"
+      ],
+      "wing": true,
+      "order": {
+        "kind": "escort",
+        "units": [
+          "player"
+        ]
+      }
+    },
+    {
+      "id": "convoy",
+      "ship": "tcn-drover",
+      "count": 3,
+      "team": "friendly",
+      "at": [
+        0,
+        0,
+        2200
+      ],
+      "yawDeg": 0,
+      "order": {
+        "kind": "sail",
+        "path": [
+          [
+            0,
+            0,
+            -3200
+          ]
+        ],
+        "leave": true,
+        "throttle": 1
+      },
+      "name": "Drover"
+    },
+    {
+      "id": "first",
+      "ship": "vdm-falx",
+      "count": 2,
+      "at": {
+        "from": "convoy",
+        "distance": 2300,
+        "bearingDeg": [
+          -50,
+          6
+        ]
+      },
+      "when": {
+        "at": 9
+      },
+      "order": {
+        "kind": "assault",
+        "units": [
+          "convoy"
+        ]
+      }
+    },
+    {
+      "id": "bombers",
+      "ship": "vdm-onager",
+      "count": 2,
+      "at": {
+        "from": "convoy",
+        "distance": 2500,
+        "bearingDeg": [
+          55,
+          10
+        ]
+      },
+      "when": {
+        "at": 38
+      },
+      "order": {
+        "kind": "assault",
+        "units": [
+          "convoy"
+        ]
+      }
+    },
+    {
+      "id": "cover",
+      "ship": "vdm-falx",
+      "count": 1,
+      "at": {
+        "from": "convoy",
+        "distance": 2600,
+        "bearingDeg": [
+          40,
+          4
+        ]
+      },
+      "when": {
+        "at": 48
+      }
+    },
+    {
+      "id": "last",
+      "ship": "vdm-pilum",
+      "count": 2,
+      "at": {
+        "from": "convoy",
+        "distance": 2400,
+        "bearingDeg": [
+          -30,
+          -8
+        ]
+      },
+      "when": {
+        "gone": "bombers",
+        "delay": 5
+      },
+      "order": {
+        "kind": "assault",
+        "units": [
+          "convoy"
+        ]
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "convoy",
+      "kind": "depart",
+      "text": "Bring at least two transports to the jump line",
+      "units": [
+        "convoy"
+      ],
+      "keep": 2
+    },
+    {
+      "id": "bombers",
+      "kind": "destroy",
+      "text": "Destroy the bombers",
+      "units": [
+        "bombers"
+      ],
+      "when": {
+        "arrived": "bombers"
+      },
+      "optional": true
+    }
+  ],
+  "beats": [
+    {
+      "when": {
+        "at": 1.5
+      },
+      "say": [
+        {
+          "who": "okoro",
+          "text": "Drovers, this is Ferry. Hold hands and look straight ahead. We have the rest."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "first"
+      },
+      "say": [
+        {
+          "who": "vale",
+          "text": "Contacts, port side. They are going for the convoy."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "bombers"
+      },
+      "say": [
+        {
+          "who": "lindqvist",
+          "text": "Big ones on the right! With friends!"
+        },
+        {
+          "who": "okoro",
+          "text": "Bombers. Those first, the pretty ones after."
+        }
+      ]
+    },
+    {
+      "when": {
+        "gone": "bombers"
+      },
+      "say": [
+        {
+          "who": "okoro",
+          "text": "That is the bombers. Breathe, everyone."
+        }
+      ]
+    },
+    {
+      "when": {
+        "hurt": {
+          "unit": "convoy",
+          "below": 0.6
+        }
+      },
+      "say": [
+        {
+          "who": "okoro",
+          "text": "They are chewing on a Drover. Get them off it!"
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "last"
+      },
+      "say": [
+        {
+          "who": "vale",
+          "text": "One more pair. They really do not want us to have breakfast."
+        }
+      ]
+    }
+  ],
+  "consequences": {
+    "flags": [],
+    "reputation": {
+      "terran": 5,
+      "veyr": -3
+    },
+    "trust": {
+      "okoro": 6,
+      "lindqvist": 2
+    }
+  },
+  "credits": 500,
+  "won": [
+    {
+      "who": "okoro",
+      "text": "Four hundred and twelve. That is how many I have brought home. I will let you have half of one."
+    },
+    {
+      "who": "brandt",
+      "text": "A thought. Those bombers could have hit us at the depot. They waited until the Aetherium was refined and moving."
+    }
+  ],
+  "lost": [
+    {
+      "who": "okoro",
+      "text": "I have lost ships before. You learn the names, and then you go out again."
+    }
+  ]
+}

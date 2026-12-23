@@ -1,0 +1,407 @@
+{
+  "id": "t3-nine-years-cold",
+  "title": "Nine Years Cold",
+  "type": "recon",
+  "act": 2,
+  "location": "Cassander Reach",
+  "threat": 2,
+  "sector": "cassander-field",
+  "start": {
+    "at": [
+      600,
+      40,
+      2300
+    ],
+    "yawDeg": 12
+  },
+  "after": [
+    "t2-bread-and-fuel"
+  ],
+  "description": "The buoys sing loudest beside the wreck of TCS Cassander. Intelligence wants her data core. The report on her loss says drive failure. The report is four lines long.",
+  "briefing": [
+    {
+      "who": "brandt",
+      "text": "Officially, she lost her drive. Unofficially, her core was never recovered, and nobody was ever punished for that."
+    },
+    {
+      "who": "vale",
+      "text": "I was supposed to be on that ship."
+    },
+    {
+      "who": "halloran",
+      "text": "Then we should find out what you missed."
+    },
+    {
+      "who": "vale",
+      "text": "In, core, out. If anything moves, it is not one of ours."
+    }
+  ],
+  "advice": "Bring something quick. You will be leaving in a hurry.",
+  "units": [
+    {
+      "id": "wing",
+      "ship": "tcn-halberd",
+      "count": 2,
+      "team": "friendly",
+      "at": {
+        "from": "player",
+        "distance": 60,
+        "bearingDeg": [
+          -90,
+          0
+        ]
+      },
+      "pilots": [
+        "okoro",
+        "lindqvist"
+      ],
+      "wing": true,
+      "order": {
+        "kind": "escort",
+        "units": [
+          "player"
+        ]
+      }
+    },
+    {
+      "id": "cassander",
+      "ship": "obj-terran-wreck",
+      "team": "neutral",
+      "at": [
+        -200,
+        -20,
+        -900
+      ],
+      "yawDeg": 25,
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "core",
+      "ship": "obj-core",
+      "team": "neutral",
+      "at": [
+        -150,
+        95,
+        -820
+      ],
+      "name": "Data core",
+      "order": {
+        "kind": "drift"
+      }
+    },
+    {
+      "id": "sentinels",
+      "ship": "anc-sentinel",
+      "count": 2,
+      "at": {
+        "from": "player",
+        "distance": 900,
+        "bearingDeg": [
+          150,
+          20
+        ]
+      },
+      "when": {
+        "done": "core",
+        "delay": 3
+      },
+      "order": {
+        "kind": "assault",
+        "units": [
+          "player"
+        ]
+      }
+    },
+    {
+      "id": "sentinels-more",
+      "ship": "anc-sentinel",
+      "count": 2,
+      "at": {
+        "from": "player",
+        "distance": 1300,
+        "bearingDeg": [
+          -140,
+          10
+        ]
+      },
+      "when": {
+        "gone": "sentinels",
+        "delay": 4
+      },
+      "order": {
+        "kind": "assault",
+        "units": [
+          "player"
+        ]
+      }
+    },
+    {
+      "id": "watchers",
+      "ship": "vdm-pilum",
+      "count": 2,
+      "team": "neutral",
+      "at": [
+        1900,
+        200,
+        -2500
+      ],
+      "yawDeg": 140,
+      "when": {
+        "done": "core",
+        "delay": 12
+      },
+      "order": {
+        "kind": "hold",
+        "at": [
+          1500,
+          200,
+          -2300
+        ]
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "survey",
+      "kind": "scan",
+      "text": "Survey the wreck",
+      "units": [
+        "cassander"
+      ],
+      "range": 240,
+      "seconds": 6
+    },
+    {
+      "id": "core",
+      "kind": "scan",
+      "text": "Take the data core aboard",
+      "units": [
+        "core"
+      ],
+      "range": 70,
+      "seconds": 2,
+      "collect": true,
+      "when": {
+        "done": "survey"
+      }
+    },
+    {
+      "id": "escape",
+      "kind": "reach",
+      "text": "Get back to the jump line",
+      "at": [
+        900,
+        60,
+        2700
+      ],
+      "radius": 260,
+      "when": {
+        "done": "core",
+        "delay": 3
+      }
+    },
+    {
+      "id": "machines",
+      "kind": "destroy",
+      "text": "Destroy whatever woke up",
+      "units": [
+        "sentinels"
+      ],
+      "when": {
+        "arrived": "sentinels"
+      },
+      "optional": true
+    }
+  ],
+  "beats": [
+    {
+      "when": {
+        "at": 2
+      },
+      "say": [
+        {
+          "who": "lindqvist",
+          "text": "It is so quiet out here you can hear your own seat."
+        }
+      ]
+    },
+    {
+      "when": {
+        "near": {
+          "unit": "cassander",
+          "range": 500
+        }
+      },
+      "say": [
+        {
+          "who": "halloran",
+          "text": "Hold there and let me look at her. Slowly, please. She has waited nine years."
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "survey"
+      },
+      "say": [
+        {
+          "who": "halloran",
+          "text": "That was no drive failure. Something cut her in half with a single shot. The core is drifting above the bridge. Can you reach it?"
+        }
+      ]
+    },
+    {
+      "when": {
+        "done": "core"
+      },
+      "say": [
+        {
+          "who": "halloran",
+          "text": "Got it. Oh. Oh, the buoys just stopped singing."
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "sentinels"
+      },
+      "say": [
+        {
+          "who": "okoro",
+          "text": "Contacts behind us! What in the deep are those?"
+        },
+        {
+          "who": "vale",
+          "text": "Vigil, get out of there. Now!"
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "sentinels-more"
+      },
+      "say": [
+        {
+          "who": "lindqvist",
+          "text": "More of them! They came out of the wreck!"
+        }
+      ]
+    },
+    {
+      "when": {
+        "arrived": "watchers",
+        "delay": 2
+      },
+      "say": [
+        {
+          "who": "okoro",
+          "text": "Dominion fighters, far side. They are not attacking. They are watching."
+        },
+        {
+          "who": "okoro",
+          "text": "I think they have seen these things before."
+        }
+      ]
+    }
+  ],
+  "consequences": {
+    "flags": [
+      "evidence.cassander"
+    ],
+    "reputation": {
+      "terran": 5
+    },
+    "trust": {
+      "vale": 5,
+      "halloran": 6
+    }
+  },
+  "bonus": {
+    "machines": {
+      "flags": [
+        "fought.sentinels"
+      ],
+      "reputation": {},
+      "trust": {}
+    }
+  },
+  "credits": 800,
+  "won": [
+    {
+      "who": "halloran",
+      "text": "I have her last hour. She went to the Gate and pinged it. It pinged back. Eleven beats. Then something came out from behind it and cut her down."
+    },
+    {
+      "who": "brandt",
+      "text": "And the first report said so. Somebody upstairs replaced it with four lines."
+    }
+  ],
+  "lost": [
+    {
+      "who": "vale",
+      "text": "You are alive. That is one better than the last crew. We go again."
+    }
+  ],
+  "choice": {
+    "prompt": "The crew of the Cassander did not die of a drive failure. Who hears about it?",
+    "options": [
+      {
+        "id": "tell",
+        "label": "Tell the whole squadron tonight",
+        "reply": [
+          {
+            "who": "okoro",
+            "text": "Thank you. Some of us wrote letters to those families."
+          },
+          {
+            "who": "brandt",
+            "text": "That will be all over the fleet by morning. I hope you know what you have started."
+          }
+        ],
+        "effects": {
+          "flags": [
+            "truth.told"
+          ],
+          "reputation": {
+            "terran": -6
+          },
+          "trust": {
+            "okoro": 12,
+            "lindqvist": 8,
+            "vale": 10,
+            "brandt": -10
+          }
+        }
+      },
+      {
+        "id": "hold",
+        "label": "Let Brandt find who buried it first",
+        "reply": [
+          {
+            "who": "brandt",
+            "text": "Good. A secret is a lever, but only while somebody is still leaning on it."
+          },
+          {
+            "who": "okoro",
+            "text": "If you say so. I will not pretend I like it."
+          }
+        ],
+        "effects": {
+          "flags": [
+            "truth.held"
+          ],
+          "reputation": {
+            "terran": 6
+          },
+          "trust": {
+            "brandt": 15,
+            "okoro": -8,
+            "vale": -3
+          }
+        }
+      }
+    ]
+  }
+}

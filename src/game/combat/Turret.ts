@@ -10,6 +10,8 @@ import { leadPoint } from './targeting';
 const DEG = Math.PI / 180;
 /** Turrets look for a better target this often, not every step. */
 const LOOK_AROUND = 0.7;
+/** Extra scatter, degrees, against a fighter at an ordinary top speed. */
+const DODGE = 2.6;
 const BURST = 1.1;
 const REST = 1.5;
 /** How far below its own deck a turret can point, as a sine. */
@@ -38,7 +40,7 @@ export class Turret {
     readonly point: Hardpoint,
     readonly part: Part,
     private readonly turnRateDeg: number,
-    private readonly prefers: 'fighter' | 'capital',
+    private readonly prefers: 'fighter' | 'capital' | 'capital-only',
   ) {
     this.aim = point.direction.clone();
     this.up = point.up ?? new Vector3(0, 1, 0);
@@ -80,7 +82,9 @@ export class Turret {
     if (off > ON_TARGET || this.cycle > BURST || this.cooldown > 0) return;
     this.cooldown = (owner.has('weapons') ? 1 : 2) / weapon.shotsPerSecond;
     const direction = this.lead.copy(aim).applyQuaternion(owner.flight.quaternion);
-    const error = (weapon.spreadDeg + wobble + (owner.has('command') ? 0 : 1.6)) * DEG * Math.sqrt(ordnance.rng.next());
+    // Speed is armour: a gun this size cannot follow a fighter at full throttle
+    const swing = target.large ? 0 : (target.flight.speed / 165) * DODGE;
+    const error = (weapon.spreadDeg + wobble + swing + (owner.has('command') ? 0 : 1.6)) * DEG * Math.sqrt(ordnance.rng.next());
     this.axis.set(ordnance.rng.range(-1, 1), ordnance.rng.range(-1, 1), ordnance.rng.range(-1, 1)).cross(direction).normalize();
     direction.applyQuaternion(this.tilt.setFromAxisAngle(this.axis, error));
     this.muzzle.addScaledVector(direction, 7 * (this.point.size ?? 1));
@@ -93,12 +97,12 @@ export class Turret {
     let best: Craft | null = null;
     let score = Infinity;
     for (const foe of foes) {
-      if (!foe.alive) continue;
+      if (!foe.alive || (this.prefers === 'capital-only' && !foe.large)) continue;
       this.lead.copy(foe.flight.position).sub(this.muzzle);
       const distance = Math.max(0, this.lead.length() - (foe.large ? foe.reach * 0.4 : 0));
       if (distance > this.weapon.range * 0.95) continue;
       if (this.lead.applyQuaternion(this.inverse).normalize().dot(this.up) < HORIZON) continue;
-      const s = distance * (foe.large === (this.prefers === 'capital') ? 1 : 4);
+      const s = distance * (foe.large === (this.prefers !== 'fighter') ? 1 : 4);
       if (s < score) {
         score = s;
         best = foe;
