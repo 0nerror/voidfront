@@ -1,0 +1,86 @@
+[
+  {
+    "id": "terran",
+    "callsign": "Commonwealth pilot",
+    "attack": [
+      "Tally one. Engaging.",
+      "Weapons free. Take them.",
+      "I have the lead ship."
+    ],
+    "hurt": [
+      "I am hit, I am hit!",
+      "Shake them off me!"
+    ],
+    "lost": [
+      "Mayday, may--",
+      "Ejecting! Ejecting!"
+    ],
+    "kill": [
+      "Splash one.",
+      "Target destroyed."
+    ]
+  },
+  {
+    "id": "veyr",
+    "callsign": "Dominion pilot",
+    "attack": [
+      "For the Dominion.",
+      "Break their line.",
+      "That one is mine."
+    ],
+    "hurt": [
+      "My armour is failing!",
+      "They have teeth."
+    ],
+    "lost": [
+      "The line... holds...",
+      "I am finished!"
+    ],
+    "kill": [
+      "One less.",
+      "So fall all trespassers."
+    ]
+  },
+  {
+    "id": "sylari",
+    "callsign": "Sylari pilot",
+    "attack": [
+      "You should not have come here.",
+      "Prune them.",
+      "Follow my turn."
+    ],
+    "hurt": [
+      "It burns!",
+      "I am bleeding light!"
+    ],
+    "lost": [
+      "Back to the soil...",
+      "I am undone!"
+    ],
+    "kill": [
+      "Returned to the dark.",
+      "That one is silent."
+    ]
+  },
+  {
+    "id": "kharad",
+    "callsign": "Kharad pilot",
+    "attack": [
+      "Fresh salvage, lads!",
+      "Strip them for parts!",
+      "Nothing personal!"
+    ],
+    "hurt": [
+      "Oi! That was new!",
+      "I am coming apart!"
+    ],
+    "lost": [
+      "Not my ship!",
+      "Tell my cousin he can have the--"
+    ],
+    "kill": [
+      "Dibs!",
+      "That is going on the wall."
+    ]
+  }
+]

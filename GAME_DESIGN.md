@@ -91,6 +91,23 @@ The Gate model already shows it: wreckage is thrown outward from the lower left.
 
 Difficulty changes the pilots, never their ships.
 
+## Sound, as built
+
+The cockpit is the instrument. The engine is always there, because it is the ship: a pilot should know throttle, load and
+damage without looking. Everything else is heard against it, in this order: threats, voices, weapons, explosions,
+music, place.
+
+| Side | Engines | Music |
+| --- | --- | --- |
+| Commonwealth | Turbines: industrial rumble, strong whine | Brass and strings in broad tunes, field drums, a pulse underneath |
+| Dominion | Slow deep resonance, more pressure than pitch | Low brass, gongs and massed drums in a dark mode |
+| Collective | Close harmonies that beat against each other | Glass, choir and bowed metal, tunes that do not resolve |
+| Clans | Uneven, rattling, never quite in tune with itself | Zither, strumstick, brake drums, anvils, distorted pulse |
+
+Weight is told by depth and length, not only by loudness. A fighter's death is a crack and a second of debris; a battleship's
+starts with things failing inside it. Warnings are for what can still be changed, come one at a time, and stop once heard. In a
+fight the enemy's tune may break into the player's score.
+
 ## Missions, as built
 
 Twenty-four missions, six to a side, using twelve types: patrol, escort, interception, strike, recon, defense, rescue,

@@ -2,6 +2,7 @@
   "id": "verdant-shoal",
   "name": "Verdant shoal",
   "environment": "verdant-drift",
+  "ambience": "deep",
   "lighting": "canopy-light",
   "spawn": {
     "position": [

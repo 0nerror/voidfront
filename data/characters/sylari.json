@@ -14,6 +14,18 @@
       "feature": "markings",
       "jaw": 0.35,
       "brow": -0.15
+    },
+    "orders": {
+      "objective": [
+        "It is done, and done well.",
+        "The Grove breathes easier."
+      ],
+      "failed": [
+        "That is gone. Let it go."
+      ],
+      "danger": [
+        "We are nearly out of time. Please hurry."
+      ]
     }
   },
   {
@@ -55,6 +67,37 @@
       "lost": [
         "Plant something for me.",
         "I am falling. It is not so bad."
+      ],
+      "contact": [
+        "Others are coming.",
+        "I feel engines. Not ours."
+      ],
+      "missile": [
+        "A seeker follows you. Turn now.",
+        "Behind you. Something hungry."
+      ],
+      "cover": [
+        "They are hurting the slow ones.",
+        "The ship is crying out. Go to it."
+      ],
+      "regroup": [
+        "The noise has stopped. Come together.",
+        "It is over. Gather."
+      ],
+      "large": [
+        "A great one falls. Move away from its roots."
+      ],
+      "fine": [
+        "Whole."
+      ],
+      "worn": [
+        "Scratched. The sap still runs."
+      ],
+      "bad": [
+        "I am mostly wound."
+      ],
+      "shields": [
+        "You are bare. Hide a while."
       ]
     }
   },
@@ -97,6 +140,37 @@
       "lost": [
         "Oh. That was the important one.",
         "Catch me!"
+      ],
+      "contact": [
+        "Ooh, visitors!",
+        "Company! Dibs on the pretty one."
+      ],
+      "missile": [
+        "Something is chasing you! Run, run!",
+        "Missile! Do the twirly thing!"
+      ],
+      "cover": [
+        "Hey! They are picking on the big ship!",
+        "Somebody is biting our friends!"
+      ],
+      "regroup": [
+        "All gone. Come back here, everyone.",
+        "And that is that!"
+      ],
+      "large": [
+        "Big flower! Big flower! Back up!"
+      ],
+      "fine": [
+        "Perfect, thank you for asking."
+      ],
+      "worn": [
+        "Missing some petals."
+      ],
+      "bad": [
+        "I am down to the stem."
+      ],
+      "shields": [
+        "You are all naked! No shields!"
       ]
     }
   },

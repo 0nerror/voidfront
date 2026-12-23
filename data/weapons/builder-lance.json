@@ -2,7 +2,7 @@
   "id": "builder-lance",
   "name": "Builder lance",
   "kind": "gun",
-  "sound": "particle",
+  "sound": "builder",
   "description": "",
   "damage": 9,
   "shieldFactor": 1,

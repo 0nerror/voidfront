@@ -2,6 +2,7 @@
   "id": "grove-anchorage",
   "name": "Grove anchorage",
   "environment": "verdant-drift",
+  "ambience": "planet",
   "lighting": "canopy-light",
   "spawn": {
     "position": [

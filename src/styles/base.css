@@ -315,3 +315,30 @@ kbd { font: 700 14px/1 'Saira Condensed', sans-serif; opacity: 0.6; }
   .debrief { width: 400px; gap: 5px; }
   .debrief dl { padding: 4px 14px; line-height: 1.25; }
 }
+
+.soundroom { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--plate); overflow: hidden; }
+.soundroom > header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 24px; border-bottom: 3px solid var(--ink); }
+.soundroom h1 { font: 700 30px/1.1 'Saira Condensed', sans-serif; }
+.soundroom button, .soundroom select { min-height: 44px; padding: 0 14px; border: 3px solid var(--ink); background: #211e42; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.soundroom button:hover { background: #2f2b5c; }
+.soundroom button:active, .soundroom button[aria-pressed='true'], .soundroom button.primary { background: var(--signal); color: var(--ink); }
+.soundroom-gate { margin: auto; padding: 24px; max-width: 460px; display: grid; gap: 18px; justify-items: start; }
+.soundroom-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 300px minmax(0, 1fr); }
+.soundroom-desk { overflow-y: auto; padding: 18px 24px; border-right: 3px solid var(--ink); }
+.soundroom-tests { overflow-y: auto; padding: 18px 24px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 26px 36px; align-items: start; }
+.soundroom-tests .group { margin: 0; }
+.soundroom h3 { margin: 12px 0 6px; font: 700 16px/1.1 'Saira Condensed', sans-serif; color: #b9b2d3; }
+.pads { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.pick { display: grid; grid-template-columns: 1fr 1.4fr; align-items: center; gap: 10px; margin-bottom: 8px; }
+.pick select { width: 100%; }
+.meter { display: grid; grid-template-columns: 1fr 1.3fr; align-items: center; gap: 10px; min-height: 26px; }
+.meter span::first-letter { text-transform: uppercase; }
+.meter i { display: block; height: 10px; background: var(--ink); }
+.meter b { display: block; height: 100%; background: var(--signal); transform-origin: left; scale: 0 1; }
+.meter b.hot { background: #ff4b2e; }
+@media (max-width: 760px) {
+  .soundroom { overflow-y: auto; }
+  .soundroom-body { flex: none; display: flex; flex-direction: column-reverse; }
+  .soundroom-desk, .soundroom-tests { overflow: visible; border: 0; padding: 16px; }
+  .soundroom-tests { grid-template-columns: minmax(0, 1fr); }
+}

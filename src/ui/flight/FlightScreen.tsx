@@ -25,7 +25,7 @@ const endsHere = (id: string): boolean => missions.get(id).choice?.options.some(
 /** What the flight bay is being used for. */
 type Bay = 'career' | 'database';
 
-export function FlightScreen({ onLab }: { onLab(): void }) {
+export function FlightScreen({ onLab, onSound }: { onLab(): void; onSound(): void }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const game = useFlightGame(canvasRef);
   const { phase, notice, result, progress, progressLabel, error } = useFlight();
@@ -43,7 +43,6 @@ export function FlightScreen({ onLab }: { onLab(): void }) {
     if (!game || !now) return;
     const { ship, loadout } = activeShip(now);
     setBay('career');
-    game.audio.ui('click');
     void game.enterHangar(campaigns.get(now.campaign).faction, fit(ships.get(ship), loadout).ship);
   };
   const toDatabase = () => {
@@ -63,13 +62,13 @@ export function FlightScreen({ onLab }: { onLab(): void }) {
       <canvas ref={canvasRef} className={`viewport viewport-${phase}`} aria-label="Voidfront flight view" {...orbit} />
       {(!game || phase === 'loading' || error) && <Loading progress={progress} label={progressLabel} error={error} />}
       {game && !error && phase !== 'loading' && (
-        <div className={`ui phase-${phase}`}>
+        <div className={`ui phase-${phase}`} onClickCapture={(e) => (e.target as Element).closest('button, summary, input[type=checkbox]') && game.audio.ui('click')}>
           {playing && <Hud game={game} />}
           {playing && <Notice notice={notice} />}
           {playing && <Comms />}
           {phase === 'flying' && <TouchControls game={game} />}
           {phase === 'title' && !options && (
-            <Title game={game} onOptions={() => setOptions(true)} onDatabase={toDatabase} onLab={onLab} onCareer={toReadyRoom} />
+            <Title game={game} onOptions={() => setOptions(true)} onDatabase={toDatabase} onLab={onLab} onSound={onSound} onCareer={toReadyRoom} />
           )}
           {phase === 'hangar' && bay === 'career' && career && !options && !ended && <ReadyRoom game={game} onOptions={() => setOptions(true)} onTitle={toTitle} onEnding={() => setEnded(true)} />}
           {phase === 'hangar' && bay === 'database' && <Database game={game} onClose={toTitle} />}

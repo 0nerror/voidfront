@@ -1,11 +1,11 @@
 import { Vector3 } from 'three';
-import { characters } from '@/data/registry';
 import type { DifficultyDef, ShipClass } from '@/data/schemas';
-import type { CharacterDef, MissionDef } from '@/data/story';
+import type { MissionDef } from '@/data/story';
 import type { Craft, Team } from '../combat/Craft';
 import type { SimEvent } from '../combat/events';
 import type { Random } from '../core/random';
 import type { CollisionWorld } from '../physics/CollisionWorld';
+import { Dialogue } from './Dialogue';
 import { FlightDeck } from './FlightDeck';
 import { Objectives } from './Objectives';
 import { Latch, type Facts } from './triggers';
@@ -32,8 +32,8 @@ export interface MissionResult {
 
 /** Quiet time between the last deed and the debrief. */
 const CURTAIN = 5;
-/** Least time between unprompted remarks. */
-const CHATTER = 7;
+/** Something being protected is in danger below this much hull. */
+const DANGER = 0.4;
 
 /** Runs one mission: who arrives when, what is to be done, who says what, and how it ends. */
 export class Mission {
@@ -53,21 +53,24 @@ export class Mission {
   private readonly carriers: Craft[];
   private readonly v = new Vector3();
   private timer = CURTAIN;
-  private nextRemark = 12;
+  private readonly dialogue: Dialogue;
+  private readonly feared = new Set<string>();
   private wingOrder: WingOrder = 'engage';
+  private crafts: readonly Craft[] = [];
 
   constructor(
     readonly def: MissionDef,
     private readonly player: Craft,
     enlist: (key: string, ship: string, team: Team) => Craft,
     difficulty: DifficultyDef,
-    private readonly rng: Random,
+    rng: Random,
     private readonly bounds: number,
-    private readonly roster: Roster,
+    roster: Roster,
   ) {
     this.units = new Units(def, player, enlist, difficulty, rng, bounds, roster);
     this.objectives = new Objectives(def, this.units, player);
     this.deck = new FlightDeck(player);
+    this.dialogue = new Dialogue(def, roster.absent, player);
     this.carriers = this.units.all.filter((u) => u.def.team === 'friendly').flatMap((u) => u.crafts).filter((c) => c.parts.some((p) => p.kind === 'hangar'));
     this.arrivals = def.units.map((u) => ({ id: u.id, latch: new Latch(u.when) }));
     this.beats = def.beats.map((b) => ({ latch: new Latch(b.when), def: b }));
@@ -107,6 +110,7 @@ export class Mission {
   }
 
   think(dt: number, crafts: readonly Craft[], world: CollisionWorld): void {
+    this.crafts = crafts;
     this.units.think(dt, crafts, world);
   }
 
@@ -125,14 +129,18 @@ export class Mission {
     }
     for (const craft of this.units.dismiss()) events.push({ type: 'departed', craft, position: craft.flight.position.clone() });
     if (this.state === 'running') {
+      const from = events.length;
       this.objectives.update(dt, this.facts, events);
+      for (const e of events.slice(from)) if (e.type === 'objective' && e.state !== 'new') this.dialogue.order(e.state === 'done' ? 'objective' : 'failed');
+      this.worry();
       this.deck.update(dt, this.time, this.carriers, events);
       for (const { latch, def } of this.beats) {
         if (!latch.test(this.facts)) continue;
-        for (const { who, text } of def.say) this.say(who, text, events);
+        for (const { who, text } of def.say) this.dialogue.story(who, text, events);
         if (def.order) this.units.order(this.units.get(def.order.unit), def.order.to);
         if (def.lose) this.close(false);
       }
+      this.dialogue.update(dt, this.time, () => this.wing, this.crafts, events);
       if (!this.player.alive || this.objectives.anyFailed) this.close(false);
       else if (this.objectives.allDone) this.close(true);
       return;
@@ -152,7 +160,10 @@ export class Mission {
     if (live.length === 0) return;
     const answer = live.find((c) => c.pilot) ?? live[0]!;
     if (order === 'report') {
-      for (const c of live) this.voice(c, `${Math.round((c.hull / c.def.durability.hull) * 100)} percent hull, shields ${Math.round((c.shield / c.def.durability.shield) * 100)}.`, events);
+      for (const c of live) {
+        const hull = c.hull / c.def.durability.hull;
+        this.dialogue.answer(c, hull > 0.75 ? 'fine' : hull > 0.4 ? 'worn' : 'bad', `${Math.round(hull * 100)} percent hull.`, events);
+      }
       return;
     }
     if (order === 'attack' && !player.target?.alive) return;
@@ -164,7 +175,7 @@ export class Mission {
         : order === 'withdraw' ? { kind: 'withdraw', to: exitFrom(answer, this.bounds) }
         : { kind: 'engage' };
     }
-    this.voice(answer, this.bark(answer, 'ack') ?? 'Copy.', events);
+    this.dialogue.answer(answer, 'ack', 'Copy.', events);
   }
 
   private close(won: boolean): void {
@@ -189,48 +200,43 @@ export class Mission {
 
   /** Keep the books, and let people react to what they see. */
   private record(e: SimEvent, events: SimEvent[]): void {
-    const { player } = this;
+    const { player, dialogue } = this;
+    const running = this.state === 'running';
     if (e.type === 'shot' && e.craft === player) this.shots++;
     else if (e.type === 'hit') {
       if (e.by === player) this.hits++;
-      if (e.craft.pilot && !e.shielded && e.craft.hull < e.craft.def.durability.hull * 0.45) this.remark(e.craft, 'hurt', events);
+      if (!running || e.craft === player || e.craft.team !== 'friendly') return;
+      if (e.craft.pilot && !e.shielded && e.craft.hull < e.craft.def.durability.hull * 0.45) dialogue.remark(e.craft, 'hurt', events);
+      else if (e.craft.large && e.by?.team === 'hostile') dialogue.remark(this.witness(), 'cover', events);
     } else if (e.type === 'destroyed') {
       const { craft, by } = e;
       if (craft.team === 'hostile' && (by === player || (craft.large && craft.hurtBy.has(player)))) {
         this.kills[craft.def.class] = (this.kills[craft.def.class] ?? 0) + 1;
-        const friend = this.wing.filter((c) => c.pilot);
-        if (by === player && friend.length > 0 && this.rng.next() < 0.45) this.remark(this.rng.pick(friend), 'praise', events);
-      } else if (craft.team === 'hostile' && by?.pilot) this.remark(by, 'kill', events);
+        if (running && by === player && !craft.large && this.kills[craft.def.class]! % 2 === 1) dialogue.remark(this.witness(), 'praise', events);
+      } else if (running && craft.team === 'hostile' && by?.pilot) dialogue.remark(by, 'kill', events);
+      if (running && craft.large && craft.def.class !== 'object') dialogue.remark(this.witness(), 'large', events, true);
       if (craft.team === 'friendly' && craft.pilot) {
         this.downed.push(craft.pilot);
-        this.nextRemark = 0;
-        const line = this.rng.pick(characters.get(craft.pilot).barks?.lost ?? ['I am hit!']);
-        this.say(craft.pilot, line, events);
+        dialogue.farewell(craft, events);
       }
     }
   }
 
-  private remark(craft: Craft, kind: keyof NonNullable<CharacterDef['barks']>, events: SimEvent[]): void {
-    if (this.time < this.nextRemark || this.state !== 'running') return;
-    const line = this.bark(craft, kind);
-    if (!line) return;
-    this.nextRemark = this.time + CHATTER;
-    this.voice(craft, line, events);
+  /** Someone in the wing to remark on it, taking turns. */
+  private witness(): Craft | undefined {
+    const pilots = this.wing.filter((c) => c.pilot);
+    return pilots[Math.floor(this.time / 5) % Math.max(1, pilots.length)];
   }
 
-  private bark(craft: Craft, kind: keyof NonNullable<CharacterDef['barks']>): string | null {
-    const lines = craft.pilot ? characters.get(craft.pilot).barks?.[kind] : undefined;
-    return lines ? this.rng.pick(lines) : null;
-  }
-
-  private voice(craft: Craft, text: string, events: SimEvent[]): void {
-    events.push({ type: 'say', who: craft.pilot ?? '', text });
-  }
-
-  /** The dead, and those left behind, do not speak. */
-  private say(who: string, text: string, events: SimEvent[]): void {
-    if (this.roster.absent.has(who)) return;
-    this.nextRemark = Math.max(this.nextRemark, this.time + 4);
-    events.push({ type: 'say', who, text });
+  /** The commander speaks up once for each thing that is about to be lost. */
+  private worry(): void {
+    for (const { def, state } of this.objectives.list) {
+      if (def.kind !== 'protect' || state !== 'active') continue;
+      for (const id of def.units) {
+        if (id === 'player' || this.feared.has(id) || this.facts.health(id) >= DANGER * Math.min(1, this.units.get(id).def.condition)) continue;
+        this.feared.add(id);
+        if (this.facts.health(id) > 0) this.dialogue.order('danger');
+      }
+    }
   }
 }

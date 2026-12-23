@@ -176,8 +176,19 @@ export const characterSchema = z.object({
     jaw: z.number().min(0).max(1).default(0.5), brow: z.number().min(-1).max(1).default(0),
   }),
   /** What they say on the radio, unprompted. Only for those who fly. */
-  barks: z.object({ kill: barks, hurt: barks, ack: barks, praise: barks, lost: barks }).optional(),
+  barks: z
+    .object({
+      kill: barks, hurt: barks, ack: barks, praise: barks, lost: barks,
+      /** Enemies in range; a missile at the player; the player in trouble; back in formation; a large ship sighted. */
+      contact: barks, missile: barks, cover: barks, regroup: barks, large: barks,
+      /** Answers to a request for a report, by condition; and shields gone. */
+      fine: barks, worn: barks, bad: barks, shields: barks,
+    })
+    .optional(),
+  /** What a commander says as objectives are met or lost, and when something they guard is failing. */
+  orders: z.object({ objective: barks, failed: barks, danger: barks }).optional(),
 });
+export type BarkKind = keyof NonNullable<z.infer<typeof characterSchema>['barks']>;
 export type CharacterDef = z.infer<typeof characterSchema>;
 
 export const campaignSchema = z.object({

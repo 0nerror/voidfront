@@ -56,7 +56,7 @@ describe('preferences', () => {
   });
 
   it('version 1 keeps chosen controls and best times, and gains weapons', () => {
-    const { clears: _c, sector: _s, difficulty: _d, volume: _v, ...rest } = defaultPreferences();
+    const { clears: _c, sector: _s, difficulty: _d, volumes: _v, ...rest } = defaultPreferences();
     const flight = ACTIONS.filter((a) => !['firePrimary', 'fireSecondary', 'decoy', 'cycleSecondary', 'targetAhead', 'targetNext'].includes(a));
     const v1 = {
       ...rest, version: 1, sensitivity: 1.4, best: { 'inner-approach': [0, 41] },

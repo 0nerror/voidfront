@@ -1,0 +1,139 @@
+[
+  {
+    "id": "menu",
+    "scale": "light",
+    "tempo": 1,
+    "gain": 0.9,
+    "sections": [
+      {"phrase": 0, "parts": [{"role": "pad", "play": "pad", "min": 0, "gain": 0.9}, {"role": "low", "play": "hold", "min": 0, "gain": 0.6}, {"role": "shimmer", "play": "shimmer", "min": 0, "gain": 0.8}, {"role": "solo", "play": "melody", "min": 0, "gain": 0.75}]},
+      {"phrase": 1, "parts": [{"role": "warm", "play": "pad", "min": 0, "gain": 0.8}, {"role": "drone", "play": "hold", "min": 0, "gain": 0.7}, {"role": "solo2", "play": "melody", "min": 0, "gain": 0.8}, {"role": "shimmer", "play": "shimmer", "min": 0, "gain": 0.7}, {"role": "calm", "play": "drums", "min": 0, "gain": 0.6}]},
+      {"phrase": 0, "parts": [{"role": "pad", "play": "pad", "min": 0, "gain": 1}, {"role": "warm", "play": "pad", "min": 0, "gain": 0.7}, {"role": "low", "play": "hold", "min": 0, "gain": 0.8}, {"role": "lead", "play": "melody", "min": 0, "gain": 0.8}, {"role": "march", "play": "drums", "min": 0, "gain": 0.45}, {"role": "shimmer", "play": "shimmer", "min": 0, "gain": 0.5}]},
+      {"phrase": 1, "parts": [{"role": "drone", "play": "hold", "min": 0, "gain": 1}, {"role": "pad", "play": "pad", "min": 0, "gain": 0.7}, {"role": "shimmer", "play": "shimmer", "min": 0, "gain": 1.1}]},
+      {"phrase": 1, "parts": [{"role": "pad", "play": "pad", "min": 0, "gain": 1}, {"role": "low", "play": "hold", "min": 0, "gain": 1}, {"role": "hero", "play": "melody", "min": 0, "gain": 0.7}, {"role": "warm", "play": "pad", "min": 0, "gain": 0.8}, {"role": "march", "play": "drums", "min": 0, "gain": 0.6}]}
+    ]
+  },
+  {
+    "id": "hangar",
+    "scale": "light",
+    "tempo": 0.74,
+    "gain": 0.7,
+    "sections": [
+      {"phrase": 0, "parts": [{"role": "warm", "play": "pad", "min": 0, "gain": 0.75}, {"role": "low", "play": "hold", "min": 0, "gain": 0.5}, {"role": "solo2", "play": "melody", "min": 0, "gain": 0.65}]},
+      {"phrase": 1, "parts": [{"role": "pad", "play": "pad", "min": 0, "gain": 0.6}, {"role": "shimmer", "play": "shimmer", "min": 0, "gain": 0.8}, {"role": "calm", "play": "drums", "min": 0, "gain": 0.7}]},
+      {"phrase": 1, "parts": [{"role": "warm", "play": "pad", "min": 0, "gain": 0.7}, {"role": "synth", "play": "riff", "min": 0, "gain": 0.35, "riff": "mid"}, {"role": "low", "play": "hold", "min": 0, "gain": 0.5}, {"role": "solo", "play": "melody", "min": 0, "gain": 0.55}]},
+      {"phrase": 0, "parts": [{"role": "drone", "play": "hold", "min": 0, "gain": 0.7}, {"role": "pad", "play": "pad", "min": 0, "gain": 0.55}, {"role": "shimmer", "play": "shimmer", "min": 0, "gain": 0.9}]},
+      {"phrase": 0, "parts": [{"role": "pad", "play": "pad", "min": 0, "gain": 0.6}, {"role": "lead", "play": "fragment", "min": 0, "gain": 0.5}, {"role": "low", "play": "hold", "min": 0, "gain": 0.55}, {"role": "calm", "play": "drums", "min": 0, "gain": 0.6}]}
+    ]
+  },
+  {
+    "id": "briefing",
+    "scale": "dark",
+    "tempo": 0.8,
+    "gain": 0.55,
+    "sections": [
+      {"phrase": 1, "parts": [{"role": "drone", "play": "hold", "min": 0, "gain": 0.8}, {"role": "warm", "play": "pad", "min": 0, "gain": 0.5}, {"role": "synth", "play": "riff", "min": 0, "gain": 0.3, "riff": "low"}]},
+      {"phrase": 0, "parts": [{"role": "low", "play": "hold", "min": 0, "gain": 0.7}, {"role": "pad", "play": "pad", "min": 0, "gain": 0.45}, {"role": "calm", "play": "drums", "min": 0, "gain": 0.6}]},
+      {"phrase": 1, "parts": [{"role": "drone", "play": "hold", "min": 0, "gain": 0.7}, {"role": "riff", "play": "riff", "min": 0, "gain": 0.3, "riff": "low"}, {"role": "solo2", "play": "fragment", "min": 0, "gain": 0.35}]},
+      {"phrase": 0, "parts": [{"role": "tremble", "play": "pad", "min": 0, "gain": 0.25}, {"role": "low", "play": "hold", "min": 0, "gain": 0.7}, {"role": "synth", "play": "riff", "min": 0, "gain": 0.25, "riff": "mid"}]}
+    ]
+  },
+  {
+    "id": "explore",
+    "scale": "light",
+    "tempo": 0.7,
+    "gain": 0.75,
+    "sections": [
+      {"phrase": 0, "parts": [{"role": "pad", "play": "pad", "min": 0, "gain": 0.75}, {"role": "shimmer", "play": "shimmer", "min": 0, "gain": 1}, {"role": "low", "play": "hold", "min": 0, "gain": 0.5}]},
+      {"phrase": 1, "parts": [{"role": "drone", "play": "hold", "min": 0, "gain": 1}, {"role": "shimmer", "play": "shimmer", "min": 0, "gain": 0.8}, {"role": "solo2", "play": "fragment", "min": 0, "gain": 0.7}]},
+      {"phrase": 0, "parts": [{"role": "warm", "play": "pad", "min": 0, "gain": 0.65}, {"role": "low", "play": "hold", "min": 0, "gain": 0.5}, {"role": "solo", "play": "melody", "min": 0, "gain": 0.6}]},
+      {"phrase": 1, "parts": [{"role": "pad", "play": "pad", "min": 0, "gain": 0.7}, {"role": "synth", "play": "riff", "min": 0, "gain": 0.25, "riff": "mid"}, {"role": "shimmer", "play": "shimmer", "min": 0, "gain": 0.7}]},
+      {"phrase": 1, "parts": [{"role": "warm", "play": "pad", "min": 0, "gain": 0.7}, {"role": "solo2", "play": "melody", "min": 0, "gain": 0.6}, {"role": "calm", "play": "drums", "min": 0, "gain": 0.5}, {"role": "low", "play": "hold", "min": 0, "gain": 0.5}]}
+    ]
+  },
+  {
+    "id": "patrol",
+    "scale": "light",
+    "tempo": 0.88,
+    "gain": 0.8,
+    "sections": [
+      {"phrase": 0, "parts": [{"role": "riff", "play": "riff", "min": 0, "gain": 0.45, "riff": "low"}, {"role": "pad", "play": "pad", "min": 0, "gain": 0.6}, {"role": "march", "play": "drums", "min": 0, "gain": 0.45}, {"role": "low", "play": "hold", "min": 0, "gain": 0.6}]},
+      {"phrase": 0, "parts": [{"role": "riff", "play": "riff", "min": 0, "gain": 0.45, "riff": "mid"}, {"role": "low", "play": "hold", "min": 0, "gain": 0.6}, {"role": "solo", "play": "melody", "min": 0, "gain": 0.7}, {"role": "march", "play": "drums", "min": 0, "gain": 0.5}, {"role": "warm", "play": "pad", "min": 0, "gain": 0.5}]},
+      {"phrase": 1, "parts": [{"role": "synth", "play": "riff", "min": 0, "gain": 0.45, "riff": "mid"}, {"role": "warm", "play": "pad", "min": 0, "gain": 0.65}, {"role": "calm", "play": "drums", "min": 0, "gain": 0.7}, {"role": "solo2", "play": "melody", "min": 0, "gain": 0.55}]},
+      {"phrase": 1, "parts": [{"role": "low", "play": "pulse", "min": 0, "gain": 0.6, "riff": "low"}, {"role": "pad", "play": "pad", "min": 0, "gain": 0.65}, {"role": "march", "play": "drums", "min": 0, "gain": 0.55}, {"role": "lead", "play": "fragment", "min": 0, "gain": 0.55}]},
+      {"phrase": 0, "parts": [{"role": "drone", "play": "hold", "min": 0, "gain": 0.8}, {"role": "synth", "play": "riff", "min": 0, "gain": 0.4, "riff": "low"}, {"role": "shimmer", "play": "shimmer", "min": 0, "gain": 0.7}, {"role": "calm", "play": "drums", "min": 0, "gain": 0.6}]},
+      {"phrase": 1, "parts": [{"role": "riff", "play": "riff", "min": 0, "gain": 0.5, "riff": "low"}, {"role": "warm", "play": "pad", "min": 0, "gain": 0.7}, {"role": "lead", "play": "melody", "min": 0, "gain": 0.6}, {"role": "march", "play": "drums", "min": 0, "gain": 0.6}, {"role": "low", "play": "hold", "min": 0, "gain": 0.6}]}
+    ]
+  },
+  {
+    "id": "combat",
+    "scale": "dark",
+    "tempo": 1.2,
+    "gain": 1,
+    "sections": [
+      {"phrase": null, "parts": [{"role": "riff", "play": "riff", "min": 0, "gain": 1, "riff": "low"}, {"role": "battle", "play": "drums", "min": 0, "gain": 0.85}, {"role": "growl", "play": "pulse", "min": 0, "gain": 0.65, "riff": "low"}, {"role": "stab", "play": "stabs", "min": 0.35, "gain": 0.7, "riff": "stab"}, {"role": "high", "play": "riff", "min": 0.5, "gain": 0.6, "riff": "high"}, {"role": "synth", "play": "riff", "min": 0.3, "gain": 0.6, "riff": "mid"}], "chords": "battle"},
+      {"phrase": 0, "parts": [{"role": "riff", "play": "riff", "min": 0, "gain": 0.85, "riff": "mid"}, {"role": "battle", "play": "drums", "min": 0, "gain": 0.85}, {"role": "low", "play": "pulse", "min": 0, "gain": 0.8, "riff": "low"}, {"role": "lead", "play": "melody", "min": 0, "gain": 0.85}, {"role": "pad", "play": "pad", "min": 0.4, "gain": 0.5}, {"role": "stab", "play": "stabs", "min": 0.65, "gain": 0.6, "riff": "stab"}, {"role": "synth", "play": "riff", "min": 0.45, "gain": 0.5, "riff": "mid"}]},
+      {"phrase": null, "parts": [{"role": "synth", "play": "riff", "min": 0, "gain": 0.8, "riff": "mid"}, {"role": "growl", "play": "pulse", "min": 0, "gain": 0.9, "riff": "low"}, {"role": "march", "play": "drums", "min": 0, "gain": 0.9}, {"role": "battle", "play": "drums", "min": 0.5, "gain": 0.6}, {"role": "stab", "play": "stabs", "min": 0.3, "gain": 0.8, "riff": "stab"}, {"role": "tremble", "play": "pad", "min": 0.55, "gain": 0.6}], "chords": "battle"},
+      {"phrase": 1, "parts": [{"role": "riff", "play": "riff", "min": 0, "gain": 1, "riff": "low"}, {"role": "battle", "play": "drums", "min": 0, "gain": 1}, {"role": "hero", "play": "melody", "min": 0, "gain": 0.8}, {"role": "high", "play": "riff", "min": 0.4, "gain": 0.6, "riff": "high"}, {"role": "low", "play": "pulse", "min": 0, "gain": 0.8, "riff": "low"}, {"role": "growl", "play": "pulse", "min": 0.6, "gain": 0.6, "riff": "low"}]},
+      {"phrase": null, "parts": [{"role": "high", "play": "riff", "min": 0, "gain": 0.8, "riff": "high"}, {"role": "riff", "play": "riff", "min": 0, "gain": 0.8, "riff": "mid"}, {"role": "low", "play": "hold", "min": 0, "gain": 0.9}, {"role": "battle", "play": "drums", "min": 0, "gain": 0.7}, {"role": "solo", "play": "fragment", "min": 0, "gain": 0.8}, {"role": "stab", "play": "stabs", "min": 0.4, "gain": 0.7, "riff": "stab"}], "chords": "battle"},
+      {"phrase": 0, "parts": [{"role": "stab", "play": "stabs", "min": 0, "gain": 0.9, "riff": "stab"}, {"role": "battle", "play": "drums", "min": 0, "gain": 1}, {"role": "growl", "play": "pulse", "min": 0, "gain": 0.8, "riff": "low"}, {"role": "hero", "play": "sequence", "min": 0, "gain": 0.7}, {"role": "riff", "play": "riff", "min": 0.35, "gain": 0.8, "riff": "low"}, {"role": "synth", "play": "riff", "min": 0.55, "gain": 0.6, "riff": "high"}], "chords": "battle"}
+    ]
+  },
+  {
+    "id": "major",
+    "scale": "dark",
+    "tempo": 1.04,
+    "gain": 1.05,
+    "sections": [
+      {"phrase": 0, "parts": [{"role": "siege", "play": "drums", "min": 0, "gain": 1}, {"role": "hero", "play": "melody", "min": 0, "gain": 0.95}, {"role": "pad", "play": "pad", "min": 0, "gain": 0.75}, {"role": "low", "play": "pulse", "min": 0, "gain": 0.9, "riff": "low"}, {"role": "riff", "play": "riff", "min": 0.3, "gain": 0.8, "riff": "low"}, {"role": "high", "play": "riff", "min": 0.5, "gain": 0.6, "riff": "high"}]},
+      {"phrase": null, "parts": [{"role": "siege", "play": "drums", "min": 0, "gain": 1}, {"role": "stab", "play": "stabs", "min": 0, "gain": 0.95, "riff": "stab"}, {"role": "low", "play": "hold", "min": 0, "gain": 1}, {"role": "tremble", "play": "pad", "min": 0, "gain": 0.7}, {"role": "growl", "play": "pulse", "min": 0.3, "gain": 0.8, "riff": "low"}, {"role": "lead", "play": "fragment", "min": 0.4, "gain": 0.7}], "chords": "battle"},
+      {"phrase": 1, "parts": [{"role": "siege", "play": "drums", "min": 0, "gain": 0.9}, {"role": "battle", "play": "drums", "min": 0.5, "gain": 0.55}, {"role": "hero", "play": "melody", "min": 0, "gain": 0.95}, {"role": "warm", "play": "pad", "min": 0, "gain": 0.8}, {"role": "low", "play": "hold", "min": 0, "gain": 1}, {"role": "riff", "play": "riff", "min": 0.2, "gain": 0.9, "riff": "mid"}]},
+      {"phrase": null, "parts": [{"role": "drone", "play": "hold", "min": 0, "gain": 1}, {"role": "riff", "play": "riff", "min": 0, "gain": 0.9, "riff": "low"}, {"role": "siege", "play": "drums", "min": 0, "gain": 0.8}, {"role": "hero", "play": "sequence", "min": 0, "gain": 0.75}, {"role": "pad", "play": "pad", "min": 0, "gain": 0.7}, {"role": "high", "play": "riff", "min": 0.45, "gain": 0.7, "riff": "high"}], "chords": "battle"},
+      {"phrase": 0, "parts": [{"role": "warm", "play": "pad", "min": 0, "gain": 0.9}, {"role": "low", "play": "hold", "min": 0, "gain": 1}, {"role": "lead", "play": "melody", "min": 0, "gain": 0.9}, {"role": "siege", "play": "drums", "min": 0, "gain": 0.55}, {"role": "shimmer", "play": "shimmer", "min": 0, "gain": 0.4}, {"role": "stab", "play": "stabs", "min": 0.6, "gain": 0.6, "riff": "stab"}]}
+    ]
+  },
+  {
+    "id": "critical",
+    "scale": "dark",
+    "tempo": 1.28,
+    "gain": 1,
+    "sections": [
+      {"phrase": null, "parts": [{"role": "tremble", "play": "pad", "min": 0, "gain": 1}, {"role": "heart", "play": "drums", "min": 0, "gain": 1}, {"role": "riff", "play": "riff", "min": 0, "gain": 0.85, "riff": "low"}, {"role": "growl", "play": "pulse", "min": 0, "gain": 0.9, "riff": "low"}, {"role": "stab", "play": "stabs", "min": 0.4, "gain": 0.8, "riff": "stab"}], "chords": "battle"},
+      {"phrase": 0, "parts": [{"role": "heart", "play": "drums", "min": 0, "gain": 1}, {"role": "high", "play": "riff", "min": 0, "gain": 0.8, "riff": "high"}, {"role": "low", "play": "pulse", "min": 0, "gain": 1, "riff": "low"}, {"role": "solo", "play": "fragment", "min": 0, "gain": 0.95}, {"role": "tremble", "play": "pad", "min": 0, "gain": 0.7}, {"role": "battle", "play": "drums", "min": 0.45, "gain": 0.7}]},
+      {"phrase": null, "parts": [{"role": "synth", "play": "riff", "min": 0, "gain": 0.9, "riff": "mid"}, {"role": "heart", "play": "drums", "min": 0, "gain": 1}, {"role": "stab", "play": "stabs", "min": 0, "gain": 0.9, "riff": "stab"}, {"role": "low", "play": "hold", "min": 0, "gain": 1}, {"role": "battle", "play": "drums", "min": 0.5, "gain": 0.8}, {"role": "lead", "play": "sequence", "min": 0.3, "gain": 0.7}], "chords": "battle"},
+      {"phrase": 1, "parts": [{"role": "riff", "play": "riff", "min": 0, "gain": 1, "riff": "mid"}, {"role": "tremble", "play": "pad", "min": 0, "gain": 0.9}, {"role": "battle", "play": "drums", "min": 0, "gain": 0.7}, {"role": "heart", "play": "drums", "min": 0, "gain": 1}, {"role": "hero", "play": "fragment", "min": 0, "gain": 0.8}, {"role": "growl", "play": "pulse", "min": 0.35, "gain": 0.8, "riff": "low"}]}
+    ]
+  },
+  {
+    "id": "victory",
+    "scale": "light",
+    "tempo": 0.96,
+    "gain": 1,
+    "once": true,
+    "next": "aftermath",
+    "sections": [
+      {"phrase": 0, "parts": [{"role": "hero", "play": "melody", "min": 0, "gain": 1}, {"role": "pad", "play": "pad", "min": 0, "gain": 0.8}, {"role": "warm", "play": "pad", "min": 0, "gain": 0.6}, {"role": "low", "play": "hold", "min": 0, "gain": 1}, {"role": "march", "play": "drums", "min": 0, "gain": 0.9}, {"role": "siege", "play": "drums", "min": 0.3, "gain": 0.5}, {"role": "shimmer", "play": "shimmer", "min": 0, "gain": 0.5}]}
+    ]
+  },
+  {
+    "id": "defeat",
+    "scale": "dark",
+    "tempo": 0.62,
+    "gain": 0.85,
+    "once": true,
+    "next": "aftermath",
+    "sections": [
+      {"phrase": 0, "parts": [{"role": "solo2", "play": "melody", "min": 0, "gain": 0.8}, {"role": "warm", "play": "pad", "min": 0, "gain": 0.65}, {"role": "low", "play": "hold", "min": 0, "gain": 0.8}, {"role": "heart", "play": "drums", "min": 0, "gain": 0.35}]}
+    ]
+  },
+  {
+    "id": "aftermath",
+    "scale": "light",
+    "tempo": 0.66,
+    "gain": 0.6,
+    "sections": [
+      {"phrase": 1, "parts": [{"role": "warm", "play": "pad", "min": 0, "gain": 0.7}, {"role": "low", "play": "hold", "min": 0, "gain": 0.5}, {"role": "shimmer", "play": "shimmer", "min": 0, "gain": 0.7}]},
+      {"phrase": 0, "parts": [{"role": "pad", "play": "pad", "min": 0, "gain": 0.6}, {"role": "solo2", "play": "fragment", "min": 0, "gain": 0.6}, {"role": "low", "play": "hold", "min": 0, "gain": 0.5}]},
+      {"phrase": 1, "parts": [{"role": "drone", "play": "hold", "min": 0, "gain": 0.7}, {"role": "warm", "play": "pad", "min": 0, "gain": 0.6}, {"role": "solo", "play": "melody", "min": 0, "gain": 0.45}]}
+    ]
+  }
+]

@@ -108,7 +108,7 @@ const weaponBase = {
   /** Multipliers against shield and hull. */
   shieldFactor: factor,
   hullFactor: factor,
-  /** Sound played on firing. */
+  /** Sound cue played on firing. */
   sound: z.string(),
   /** Metres per second, on top of the firing ship's own velocity. */
   speed: z.number().positive(),
@@ -151,6 +151,9 @@ export const missileSchema = z.object({
   lockConeDeg: z.number().nonnegative(),
   lockRange: z.number().nonnegative(),
   reloadSeconds: z.number().positive(),
+  /** Sound cue of the warhead, and the loop its motor makes in flight. */
+  blast: z.string(),
+  motor: z.string(),
   /** What its seeker will lock. */
   targets: z.enum(['any', 'fighter', 'capital']).default('any'),
   /** Space each round takes on a rail; a mount's capacity divided by this is its ammunition. */
@@ -245,6 +248,8 @@ export const shipSchema = z.object({
   radar: z.number().positive().default(3200),
   /** Power available to fitted modules. */
   power: z.number().nonnegative().default(10),
+  /** What sort of engine is fitted, for how it sounds. Set by engine modules. */
+  drive: z.string().optional(),
   description: z.string().default(''),
   /** Present on ships a pilot can buy. */
   market: z.object({ price: z.number().int().nonnegative(), rank: z.number().int().nonnegative() }).optional(),
@@ -395,6 +400,8 @@ export const encounterSchema = z.object({
 
 /** A flyable place: what is there, where the player starts, and the nav course through it. */
 export const sectorSchema = z.object({
+  /** What the place sounds like, from data/audio/places.json. */
+  ambience: z.string().default('deep'),
   id: z.string().min(1),
   name: z.string().min(1),
   environment: z.string().min(1),
@@ -521,51 +528,6 @@ export type DurabilityDef = z.infer<typeof durabilitySchema>;
 export type BeltDef = z.infer<typeof beltSchema>;
 export type SectorDef = z.infer<typeof sectorSchema>;
 export type Bindings = z.infer<typeof bindingsSchema>;
-const toneFilterSchema = z.object({ type: z.enum(['lowpass', 'highpass', 'bandpass']), from: z.number().positive(), to: z.number().positive(), q: z.number().positive() });
-
-/** A sound is a stack of short synthesised layers, so there are no audio files to license or load. */
-export const soundSetSchema = z.object({
-  id: z.string().min(1),
-  sounds: z.record(
-    z.string(),
-    z.object({
-      layers: z
-        .array(
-          z.object({
-            wave: z.enum(['sine', 'triangle', 'square', 'sawtooth', 'noise']),
-            /** Pitch sweep in Hz. Ignored by noise. */
-            from: z.number().nonnegative(),
-            to: z.number().nonnegative(),
-            seconds: z.number().positive(),
-            gain: z.number().positive().max(1),
-            attack: z.number().positive().optional(),
-            delay: z.number().nonnegative().optional(),
-            filter: toneFilterSchema.optional(),
-          }),
-        )
-        .min(1),
-      /** Least time between two of these, so bursts do not pile up. */
-      spacing: z.number().positive(),
-    }),
-  ),
-});
-/** A score: which chords, in which scale, at what pace. Music.ts plays it. */
-export const themeSchema = z.object({
-  id: z.string().min(1),
-  bpm: z.number().min(50).max(180),
-  /** MIDI note of the lowest tonic. */
-  root: z.number().int().min(24).max(60),
-  scale: z.array(z.number().int().min(0).max(11)).min(5),
-  /** Scale degree of each bar's chord, from 1. */
-  bars: z.array(z.number().int().min(1).max(7)).min(1),
-  /** Scale steps from the tonic, a beat each. */
-  motif: z.array(z.number().int()).min(1),
-  wave: z.enum(['sawtooth', 'square', 'triangle']),
-});
-export type ThemeDef = z.infer<typeof themeSchema>;
-export type SoundSetDef = z.infer<typeof soundSetSchema>;
-export type SoundDef = SoundSetDef['sounds'][string];
-
 export type WeaponDef = z.infer<typeof weaponSchema>;
 export type GunDef = z.infer<typeof gunSchema>;
 export type MissileDef = z.infer<typeof missileSchema>;

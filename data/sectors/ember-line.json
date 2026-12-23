@@ -2,6 +2,7 @@
   "id": "ember-line",
   "name": "The Ember line",
   "environment": "ember-march",
+  "ambience": "planet",
   "lighting": "forge-light",
   "spawn": {
     "position": [

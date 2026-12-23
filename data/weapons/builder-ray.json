@@ -2,7 +2,7 @@
   "id": "builder-ray",
   "name": "Builder ray",
   "kind": "gun",
-  "sound": "particle",
+  "sound": "builder",
   "description": "",
   "damage": 24,
   "shieldFactor": 1,

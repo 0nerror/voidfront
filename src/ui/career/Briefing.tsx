@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { characters, difficulties, economies, ships } from '@/data/registry';
 import type { MissionDef } from '@/data/story';
 import { activeShip } from '@/game/career/career';
@@ -14,6 +14,12 @@ export function Briefing({ game, mission, onBack }: { game: FlightGame; mission:
   const career = useCareer((s) => s.career)!;
   const suitable = choices(career, mission);
   const [ship, setShip] = useState(() => suitable[0]?.id ?? 0);
+  useEffect(() => {
+    game.audio.briefing = true;
+    return () => {
+      game.audio.briefing = false;
+    };
+  }, [game]);
   const owned = suitable.find((s) => s.id === ship) ?? null;
   const wing = mission.units.filter((u) => u.wing && !u.when).flatMap((u) => u.pilots);
   const pay = economies.get('standard').mission[career.difficulty]! + mission.credits;
@@ -27,7 +33,7 @@ export function Briefing({ game, mission, onBack }: { game: FlightGame; mission:
       </header>
       <TacticalMap mission={mission} />
       <p>{mission.description}</p>
-      <Lines lines={mission.briefing} career={career} />
+      <Lines game={game} mission={mission.id} lines={mission.briefing} career={career} />
       <h3>Objectives</h3>
       <ul className="goals">
         {mission.objectives

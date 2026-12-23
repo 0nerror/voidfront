@@ -92,6 +92,7 @@ export function fit(base: ShipDef, loadout: Loadout): Fitted {
     jamming: Math.min(0.9, base.jamming + plus('jamming')),
     deflect: Math.min(0.6, base.deflect + plus('deflect')),
     power: most,
+    drive: fitted.find((m) => m.drive)?.drive ?? base.drive,
   };
   if (armament) {
     ship.weapons = {

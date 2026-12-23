@@ -28,7 +28,8 @@ export type SimEvent =
   /** A ship came into the sector, or left it. */
   | { type: 'arrived'; craft: Craft; position: Vector3 }
   | { type: 'departed'; craft: Craft; position: Vector3 }
-  | { type: 'say'; who: string; text: string }
+  /** `idle` is conversation that may be skipped; `distress` comes from a ship being torn up. */
+  | { type: 'say'; who: string; text: string; idle?: boolean; distress?: boolean }
   | { type: 'objective'; id: string; text: string; state: 'new' | 'done' | 'failed'; optional: boolean }
   | { type: 'mission-over'; result: MissionResult }
   | { type: 'wave'; index: number; count: number; total: number }

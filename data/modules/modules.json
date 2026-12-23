@@ -134,6 +134,7 @@
   },
   {
     "id": "engine-tuned",
+    "drive": "tuned",
     "name": "Tuned injectors",
     "slot": "engine",
     "description": "The warranty was never honoured anyway.",
@@ -148,6 +149,7 @@
   },
   {
     "id": "engine-vector",
+    "drive": "vectored",
     "name": "Vectoring nozzles",
     "slot": "engine",
     "description": "Turns the tail around the nose.",
@@ -168,6 +170,7 @@
   },
   {
     "id": "engine-booster",
+    "drive": "booster",
     "name": "Long-burn booster",
     "slot": "engine",
     "description": "Half again as much boost, and somewhere to put it.",
@@ -181,6 +184,7 @@
   },
   {
     "id": "engine-aether",
+    "drive": "aether",
     "name": "Aetherium injectors",
     "slot": "engine",
     "description": "It glows when it should be off.",

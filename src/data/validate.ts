@@ -1,6 +1,7 @@
 import {
-  campaigns, characters, difficulties, doctrines, economies, endings, environments, factions, lightingPresets, lore, missions, modules, sectors, ships, themes, weapons,
+  campaigns, characters, difficulties, doctrines, economies, endings, environments, factions, lightingPresets, lore, missions, modules, sectors, ships, weapons,
 } from './registry';
+import { validateSound } from './validateSound';
 import type { ConditionDef, EffectsDef, MissionDef, OrderDef, TriggerDef } from './story';
 
 /**
@@ -15,7 +16,7 @@ export function validateContent(): string[] {
   const known = (registry: { has(id: string): boolean; label: string }, id: string | undefined, where: string): void =>
     must(id === undefined || registry.has(id), where, `unknown ${registry.label} "${id}"`);
 
-  for (const f of factions.all()) must(themes.has(f.id) || f.id === 'ancient', `faction ${f.id}`, 'has no music');
+  validateSound(must);
   for (const s of sectors.all()) {
     known(environments, s.environment, `sector ${s.id}`);
     known(lightingPresets, s.lighting, `sector ${s.id}`);

@@ -2,6 +2,7 @@
   "id": "ambush-belt",
   "name": "Outer belt",
   "environment": "shattered-gate",
+  "ambience": "belt",
   "lighting": "gatefire",
   "spawn": {
     "position": [0, 0, 900],

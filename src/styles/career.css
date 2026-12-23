@@ -290,3 +290,7 @@
   .roombar nav button, .roomtools button { padding: 6px 7px; font-size: 16px; }
   .purse { font-size: 17px; }
 }
+.lines li.speaking p { background: #fff; outline: 3px solid var(--signal); outline-offset: 0; }
+.comms.intercepted p { background: #241018; color: #ffd2c4; }
+.comms.intercepted p::before { display: none; }
+.comms.intercepted b { color: #ff7a5c; }

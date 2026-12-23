@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.1.0: Sound
+
+### Added
+- Engines in four layers that answer throttle, load, boost, damage and fitted drives, different for every maker and
+  class of ship. Other ships are heard going past.
+- Weapons, launches, missile motors, shield and hull hits built from recordings, in several takes each.
+- An ending for each size of ship, from a fighter's crack to a battleship's twelve seconds.
+- Orchestral scores for each side, played live, in eleven moods that follow the battle.
+- A voice for every line: briefings, orders, wingmen, debriefs, the ship itself and intercepted enemies.
+- Wingmen call out contacts, missiles, fallen shields and ships in trouble; commanders remark on objectives.
+- Cockpit tones, spoken warnings, and a sound for each kind of place.
+- A sound room to hear and mix all of it. Eight volumes in the options.
+
+### Changed
+- Subtitles last as long as the voice.
+- Settings for the two old volumes carry over to the eight new ones.
+- The download is about 27 MB larger. Sound loads as it is needed, after the game has started.
+
+### Removed
+- The synthesiser and its recipes.
+
 ## 1.0.0: Phases 4 to 8
 
 ### Added

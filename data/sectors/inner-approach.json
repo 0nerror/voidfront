@@ -2,6 +2,7 @@
   "id": "inner-approach",
   "name": "Inner approach",
   "environment": "shattered-gate",
+  "ambience": "derelict",
   "lighting": "gatefire",
   "spawn": {
     "position": [0, 0, 940],

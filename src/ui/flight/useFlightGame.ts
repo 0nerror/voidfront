@@ -2,12 +2,12 @@ import { useEffect, useState, type RefObject } from 'react';
 import { FlightGame, type FlightSettings } from '@/game/flight/FlightGame';
 import { instantAction } from '@/game/career/sortie';
 import { useCareer } from '@/stores/careerStore';
-import { hear, useFlight } from '@/stores/flightStore';
+import { useFlight } from '@/stores/flightStore';
 import { captureKit } from './capture';
 import { usePreferences, type Preferences } from '@/stores/preferences';
 
-const toSettings = ({ bindings, sensitivity, invertPitch, recentre, autoLevel, view, shake, supersample, volume, music, cinematics }: Preferences): FlightSettings => ({
-  bindings, sensitivity, invertPitch, recentre, autoLevel, view, shake, supersample, volume, music, cinematics,
+const toSettings = ({ bindings, sensitivity, invertPitch, recentre, autoLevel, view, shake, supersample, volumes, cinematics }: Preferences): FlightSettings => ({
+  bindings, sensitivity, invertPitch, recentre, autoLevel, view, shake, supersample, volumes, cinematics,
 });
 
 /** Creates the engine for a canvas, wires it to the stores, and tears it down again. */
@@ -19,7 +19,7 @@ export function useFlightGame(canvasRef: RefObject<HTMLCanvasElement | null>): F
     const params = new URLSearchParams(location.search);
     const capture = params.has('capture');
     const preferences = usePreferences.getState();
-    useFlight.setState({ progress: 0, progressLabel: 'Starting', error: null, notice: null, result: null, comms: [], phase: 'loading', stats: null });
+    useFlight.setState({ progress: 0, progressLabel: 'Starting', error: null, notice: null, result: null, line: null, reading: null, phase: 'loading', stats: null });
     const fail = (error: string) => useFlight.setState({ error });
     let engine: FlightGame;
     try {
@@ -30,7 +30,7 @@ export function useFlightGame(canvasRef: RefObject<HTMLCanvasElement | null>): F
         () => usePreferences.getState().prefs.best,
         {
           onProgress: (progress, progressLabel) => useFlight.setState({ progress, progressLabel }),
-          onPhase: (phase) => useFlight.setState(phase === 'loading' ? { phase, comms: [], notice: null } : { phase }),
+          onPhase: (phase) => useFlight.setState(phase === 'loading' ? { phase, line: null, notice: null } : { phase }),
           onView: (view) => preferences.set({ view }),
           onNotice: (notice) => useFlight.setState({ notice }),
           onBest: (sector, splits) => preferences.set({ best: { ...usePreferences.getState().prefs.best, [sector]: splits } }),
@@ -43,9 +43,10 @@ export function useFlightGame(canvasRef: RefObject<HTMLCanvasElement | null>): F
           },
           onMission: (result) => {
             void useCareer.getState().close(result);
-            useFlight.setState({ result: null, comms: [] });
+            useFlight.setState({ result: null, line: null });
           },
-          onSay: hear,
+          onLine: (line) => useFlight.setState({ line }),
+          onRecite: (reading) => useFlight.setState({ reading }),
           onStats: (stats) => useFlight.setState({ stats }),
         },
         capture ? { adaptive: false, nebulaSize: Number(params.get('nebula') ?? 768) } : {},

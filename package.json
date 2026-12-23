@@ -1,7 +1,7 @@
 {
   "name": "voidfront",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -17,6 +17,7 @@
     "screens": "node scripts/screens.mjs",
     "leaks": "node scripts/leakcheck.mjs",
     "audio": "node scripts/audio.mjs",
+    "audio:game": "node scripts/audio-game.mjs",
     "cost": "node scripts/cost.mjs"
   },
   "dependencies": {

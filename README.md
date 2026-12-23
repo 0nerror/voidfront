@@ -31,6 +31,10 @@ Out of missiles near a friendly carrier? Keep close beside it for three seconds 
 
 Gamepads and touch also work, and every control can be changed in the options.
 
+Sound: wear headphones if you can. Eight volumes are in the options, and the sound room on the title screen plays everything
+in the game on demand.
+
 - [DEVELOPMENT.md](DEVELOPMENT.md): architecture, decisions, how to add content
 - [GAME_DESIGN.md](GAME_DESIGN.md): design notes. **Contains story spoilers.**
 - [CHANGELOG.md](CHANGELOG.md)
+- [Sound credits](tools/audio/SOURCES.md): recordings are public domain; voices are synthetic

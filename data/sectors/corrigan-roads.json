@@ -2,6 +2,7 @@
   "id": "corrigan-roads",
   "name": "Corrigan roads",
   "environment": "cassander-reach",
+  "ambience": "station",
   "lighting": "cold-watch",
   "spawn": {
     "position": [

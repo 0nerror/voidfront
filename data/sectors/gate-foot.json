@@ -2,6 +2,7 @@
   "id": "gate-foot",
   "name": "The foot of the Gate",
   "environment": "gate-throat",
+  "ambience": "ancient",
   "lighting": "gate-light",
   "spawn": {
     "position": [

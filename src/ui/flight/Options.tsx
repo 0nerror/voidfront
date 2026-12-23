@@ -5,6 +5,7 @@ import { codeName } from '@/game/input/bindings';
 import { useFlight } from '@/stores/flightStore';
 import { defaultPreferences, rebind, usePreferences } from '@/stores/preferences';
 import { Group, Slider, Toggle } from '@/ui/controls';
+import { VolumeSliders } from '@/ui/sound/VolumeSliders';
 
 const LABELS: Record<Action, string> = {
   pitchUp: 'Nose up',
@@ -77,8 +78,7 @@ export function Options({ game, onClose }: { game: FlightGame; onClose(): void }
           )}
         </Group>
         <Group title="Sound">
-          <Slider label="Effects" value={prefs.volume} min={0} max={1} onChange={(volume) => set({ volume })} />
-          <Slider label="Music" value={prefs.music} min={0} max={1} onChange={(music) => set({ music })} />
+          <VolumeSliders />
         </Group>
         <Group title="Controls">
           <p className="note">Pick a row, then press a key, mouse button or gamepad control. Esc cancels.</p>

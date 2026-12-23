@@ -3,3 +3,6 @@ dist
 captures
 *.local
 .vitest
+tools/audio/.sources
+tools/audio/.venv
+__pycache__

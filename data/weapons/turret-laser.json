@@ -2,7 +2,7 @@
   "id": "turret-laser",
   "name": "Turret laser",
   "kind": "gun",
-  "sound": "laser-heavy",
+  "sound": "laser-turret",
   "description": "",
   "damage": 26,
   "shieldFactor": 1,

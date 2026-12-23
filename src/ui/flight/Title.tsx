@@ -18,6 +18,7 @@ export interface TitleProps {
   onOptions(): void;
   onDatabase(): void;
   onLab(): void;
+  onSound(): void;
   /** A career has been chosen: go to its ready room. */
   onCareer(): void;
 }
@@ -41,7 +42,7 @@ export function Title(props: TitleProps) {
 
 const pilotLine = (save: Save): string => `${rankOf(save.career).name}, ${Object.keys(save.career.won).length} missions flown`;
 
-function Main({ go, onOptions, onDatabase, onLab, onCareer }: TitleProps & { go(view: View): void }) {
+function Main({ go, onOptions, onDatabase, onLab, onSound, onCareer }: TitleProps & { go(view: View): void }) {
   const saves = useCareer((s) => s.saves);
   const trouble = useCareer((s) => s.trouble);
   const resume = useCareer((s) => s.resume);
@@ -71,6 +72,7 @@ function Main({ go, onOptions, onDatabase, onLab, onCareer }: TitleProps & { go(
       <button onClick={onDatabase}>Database</button>
       <button onClick={onOptions}>Controls and options</button>
       <button onClick={onLab}>Graphics lab</button>
+      <button onClick={onSound}>Sound room</button>
       {trouble && <p className="warning">{trouble}</p>}
     </div>
   );

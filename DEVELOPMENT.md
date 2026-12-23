@@ -14,7 +14,8 @@
 | `npm run capture:flight` | Stills of the game flown by the computer (`--mission t4-corrigan-stands --at chase@4,cockpit@18`) |
 | `npm run capture` | Deterministic lab stills for art review (`--shots skirmish --time 2`) |
 | `npm run leaks` | Flies missions, opens the hangar, disposes everything, and confirms the GPU holds nothing |
-| `npm run audio` | Renders every sound and score offline and measures them |
+| `npm run audio` | Plays the sound room through the real mixer in a browser, records it and measures it (75 s) |
+| `npm run audio:game` | Flies three missions at true speed, records every bus, and checks what a player would hear (90 s) |
 | `npm run cost` | Draw calls, triangles and simulation time in the largest battles |
 
 Everything below `npm test` runs against `dist/`, so build first, and needs a `playwright` package that
@@ -35,7 +36,7 @@ React UI <-> Zustand <-> FlightGame (or GraphicsLab) --owns--> GameLoop (fixed 6
                          |-- SectorScene, one per sector
                          |     |-- SectorSim: Craft, Ordnance, Encounter, NavCourse, CollisionWorld  (no renderer)
                          |     `-- visuals that read the sim: CraftVisual, OrdnanceVisuals, AsteroidField
-                         |-- SimEvents --> CombatFeedback, AudioDirector, HudWriter, notices
+                         |-- SimEvents --> CombatFeedback, AudioManager, HudWriter, notices
                          `-- SpaceStage: RenderPipeline, CameraRig, Backdrop, effects                (no rules)
 ```
 
@@ -54,7 +55,8 @@ React UI <-> Zustand <-> FlightGame (or GraphicsLab) --owns--> GameLoop (fixed 6
 | `src/game/hangar/` | The room the ship stands in |
 | `src/persistence/` | IndexedDB, saves, migrations |
 | `src/game/ai/` | Steering, fighter pilots, squadrons, captains of large ships, and a pilot for whole missions |
-| `src/game/audio/` | Synthesiser, and what is heard when |
+| `src/game/audio/` | Mixer, controllers and score; see [Audio](#audio) |
+| `public/audio/`, `tools/audio/` | Recordings, and the scripts that build them |
 | `src/game/flight/` | Composition root, course, autopilot, HUD data |
 | `src/game/input/` | Keyboard, mouse, gamepad and touch to `PilotControls` |
 | `src/game/world/` | `SpaceStage` (shared by game and lab), asteroid placement, sector building |
@@ -174,9 +176,6 @@ Easy > Hard > Elite. Computer pilots are not people, so treat the numbers as rel
 **Far ships burn brighter.** Engine flames and bolts are drawn larger with distance, or anything past 400 m
 would be a few dark pixels.
 
-**Sound is synthesised** from recipes in `data/audio`: nothing to license or download. Recorded audio can
-replace a recipe later without touching the director.
-
 **Preferences are versioned.** Version 2 made room for weapons. Migration keeps any control the player chose
 and moves only untouched defaults.
 
@@ -204,10 +203,59 @@ saves, which is what makes the sixth ending reachable by playing more than one s
 **Saves carry a version** and are brought forward one step at a time. Ids that no longer exist are dropped and
 replaced with stock parts. A question left open when the page was closed is asked again in the ready room.
 
-**Music is written as it plays**, from chords, a bass line and a motif for each faction. Parts join as the fight heats up.
-
 **The bundle is four chunks** (three, libraries, content, game), so an update to the game does not
 make a returning player download the libraries again.
+
+## Audio
+
+Version 1.1 replaced the whole sound system. The old one could not be mixed louder into something good: each sound
+was one oscillator and a burst of noise, the engine was a single low sawtooth some 30 dB down and below what a laptop
+speaker can play, everything shared one limiter, and each score was eight bars that never changed.
+
+```
+SimEvents, state --> AudioManager
+  |-- EngineAudio       own engine: rumble, drive, whine, burn, extras. Never attenuated by distance
+  |-- WeaponAudio       guns, launchers, missile motors, near misses
+  |-- DamageAudio       shields, hull, how each class of ship dies
+  |-- CockpitAudio      tones and warnings, most urgent first
+  |-- EnvironmentAudio  the cockpit, and the place outside it
+  |-- Traffic           the loudest four engines of other ships, with doppler
+  |-- Comms             the radio, and the clock for subtitles
+  `-- MusicDirector     compose --> Sampler
+        all through CuePlayer / LoopVoice --> Mixer (seven buses) --> glue, limiter, ceiling
+```
+
+**Recordings, not oscillators.** 77 effects, most in several takes, 38 loops and 52 instruments were built offline by
+`tools/audio` from public domain recordings layered with synthesis, balanced to a target spectrum for their weight.
+Synthesis appears where nothing could be recorded. Sources and licences: [tools/audio/SOURCES.md](tools/audio/SOURCES.md).
+
+**Engines are four layers** that move separately with revolutions, load and boost, so a throttle change is heard as
+work and not as a volume knob. Rumble never stops while the ship lives. A maker chooses the loops, a class changes
+their pitch, weight and lag, and a fitted drive adds to that. Under 45% hull the engine misfires; the rumble carries on, so
+it never seems to have been switched off.
+
+**The mixer** gives each category a bus with its own volume. Radio pushes music and engines down while someone
+speaks, and large explosions push everything down for a moment. In the cockpit the canopy dulls guns and explosions and the
+engine is heard through the frame. A limiter and a soft ceiling at 0.97 follow; in play they are rarely reached.
+
+**Voices are pooled.** Each bus has a limit. When it is full, the least important sound that has played its attack
+gives way. A cue never repeats the same take twice running and has a least spacing, so rapid fire stays crisp.
+
+**The score is played live** on sampled instruments. A theme (one for each side, and one for the Gate) has tunes,
+harmony, orchestra and drums; the score says which parts play in each of eleven moods, in several eight-bar sections. No
+section follows itself, tunes return varied, and in a fight the enemy's tune can break in. Mood comes from a pure function of the
+battle that rises at once and falls slowly. Changes land on a beat.
+
+**Talk cannot change a battle.** `Dialogue` picks remarks with its own random numbers and never lets the
+story be talked over. `Chatter`, for the enemy, is not in the simulation at all.
+
+**Subtitles follow the voice**, and fall back to reading time with sound off, blocked, or not yet loaded.
+
+**Everything degrades to silence.** Files load on demand; a missing one is reported once. Sound starts at the first
+click or key press, as browsers require. Loops free their source after half a second of silence.
+
+**The sound room** (title screen, or `?sound`) plays every category on demand through the same controllers and mixer, with
+every volume and a meter for each bus. `npm run audio` works the same bench.
 
 ## Adding content
 
@@ -221,7 +269,12 @@ make a returning player download the libraries again.
 - **Module, character, lore, ending:** JSON in the folder of that name.
 - **Weapon:** add JSON to `data/weapons`, then mount it in a ship's `weapons` by hardpoint id.
 - **Difficulty or doctrine:** JSON in `data/difficulty`, `data/ai`. Run `npm run balance` after.
-- **Sound:** a recipe in `data/audio/default.json`; weapons name theirs.
+- **Sound effect:** a function in `tools/audio/effects.py`, then a line in `data/audio/cues.json` for how it is mixed.
+  Weapons name theirs in `sound`, `blast` and `motor`.
+- **Engine:** loops in `tools/audio/engines.py`, combined in `data/audio/engines.json`.
+- **Dialogue:** write it in the mission or character, then run `tools/audio/voices.py`. The tests fail until every
+  line has a recording. Without one, the game shows the line in silence.
+- **Music:** tunes and orchestras in `data/music/themes.json`, what is played when in `score.json`.
 - **Default controls:** `data/input/default-bindings.json`.
 - **Procedural ship:** write a builder returning `ShipModel`, list it in `ModelLibrary`, add ship JSON.
   A cockpit interior is optional and listed the same way.
@@ -241,6 +294,9 @@ make a returning player download the libraries again.
   Listening" beat it almost every time in a stock ship; people who upgrade and give orders should do better.
 - Shadows cover fighters near the camera focus and one capital ship.
 - Fighters do not cast shadows on capital ships.
-- Sound levels were measured by rendering offline; nobody has listened to the mix yet.
+- The mix was balanced by measurement: levels, spectra, recordings of real missions, and speech recognition on the
+  voices. The author could not listen to it, so taste is untested. `data/audio/mix.json` and `cues.json` hold every level.
+- The voices are synthetic. They are clear, but they do not act.
+- Decoded audio takes about 230 MB on a computer during a mission, and roughly a third less on phones.
 - Enemy pilots avoid rocks by bounding sphere, so they give long rocks more room than they need.
 - All sectors loaded together must share one environment.

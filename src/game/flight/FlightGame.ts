@@ -1,8 +1,10 @@
 import { Mesh, Vector2, Vector3 } from 'three';
 import { difficulties, environments, factions, sectors } from '@/data/registry';
+import type { Volumes } from '@/data/sound';
 import type { Action, ShipDef } from '@/data/schemas';
 import { MissionPilot } from '../ai/MissionPilot';
-import { AudioDirector } from '../audio/AudioDirector';
+import { AudioManager } from '../audio/AudioManager';
+import type { Line } from '../audio/Comms';
 import { neutralPilot } from '../combat/Craft';
 import type { EncounterResult, SimEvent } from '../combat/events';
 import type { Disposable } from '../core/Disposer';
@@ -33,9 +35,7 @@ export interface FlightSettings extends InputSettings {
   view: FlightView;
   shake: number;
   supersample: boolean;
-  /** 0..1 */
-  volume: number;
-  music: number;
+  volumes: Volumes;
   /** Open each mission with a fly-past. */
   cinematics: boolean;
 }
@@ -70,14 +70,18 @@ export interface FlightHooks {
   /** A dogfight ended. */
   onResult(sector: string, difficulty: string, result: EncounterResult): void;
   onMission(result: MissionResult): void;
-  /** Someone spoke on the radio. `who` is a character id, or empty for a voice with no face. */
-  onSay(who: string, text: string): void;
+  /** Someone is speaking on the radio, or with null nobody is. Lasts as long as the voice does. */
+  onLine(line: Line | null): void;
+  /** Which line of a briefing or debrief is being read aloud. */
+  onRecite(text: string | null): void;
   onStats(stats: StageStats): void;
 }
 
 const ORDERS: Partial<Record<Action, WingOrder>> = {
   orderAttack: 'attack', orderDefend: 'defend', orderEngage: 'engage', orderReport: 'report', orderWithdraw: 'withdraw',
 };
+/** Longest wait for recordings to arrive before a launch, milliseconds. */
+const SOUND_PATIENCE = 6000;
 /** Length of the fly-past that opens a mission. */
 const OPENING = 3.4;
 
@@ -87,7 +91,7 @@ export class FlightGame implements LoopClient, Disposable {
   readonly input: InputManager;
   /** Called after each rendered frame, for a HUD that writes to the page directly. */
   onFrame: ((hud: HudFrame) => void) | null = null;
-  readonly audio = new AudioDirector();
+  readonly audio = new AudioManager();
   private readonly writer = new HudWriter();
   private readonly stage: SpaceStage;
   private readonly controls = neutralPilot();
@@ -121,6 +125,8 @@ export class FlightGame implements LoopClient, Disposable {
     this.stage = new SpaceStage(canvas, options);
     this.input = new InputManager(canvas, settings, { onAction: (a) => this.act(a), onInterrupted: () => this.pause() });
     this.loop = new GameLoop(this);
+    this.audio.comms.onLine = (line) => hooks.onLine(line);
+    this.audio.comms.onRecite = (text) => hooks.onRecite(text);
   }
 
   get sim(): SectorScene['sim'] {
@@ -147,11 +153,11 @@ export class FlightGame implements LoopClient, Disposable {
     const view = this.settings.view;
     this.settings = settings;
     this.input.configure(settings);
-    this.audio.volume = settings.volume;
-    this.audio.musicVolume = settings.music;
+    this.audio.setVolumes(settings.volumes);
     this.stage.rig.shakeScale = settings.shake;
     this.stage.setQuality(settings.supersample ? 1.5 : 1);
     if (settings.view !== view && this.playing) this.frame();
+    this.audio.cockpit = settings.view === 'cockpit';
   }
 
   resize(width: number, height: number, dpr: number): void {
@@ -175,6 +181,7 @@ export class FlightGame implements LoopClient, Disposable {
     const { assignment } = this.sortie;
     this.opening = assignment && this.settings.cinematics && !this.scripted ? OPENING : 0;
     this.setPhase('flying');
+    this.audio.launch(assignment !== null);
     if (assignment) this.hooks.onNotice({ kind: 'title', title: assignment.mission.title, place: assignment.mission.location });
     this.frame();
   }
@@ -277,7 +284,7 @@ export class FlightGame implements LoopClient, Disposable {
       if (!this.scripted) this.input.poll();
       this.draw(alpha, frameDt);
       const { rig } = this.stage;
-      this.audio.update(frameDt, this.sim, rig.camera.position, rig.camera.quaternion, this.phase === 'flying');
+      this.audio.update(frameDt, this.sim, rig.camera.position, rig.camera.quaternion);
       if (this.playing) {
         this.writer.write(this.scene, this.input, rig.camera, frameDt, this.phase === 'flying' ? alpha * this.loop.step : 0);
         this.onFrame?.(this.hud);
@@ -307,8 +314,9 @@ export class FlightGame implements LoopClient, Disposable {
 
   private setPhase(phase: FlightPhase): void {
     this.phase = phase;
-    this.audio.stage = phase === 'paused' ? 'paused' : phase === 'flying' || phase === 'debrief' ? 'live' : 'menu';
-    this.audio.host = phase === 'title' ? 'gate' : phase === 'flying' ? this.sortie.ship.faction : this.audio.playing;
+    if (phase !== 'loading') this.audio.stage = phase === 'flying' ? 'live' : phase;
+    if (phase === 'title') this.audio.host = 'gate';
+    else if (phase === 'flying') this.audio.host = this.sortie.ship.faction;
     if (!this.scripted) this.input.setFlying(phase === 'flying');
     this.hooks.onPhase(phase);
   }
@@ -352,12 +360,20 @@ export class FlightGame implements LoopClient, Disposable {
     const best = this.best()[sector.id];
     if (scene.sim.course && best?.length === scene.sim.gates.length) scene.sim.course.best = best;
     const enemy = scene.sim.crafts.find((c) => c.team === 'hostile')?.def.faction ?? 'veyr';
+    this.audio.rival = enemy;
     stage.setLiveries(factions.get(enemy).livery, factions.get(ship.faction).livery);
     stage.applyLighting(sector.lighting);
     stage.applyStyle(DEFAULT_STYLE);
     this.addCockpit(ship);
     this.apply(this.settings);
 
+    if (sortie !== this.demo) {
+      hooks.onProgress(0.88, 'Tuning the radio');
+      const enemies = [...new Set(scene.sim.crafts.filter((c) => c.team === 'hostile').map((c) => c.def.faction).concat(enemy))];
+      // Sound that is late is only missing for a moment, so never keep a pilot waiting long for it
+      await Promise.race([this.audio.prepare(ship, sector, enemies, assignment?.mission ?? null), new Promise((go) => setTimeout(go, SOUND_PATIENCE))]);
+      if (stale()) return false;
+    }
     hooks.onProgress(0.94, 'Warming the shaders');
     await breathe();
     if (stale()) return false;
@@ -447,9 +463,6 @@ export class FlightGame implements LoopClient, Disposable {
         break;
       case 'deck':
         hooks.onNotice({ kind: 'deck', ship: event.ship.name });
-        break;
-      case 'say':
-        if (this.phase === 'flying') hooks.onSay(event.who, event.text);
         break;
       case 'destroyed':
         if (event.craft === sim.player && this.phase === 'flying') hooks.onNotice({ kind: 'destroyed' });

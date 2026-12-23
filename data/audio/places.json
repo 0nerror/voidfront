@@ -1,0 +1,10 @@
+{
+  "deep": { "loop": "place-deep", "gain": 0.75 },
+  "belt": { "loop": "place-belt", "gain": 0.85 },
+  "mine": { "loop": "place-mine", "gain": 0.75 },
+  "station": { "loop": "place-station", "gain": 0.75 },
+  "derelict": { "loop": "place-derelict", "gain": 0.85 },
+  "ancient": { "loop": "place-ancient", "gain": 0.85 },
+  "planet": { "loop": "place-planet", "gain": 0.75 },
+  "hangar": { "loop": "place-hangar", "gain": 0.9 }
+}

@@ -12,7 +12,8 @@ export const arg = (name, fallback) => {
 
 /** `problems` collects every console error and uncaught exception. */
 export async function openGame({ width = 1280, height = 720, dpr = 1, touch = false, query = '', init } = {}) {
-  const server = await preview({ preview: { port: 4180 + Math.floor(Math.random() * 900), strictPort: false }, logLevel: 'error' });
+  // Below 5060, which browsers refuse to open
+  const server = await preview({ preview: { port: 4200 + Math.floor(Math.random() * 800), strictPort: false }, logLevel: 'error' });
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: dpr, hasTouch: touch, isMobile: touch });
   const page = await context.newPage();

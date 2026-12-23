@@ -1,0 +1,18 @@
+{
+  "buses": {
+    "music": { "trim": 0.52, "voices": 72 },
+    "engines": { "trim": 1.0, "voices": 14 },
+    "weapons": { "trim": 1.1, "voices": 20 },
+    "explosions": { "trim": 1.25, "voices": 14 },
+    "environment": { "trim": 0.5, "voices": 8 },
+    "comms": { "trim": 0.92, "voices": 8 },
+    "interface": { "trim": 0.5, "voices": 10 }
+  },
+  "ducks": {
+    "radio": { "attack": 0.06, "release": 0.45, "depth": { "music": 6, "weapons": 3, "explosions": 3, "engines": 2.5, "environment": 4 } },
+    "briefing": { "attack": 0.12, "release": 0.9, "depth": { "music": 8, "environment": 5 } },
+    "blast": { "attack": 0.03, "release": 1.1, "depth": { "music": 5, "engines": 3, "weapons": 3, "environment": 6 } },
+    "stricken": { "attack": 0.02, "release": 0.8, "depth": { "music": 3, "engines": 2 } }
+  },
+  "canopy": { "cockpit": { "cutoff": 5200, "low": 2.5 }, "open": { "cutoff": 19000, "low": 0 } }
+}

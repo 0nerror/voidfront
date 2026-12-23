@@ -14,6 +14,18 @@
       "feature": "lines",
       "jaw": 0.6,
       "brow": 0.2
+    },
+    "orders": {
+      "objective": [
+        "Paid in full. Next.",
+        "That is one off the list, dear."
+      ],
+      "failed": [
+        "Well, we are not getting that back."
+      ],
+      "danger": [
+        "This is about to cost us everything. Move."
+      ]
     }
   },
   {
@@ -55,6 +67,37 @@
       "lost": [
         "Well. There goes the deposit.",
         "Do not sell my boots."
+      ],
+      "contact": [
+        "Customers.",
+        "Somebody is coming. In a hurry."
+      ],
+      "missile": [
+        "Missile. I would move.",
+        "That one has your name on it."
+      ],
+      "cover": [
+        "They are breaking the merchandise.",
+        "Our ship is getting hit. Going there. Slowly."
+      ],
+      "regroup": [
+        "Quiet now. Come in close.",
+        "Done. Anybody hungry?"
+      ],
+      "large": [
+        "There she goes. Do not stand under it."
+      ],
+      "fine": [
+        "Fine."
+      ],
+      "worn": [
+        "Dented. Adds character."
+      ],
+      "bad": [
+        "I am mostly rust and stubbornness."
+      ],
+      "shields": [
+        "No shields on you. Come behind me."
       ]
     }
   },
@@ -97,6 +140,37 @@
       "lost": [
         "Bail out, bail out! Somebody salvage me!",
         "My mother told me to be a cook!"
+      ],
+      "contact": [
+        "Incoming! Finders keepers!",
+        "Bandits! And not the good kind!"
+      ],
+      "missile": [
+        "Missile! Missile! Yours, not mine!",
+        "Flares! Now! Ask questions later!"
+      ],
+      "cover": [
+        "Oi! That ship owes me money! Get off it!",
+        "They are hitting our people!"
+      ],
+      "regroup": [
+        "That is the lot. Form up, bring snacks.",
+        "All clear! Nobody touch the salvage!"
+      ],
+      "large": [
+        "Oh, that is a lot of scrap. Back off, back off!"
+      ],
+      "fine": [
+        "Never better!"
+      ],
+      "worn": [
+        "Something fell off. Did not look important."
+      ],
+      "bad": [
+        "Everything is on fire and I love it. Help."
+      ],
+      "shields": [
+        "Your shields are gone, boss! Leg it!"
       ]
     }
   },

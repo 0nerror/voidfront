@@ -9,7 +9,6 @@ import {
   lightingSchema,
   sectorSchema,
   shipSchema,
-  soundSetSchema,
   weaponSchema,
   type EnvironmentDef,
   type FactionDef,
@@ -17,7 +16,6 @@ import {
   type LightingDef,
   type SectorDef,
   type ShipDef,
-  themeSchema,
 } from './schemas';
 import { economySchema, moduleSchema } from './economy';
 import { campaignSchema, characterSchema, endingSchema, loreSchema, missionSchema } from './story';
@@ -35,7 +33,6 @@ const sectorFiles = import.meta.glob('@data/sectors/*.json', { eager: true, impo
 const weaponFiles = import.meta.glob('@data/weapons/*.json', { eager: true, import: 'default' });
 const doctrineFiles = import.meta.glob('@data/ai/*.json', { eager: true, import: 'default' });
 const difficultyFiles = import.meta.glob('@data/difficulty/*.json', { eager: true, import: 'default' });
-const soundFiles = import.meta.glob('@data/audio/*.json', { eager: true, import: 'default' });
 const characterFiles = import.meta.glob('@data/characters/*.json', { eager: true, import: 'default' });
 const missionFiles = import.meta.glob('@data/missions/**/*.json', { eager: true, import: 'default' });
 const campaignFiles = import.meta.glob('@data/campaigns/*.json', { eager: true, import: 'default' });
@@ -43,7 +40,6 @@ const endingFiles = import.meta.glob('@data/endings/*.json', { eager: true, impo
 const loreFiles = import.meta.glob('@data/lore/*.json', { eager: true, import: 'default' });
 const moduleFiles = import.meta.glob('@data/modules/*.json', { eager: true, import: 'default' });
 const economyFiles = import.meta.glob('@data/economy/*.json', { eager: true, import: 'default' });
-const themeFiles = import.meta.glob('@data/music/*.json', { eager: true, import: 'default' });
 const bindingFiles = import.meta.glob('@data/input/*.json', { eager: true, import: 'default' });
 
 export class Registry<T extends { id: string }> {
@@ -109,8 +105,6 @@ export const bindingSets = new Registry('binding set', parseModules('binding set
 export const weapons = new Registry('weapon', parseModules('weapon', weaponSchema, weaponFiles));
 export const doctrines = new Registry('doctrine', parseModules('doctrine', doctrineSchema, doctrineFiles));
 export const difficulties = new Registry('difficulty', parseModules('difficulty', difficultySchema, difficultyFiles));
-export const soundSets = new Registry('sound set', parseModules('sound set', soundSetSchema, soundFiles));
-export const themes = new Registry('music theme', parseModules('music theme', themeSchema, themeFiles));
 export const characters = new Registry('character', parseModules('character', characterSchema, characterFiles));
 export const missions = new Registry('mission', parseModules('mission', missionSchema, missionFiles));
 export const campaigns = new Registry('campaign', parseModules('campaign', campaignSchema, campaignFiles));
@@ -141,7 +135,4 @@ for (const sector of sectors.all()) {
       throw new Error(`Sector "${sector.id}" anchors a gate to unknown ship "${gate.anchor}"`);
     }
   }
-}
-for (const weapon of weapons.all()) {
-  if (!soundSets.get('default').sounds[weapon.sound]) throw new Error(`Weapon "${weapon.id}" uses unknown sound "${weapon.sound}"`);
 }

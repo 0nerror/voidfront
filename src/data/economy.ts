@@ -40,6 +40,8 @@ export const moduleSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
   slot: z.enum(MODULE_SLOTS),
+  /** For engines: what the ship sounds like with it, from data/audio/engines.json. */
+  drive: z.string().optional(),
   description: z.string().min(1),
   price: credits,
   rank: z.number().int().nonnegative().default(0),

@@ -2,7 +2,7 @@
   "id": "point-defence",
   "name": "Point defence",
   "kind": "gun",
-  "sound": "laser",
+  "sound": "laser-point",
   "description": "",
   "damage": 4,
   "shieldFactor": 1,

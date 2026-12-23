@@ -25,7 +25,7 @@ function useTrade(game: FlightGame): (change: (career: Career) => Career) => voi
     const { career } = useCareer.getState();
     if (!career) return;
     const next = change(career);
-    game.audio.ui(next.credits === career.credits ? 'click' : 'buy');
+    if (next.credits !== career.credits) game.audio.ui('buy');
     void commit(next);
   };
 }

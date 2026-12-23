@@ -2,6 +2,7 @@
   "id": "ember-yards",
   "name": "Kest yards",
   "environment": "ember-march",
+  "ambience": "mine",
   "lighting": "red-alert",
   "spawn": {
     "position": [

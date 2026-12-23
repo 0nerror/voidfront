@@ -2,7 +2,7 @@
   "id": "thorn-caster",
   "name": "Thorn caster",
   "kind": "gun",
-  "sound": "laser",
+  "sound": "thorn",
   "description": "Sylari work. It leads the target slightly before you do.",
   "damage": 4,
   "shieldFactor": 1.15,

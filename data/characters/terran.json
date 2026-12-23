@@ -14,6 +14,18 @@
       "feature": "lines",
       "jaw": 0.75,
       "brow": 0.35
+    },
+    "orders": {
+      "objective": [
+        "Objective complete. Good work, Vigil.",
+        "That is what we came for."
+      ],
+      "failed": [
+        "We have lost that one. Stay on the job."
+      ],
+      "danger": [
+        "Vigil, we are close to losing this. Dig in."
+      ]
     }
   },
   {
@@ -55,6 +67,37 @@
       "lost": [
         "I am going down. Bring them home for me.",
         "That is my engine gone. Punching out."
+      ],
+      "contact": [
+        "New contacts. Coming in fast.",
+        "I have bandits, bearing on us."
+      ],
+      "missile": [
+        "Missile on you! Break, break!",
+        "You have one inbound. Flares!"
+      ],
+      "cover": [
+        "Our people are taking fire. Somebody get over there.",
+        "They are going after the big ship."
+      ],
+      "regroup": [
+        "Clear for now. Form up on me.",
+        "That is the last of them. Close it up."
+      ],
+      "large": [
+        "She is breaking up! Get clear!"
+      ],
+      "fine": [
+        "All green over here."
+      ],
+      "worn": [
+        "Bit singed. Still good."
+      ],
+      "bad": [
+        "I am holding this together with my hands."
+      ],
+      "shields": [
+        "Your shields are down. Get out of there."
       ]
     }
   },
@@ -97,6 +140,37 @@
       "lost": [
         "No, no, no. Ejecting!",
         "Tell Ferry he was right about the left turn."
+      ],
+      "contact": [
+        "Here they come!",
+        "Bandits! Lots of bandits!"
+      ],
+      "missile": [
+        "Missile! Behind you! Move!",
+        "Break! Break! Break!"
+      ],
+      "cover": [
+        "They are shooting at our ride!",
+        "Friendlies in trouble!"
+      ],
+      "regroup": [
+        "Is that it? Is that everybody?",
+        "All clear. I think. Yes. Clear."
+      ],
+      "large": [
+        "Oh, wow. Look at her go!"
+      ],
+      "fine": [
+        "Not a scratch on me!"
+      ],
+      "worn": [
+        "A few holes. Nothing important."
+      ],
+      "bad": [
+        "So many red lights. So many."
+      ],
+      "shields": [
+        "You have no shields! Why do you have no shields?"
       ]
     }
   },

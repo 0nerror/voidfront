@@ -2,6 +2,8 @@
 import { check, finish, instantAction, page, plugInPad, start, text, until } from './playthrough.mjs';
 
 await start();
+// Headless Chromium crawls once the mouse is captured, even on an empty page. smoke-flight covers capture.
+await page.evaluate(() => (HTMLElement.prototype.requestPointerLock = () => Promise.reject(new Error('refused'))));
 await instantAction();
 const pressed = (t) => text(t).getAttribute('aria-pressed').then((v) => v === 'true');
 check(await pressed('Dogfight'), 'the dogfight is offered first');
@@ -48,7 +50,7 @@ await page.evaluate(() => (window.pad.buttons[7].value = 1));
 const padShots = await sim('(s) => s.encounter.shots');
 check(await until((n) => window.__voidfront.sim.encounter.shots > n + 2, padShots), 'gamepad: the right trigger fires');
 await page.evaluate(() => (window.pad.buttons[7].value = 0));
-const audio = await page.evaluate(() => window.__voidfront.audio.synth.context?.state);
+const audio = await page.evaluate(() => window.__voidfront.audio.rig?.context.state);
 check(audio === 'running', 'sound is on after the first click');
 check(await simUntil('s.encounter.kills > 0 || (s.hostiles[0]?.damage(999, s.events, p), false)'), 'the kill is counted');
 for (let i = 0; i < 2; i++) {

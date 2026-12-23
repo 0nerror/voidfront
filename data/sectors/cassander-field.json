@@ -2,6 +2,7 @@
   "id": "cassander-field",
   "name": "Cassander field",
   "environment": "cassander-reach",
+  "ambience": "belt",
   "lighting": "cold-watch",
   "spawn": {
     "position": [

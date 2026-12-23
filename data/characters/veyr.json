@@ -14,6 +14,18 @@
       "feature": "scar",
       "jaw": 0.65,
       "brow": 0.4
+    },
+    "orders": {
+      "objective": [
+        "Objective taken. Proceed.",
+        "As it should be."
+      ],
+      "failed": [
+        "That is lost. Do not lose the rest."
+      ],
+      "danger": [
+        "The line is bending. Straighten it."
+      ]
     }
   },
   {
@@ -55,6 +67,37 @@
       "lost": [
         "The line does not break. Only I do.",
         "Close the gap behind me!"
+      ],
+      "contact": [
+        "Enemy on the field. Stand ready.",
+        "They come. Hold formation."
+      ],
+      "missile": [
+        "Missile. Turn into it.",
+        "You are marked. Break away."
+      ],
+      "cover": [
+        "They strike at our charge. Close ranks.",
+        "The enemy is through. Fall back on the ship."
+      ],
+      "regroup": [
+        "The field is ours. Re-form the line.",
+        "It is done. Form on me."
+      ],
+      "large": [
+        "A great ship dies. Give her room."
+      ],
+      "fine": [
+        "The armour stands."
+      ],
+      "worn": [
+        "I have been struck. It is noted."
+      ],
+      "bad": [
+        "There is more hole than hull. I remain."
+      ],
+      "shields": [
+        "Your shield has fallen. Fall back."
       ]
     }
   },
@@ -97,6 +140,37 @@
       "lost": [
         "Tell them I did not turn!",
         "Not yet, not yet!"
+      ],
+      "contact": [
+        "Enemy sighted! Finally!",
+        "They are here! They are here!"
+      ],
+      "missile": [
+        "Missile on you! Break!",
+        "Evade! Evade!"
+      ],
+      "cover": [
+        "They attack the ship! To me!",
+        "Our charge is under fire!"
+      ],
+      "regroup": [
+        "We have the field!",
+        "Nobody left. Re-forming."
+      ],
+      "large": [
+        "See her burn! Stay back!"
+      ],
+      "fine": [
+        "Untouched! Give me another!"
+      ],
+      "worn": [
+        "Damaged. It does not matter."
+      ],
+      "bad": [
+        "I will not go back. Do not ask me to."
+      ],
+      "shields": [
+        "Your shields! Guard yourself!"
       ]
     }
   },

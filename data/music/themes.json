@@ -1,7 +1,187 @@
 [
-  { "id": "gate", "bpm": 84, "root": 38, "scale": [0, 2, 3, 5, 7, 8, 10], "bars": [1, 6, 3, 7, 1, 6, 4, 5], "motif": [0, 2, 4, 7, 4, 2, 6, 4], "wave": "sawtooth" },
-  { "id": "terran", "bpm": 112, "root": 38, "scale": [0, 2, 3, 5, 7, 8, 10], "bars": [1, 6, 3, 7, 1, 4, 6, 7], "motif": [0, 0, 4, 3, 2, 4, 7, 6], "wave": "sawtooth" },
-  { "id": "veyr", "bpm": 100, "root": 36, "scale": [0, 1, 3, 5, 7, 8, 11], "bars": [1, 1, 2, 1, 6, 5, 1, 5], "motif": [0, 1, 0, 4, 3, 1, 0, 6], "wave": "square" },
-  { "id": "sylari", "bpm": 118, "root": 40, "scale": [0, 2, 4, 6, 7, 9, 11], "bars": [1, 2, 1, 5, 6, 2, 4, 5], "motif": [0, 4, 8, 6, 4, 9, 7, 2], "wave": "triangle" },
-  { "id": "kharad", "bpm": 126, "root": 40, "scale": [0, 1, 4, 5, 7, 8, 10], "bars": [1, 2, 1, 7, 1, 4, 2, 1], "motif": [0, 2, 1, 0, 4, 3, 2, 1], "wave": "square" }
+  {
+    "id": "gate",
+    "bpm": 66,
+    "root": 45,
+    "light": [0, 2, 3, 5, 7, 9, 10],
+    "dark": [0, 2, 3, 5, 7, 8, 10],
+    "phrases": [
+      {"melody": [[0, 2], [4, 2], [3, 3], [2, 1], [4, 2], [6, 2], [5, 4], [7, 2], [8, 1], [7, 1], [6, 2], [4, 2], [3, 2], [1, 2], [0, 4]], "chords": [0, 3, 2, 3, 0, 2, 4, 0]},
+      {"melody": [[null, 4], [4, 3], [5, 1], [4, 2], [2, 2], [1, 4], [null, 4], [7, 3], [6, 1], [4, 4], [4, 4]], "chords": [0, 0, 5, 4, 3, 2, 1, 4]}
+    ],
+    "battle": [[0, 0, 5, 5, 3, 3, 4, 4], [0, 2, 5, 4, 0, 2, 3, 4]],
+    "roles": {
+      "pad": [{"instrument": "choir", "centre": 62, "gain": 0.5}, {"instrument": "pad", "centre": 52, "gain": 0.5}, {"instrument": "glass-pad", "centre": 74, "gain": 0.35}],
+      "warm": [{"instrument": "violas", "centre": 60, "gain": 0.6}, {"instrument": "cellos", "centre": 50, "gain": 0.7}, {"instrument": "horns", "centre": 55, "gain": 0.35}],
+      "low": [{"instrument": "basses", "centre": 36, "gain": 0.7}, {"instrument": "organ", "centre": 38, "gain": 0.35}],
+      "drone": [{"instrument": "didgeridoo", "centre": 36, "gain": 0.12}, {"instrument": "organ", "centre": 33, "gain": 0.22}],
+      "solo": [{"instrument": "horns", "centre": 62, "gain": 0.6}],
+      "solo2": [{"instrument": "flute", "centre": 74, "gain": 0.5}, {"instrument": "recorder", "centre": 62, "gain": 0.3}],
+      "lead": [{"instrument": "violins", "centre": 72, "gain": 0.6}, {"instrument": "horns", "centre": 60, "gain": 0.6}],
+      "hero": [{"instrument": "trumpets", "centre": 69, "gain": 0.5}, {"instrument": "horns", "centre": 62, "gain": 0.7}, {"instrument": "choir", "centre": 69, "gain": 0.45}],
+      "stab": [{"instrument": "trombones-short", "centre": 50, "gain": 0.6}, {"instrument": "horns-short", "centre": 57, "gain": 0.6}],
+      "riff": [{"instrument": "cellos-short", "centre": 50, "gain": 0.6}],
+      "high": [{"instrument": "violins-short", "centre": 69, "gain": 0.5}],
+      "synth": [{"instrument": "pulse", "centre": 57, "gain": 0.3}],
+      "growl": [{"instrument": "growl", "centre": 36, "gain": 0.6}],
+      "shimmer": [{"instrument": "chimes", "centre": 84, "gain": 0.3}, {"instrument": "harp", "centre": 72, "gain": 0.35}, {"instrument": "bowed-vibes", "centre": 74, "gain": 0.25}],
+      "tremble": [{"instrument": "violins-tremolo", "centre": 76, "gain": 0.4}]
+    },
+    "riffs": {"low": "0...0...0...0...", "mid": "0.1.2.1.0.1.2.1.", "high": "0.2.1.2.3.2.1.2.", "stab": "X.......x......."},
+    "grooves": {
+      "calm": {"gong": ["o...............", "................", "................", "................"]},
+      "march": {"taiko": ["x.......o......."], "timpani": ["x...............", "........o......."]},
+      "battle": {"taiko": ["X..x..x.X..x..x."], "bass-drum": ["X.......x......."], "snare": ["....x.......x..."]},
+      "siege": {"taiko": ["X.......X...x.x."], "bass-drum": ["X.......X......."], "gong": ["x...............", "................"]},
+      "heart": {"bass-drum": ["X.x............."]}
+    }
+  },
+  {
+    "id": "terran",
+    "bpm": 104,
+    "root": 50,
+    "light": [0, 2, 4, 5, 7, 9, 11],
+    "dark": [0, 2, 3, 5, 7, 8, 10],
+    "phrases": [
+      {"melody": [[0, 1.5], [1, 0.5], [4, 2], [3, 1], [2, 1], [1, 2], [0, 1.5], [2, 0.5], [5, 2], [4, 3], [null, 1], [7, 1.5], [6, 0.5], [4, 2], [5, 1], [4, 1], [2, 2], [3, 1.5], [2, 0.5], [1, 1], [2, 1], [0, 4]], "chords": [0, 4, 5, 0, 3, 5, 4, 0]},
+      {"melody": [[4, 1], [4, 0.5], [5, 0.5], [6, 2], [7, 3], [6, 1], [5, 1], [5, 0.5], [6, 0.5], [7, 2], [8, 4], [9, 1.5], [8, 0.5], [7, 2], [6, 1], [5, 1], [4, 2], [3, 1], [4, 1], [5, 1], [6, 1], [7, 4]], "chords": [2, 5, 3, 4, 5, 3, 4, 0]}
+    ],
+    "battle": [[0, 0, 5, 5, 2, 2, 6, 6], [0, 5, 3, 4, 0, 5, 2, 6], [3, 3, 0, 0, 5, 5, 4, 4]],
+    "roles": {
+      "pad": [{"instrument": "violas", "centre": 62, "gain": 0.65}, {"instrument": "cellos", "centre": 52, "gain": 0.7}, {"instrument": "horns", "centre": 57, "gain": 0.45}],
+      "warm": [{"instrument": "violins", "centre": 69, "gain": 0.5}, {"instrument": "violas", "centre": 62, "gain": 0.6}, {"instrument": "cellos", "centre": 52, "gain": 0.7}, {"instrument": "clarinet", "centre": 64, "gain": 0.35}],
+      "low": [{"instrument": "basses", "centre": 38, "gain": 0.9}, {"instrument": "tuba", "centre": 38, "gain": 0.35}],
+      "drone": [{"instrument": "basses", "centre": 38, "gain": 0.6}, {"instrument": "pad", "centre": 50, "gain": 0.4}],
+      "solo": [{"instrument": "horns", "centre": 62, "gain": 0.75}],
+      "solo2": [{"instrument": "oboe", "centre": 74, "gain": 0.6}],
+      "lead": [{"instrument": "violins", "centre": 74, "gain": 0.75}, {"instrument": "horns", "centre": 62, "gain": 0.65}],
+      "hero": [{"instrument": "trumpets", "centre": 74, "gain": 0.7}, {"instrument": "horns", "centre": 62, "gain": 0.8}, {"instrument": "trombones", "centre": 52, "gain": 0.5}],
+      "stab": [{"instrument": "trombones-short", "centre": 52, "gain": 0.8}, {"instrument": "trumpets-short", "centre": 69, "gain": 0.55}, {"instrument": "horns-short", "centre": 60, "gain": 0.7}],
+      "riff": [{"instrument": "cellos-short", "centre": 50, "gain": 0.85}, {"instrument": "basses-short", "centre": 38, "gain": 0.7}],
+      "high": [{"instrument": "violins-short", "centre": 69, "gain": 0.7}],
+      "synth": [{"instrument": "pulse", "centre": 62, "gain": 0.42}],
+      "growl": [{"instrument": "growl", "centre": 38, "gain": 0.7}],
+      "shimmer": [{"instrument": "harp", "centre": 74, "gain": 0.4}, {"instrument": "glock", "centre": 93, "gain": 0.18}],
+      "tremble": [{"instrument": "violins-tremolo", "centre": 74, "gain": 0.5}, {"instrument": "violas", "centre": 62, "gain": 0.4}]
+    },
+    "riffs": {"low": "0.00.00.0.00.00.", "mid": "0.1.2.1.0.1.2.1.", "high": "0012001200120121", "stab": "X..x..x.....x..."},
+    "grooves": {
+      "calm": {"field-drum": ["................", "............o.oo"]},
+      "march": {"field-drum": ["x..oo.x.o..oo.oo", "x..oo.x.x.x.oooo"], "bass-drum": ["x.......o......."]},
+      "battle": {"taiko": ["X..x..X..x..X.x."], "bass-drum": ["X.....x.X......."], "snare": ["....X..o....X.oo", "....X..o..o.Xoxo"], "low-tom": ["..o...o...o...xx"], "cymbal": ["x...............", "................", "................", "................"]},
+      "siege": {"taiko": ["X...x...X...x.xx"], "bass-drum": ["X.......X......."], "timpani": ["X.......X......."], "snare": ["........X......."], "cymbal": ["X...............", "................"]},
+      "heart": {"bass-drum": ["X.x.....X.x....."], "timpani": ["x..............."]}
+    }
+  },
+  {
+    "id": "veyr",
+    "bpm": 92,
+    "root": 48,
+    "light": [0, 2, 3, 5, 7, 8, 11],
+    "dark": [0, 2, 3, 5, 7, 8, 11],
+    "phrases": [
+      {"melody": [[0, 1], [0, 0.5], [0, 0.5], [2, 2], [1, 1], [0, 1], [-1, 2], [0, 1], [0, 0.5], [0, 0.5], [4, 2], [5, 2], [4, 2], [4, 1], [4, 0.5], [4, 0.5], [7, 2], [6, 1], [5, 1], [4, 2], [3, 1], [2, 1], [1, 1], [-1, 1], [0, 4]], "chords": [0, 4, 0, 5, 0, 4, 3, 0]},
+      {"melody": [[4, 3], [5, 1], [4, 2], [2, 2], [3, 3], [4, 1], [3, 2], [1, 2], [2, 1.5], [3, 0.5], [4, 2], [5, 1.5], [6, 0.5], [7, 2], [6, 2], [4, 1], [5, 1], [4, 4]], "chords": [0, 0, 3, 1, 5, 3, 4, 4]}
+    ],
+    "battle": [[0, 0, 0, 0, 5, 5, 4, 4], [0, 0, 3, 3, 5, 5, 4, 4], [0, 5, 3, 4, 0, 5, 1, 4]],
+    "roles": {
+      "pad": [{"instrument": "trombones", "centre": 52, "gain": 0.5}, {"instrument": "cellos", "centre": 50, "gain": 0.7}, {"instrument": "organ", "centre": 48, "gain": 0.35}],
+      "warm": [{"instrument": "cellos", "centre": 50, "gain": 0.7}, {"instrument": "violas", "centre": 60, "gain": 0.5}, {"instrument": "choir", "centre": 57, "gain": 0.4}],
+      "low": [{"instrument": "basses", "centre": 36, "gain": 0.9}, {"instrument": "tuba", "centre": 36, "gain": 0.6}],
+      "drone": [{"instrument": "organ", "centre": 36, "gain": 0.4}, {"instrument": "growl", "centre": 31, "gain": 0.3}],
+      "solo": [{"instrument": "trombones", "centre": 52, "gain": 0.75}],
+      "solo2": [{"instrument": "bassoon", "centre": 48, "gain": 0.7}],
+      "lead": [{"instrument": "trombones", "centre": 52, "gain": 0.8}, {"instrument": "tuba", "centre": 40, "gain": 0.6}],
+      "hero": [{"instrument": "horns", "centre": 60, "gain": 0.9}, {"instrument": "trombones", "centre": 48, "gain": 0.8}, {"instrument": "trumpets", "centre": 72, "gain": 0.55}, {"instrument": "organ", "centre": 60, "gain": 0.35}],
+      "stab": [{"instrument": "trombones-short", "centre": 48, "gain": 0.95}, {"instrument": "horns-short", "centre": 55, "gain": 0.8}],
+      "riff": [{"instrument": "cellos-short", "centre": 48, "gain": 0.9}, {"instrument": "basses-short", "centre": 36, "gain": 0.85}],
+      "high": [{"instrument": "violins-short", "centre": 67, "gain": 0.55}],
+      "synth": [{"instrument": "stab", "centre": 55, "gain": 0.35}],
+      "growl": [{"instrument": "growl", "centre": 36, "gain": 0.85}],
+      "shimmer": [{"instrument": "bells", "centre": 68, "gain": 0.4}, {"instrument": "harp", "centre": 55, "gain": 0.3}],
+      "tremble": [{"instrument": "violins-tremolo", "centre": 72, "gain": 0.5}, {"instrument": "choir", "centre": 60, "gain": 0.45}]
+    },
+    "riffs": {"low": "0..00..00..0000.", "mid": "0..10..10..10.2.", "high": "0..00..00..00.1.", "stab": "X.....x.X......."},
+    "grooves": {
+      "calm": {"taiko": ["o...............", "................"], "bells": ["................", "................", "................", "........o......."]},
+      "march": {"taiko": ["X.......x.x....."], "timpani": ["x...x...x...x..."], "anvil": ["................", "............x..."]},
+      "battle": {"taiko": ["X..xx..xX..xx.xx"], "bass-drum": ["X.......X.....x."], "timpani": ["X..x....X..x...."], "anvil": ["....x.......x..."], "low-tom": ["xoxoxoxoxoxoxxxx"]},
+      "siege": {"taiko": ["X.....x.X.....xx"], "bass-drum": ["X.......X......."], "timpani": ["X...X...X...X..."], "gong": ["X...............", "................", "................", "................"], "anvil": ["........X......."]},
+      "heart": {"bass-drum": ["X..x............"], "timpani": ["x...x...x...x..."]}
+    }
+  },
+  {
+    "id": "sylari",
+    "bpm": 78,
+    "root": 52,
+    "light": [0, 2, 4, 6, 7, 9, 11],
+    "dark": [0, 2, 3, 5, 7, 9, 10],
+    "phrases": [
+      {"melody": [[4, 3], [6, 1], [8, 2], [7, 2], [5, 3], [3, 1], [4, 4], [2, 3], [4, 1], [7, 2], [10, 2], [9, 1.5], [8, 0.5], [6, 2], [4, 4]], "chords": [0, 1, 5, 0, 2, 1, 4, 0]},
+      {"melody": [[null, 1], [7, 2], [6, 1], [4, 4], [null, 1], [8, 2], [6, 1], [5, 4], [null, 1], [9, 1], [8, 1], [7, 1], [6, 2], [3, 2], [4, 3], [2, 1], [1, 4]], "chords": [0, 2, 1, 3, 5, 6, 0, 1]}
+    ],
+    "battle": [[0, 0, 3, 3, 5, 5, 1, 1], [0, 6, 3, 1, 0, 6, 5, 4]],
+    "roles": {
+      "pad": [{"instrument": "glass-pad", "centre": 64, "gain": 0.5}, {"instrument": "choir", "centre": 62, "gain": 0.5}, {"instrument": "bowed-vibes", "centre": 76, "gain": 0.3}],
+      "warm": [{"instrument": "glass-pad", "centre": 62, "gain": 0.5}, {"instrument": "choir", "centre": 60, "gain": 0.45}, {"instrument": "glasses", "centre": 78, "gain": 0.2}],
+      "low": [{"instrument": "cellos", "centre": 45, "gain": 0.7}, {"instrument": "pad", "centre": 42, "gain": 0.4}],
+      "drone": [{"instrument": "glass-pad", "centre": 52, "gain": 0.45}, {"instrument": "didgeridoo", "centre": 36, "gain": 0.08}],
+      "solo": [{"instrument": "recorder", "centre": 64, "gain": 0.7}],
+      "solo2": [{"instrument": "flute", "centre": 76, "gain": 0.6}],
+      "lead": [{"instrument": "flute", "centre": 76, "gain": 0.6}, {"instrument": "choir", "centre": 64, "gain": 0.5}],
+      "hero": [{"instrument": "violins", "centre": 76, "gain": 0.65}, {"instrument": "choir", "centre": 69, "gain": 0.7}, {"instrument": "recorder", "centre": 64, "gain": 0.4}],
+      "stab": [{"instrument": "stab", "centre": 57, "gain": 0.35}, {"instrument": "zither", "centre": 64, "gain": 0.6}],
+      "riff": [{"instrument": "zither", "centre": 57, "gain": 0.75}],
+      "high": [{"instrument": "chimes", "centre": 76, "gain": 0.4}],
+      "synth": [{"instrument": "pulse", "centre": 64, "gain": 0.38}],
+      "growl": [{"instrument": "growl", "centre": 40, "gain": 0.45}],
+      "shimmer": [{"instrument": "zither", "centre": 76, "gain": 0.4}, {"instrument": "chimes", "centre": 88, "gain": 0.3}, {"instrument": "harp", "centre": 76, "gain": 0.35}, {"instrument": "glasses", "centre": 80, "gain": 0.18}],
+      "tremble": [{"instrument": "violins-tremolo", "centre": 78, "gain": 0.4}, {"instrument": "glasses", "centre": 75, "gain": 0.3}]
+    },
+    "riffs": {"low": "0..0..0..0..0.0.", "mid": "0.2.1.3.2.1.3.2.", "high": "3..2..1..3..2.1.", "stab": "x.....x....x...."},
+    "grooves": {
+      "calm": {"shaker": ["................", "........o..o...."]},
+      "march": {"frame-drum": ["x..o..x..o..x.o."], "shaker": ["o.o.o.o.o.o.o.o."], "log-drum": ["......o..o....o."]},
+      "battle": {"frame-drum": ["X..x..X..x..X.x."], "darbuka": ["x.oxo.xox.oxo.xo"], "log-drum": ["..x..x..x..x..x."], "shaker": ["oxoxoxoxoxoxoxox"], "taiko": ["X...............", "X.........x....."]},
+      "siege": {"taiko": ["X.....X.....X..."], "frame-drum": ["X..X..X..X..X.X."], "gong": ["x...............", "................"], "darbuka": ["..ox..ox..ox..xx"]},
+      "heart": {"frame-drum": ["X.x.......X.x..."], "bass-drum": ["x..............."]}
+    }
+  },
+  {
+    "id": "kharad",
+    "bpm": 112,
+    "root": 43,
+    "light": [0, 1, 4, 5, 7, 8, 10],
+    "dark": [0, 1, 3, 5, 7, 8, 10],
+    "phrases": [
+      {"melody": [[0, 0.5], [0, 0.5], [2, 0.5], [1, 1], [0, 0.5], [-1, 1], [0, 1.5], [2, 0.5], [3, 1], [2, 1], [4, 0.5], [4, 0.5], [5, 0.5], [4, 1], [3, 0.5], [2, 1], [3, 3], [null, 1], [4, 0.5], [4, 0.5], [7, 0.5], [6, 1], [5, 0.5], [4, 1], [5, 1.5], [4, 0.5], [3, 1], [2, 1], [1, 0.5], [2, 0.5], [3, 0.5], [2, 1], [1, 0.5], [-1, 1], [0, 4]], "chords": [0, 0, 3, 3, 0, 3, 1, 0]},
+      {"melody": [[7, 1.5], [6, 0.5], [4, 2], [5, 1.5], [4, 0.5], [2, 2], [3, 1], [2, 1], [1, 1], [2, 1], [4, 4], [7, 1.5], [8, 0.5], [7, 2], [6, 1.5], [5, 0.5], [4, 2], [3, 1], [4, 0.5], [3, 0.5], [2, 1], [1, 1], [0, 4]], "chords": [0, 3, 1, 4, 0, 6, 1, 0]}
+    ],
+    "battle": [[0, 0, 0, 0, 1, 1, 0, 0], [0, 0, 3, 3, 1, 1, 0, 0], [0, 1, 0, 6, 0, 1, 3, 1]],
+    "roles": {
+      "pad": [{"instrument": "pad", "centre": 52, "gain": 0.55}, {"instrument": "violas", "centre": 58, "gain": 0.4}, {"instrument": "bassoon", "centre": 45, "gain": 0.4}],
+      "warm": [{"instrument": "pad", "centre": 50, "gain": 0.5}, {"instrument": "clarinet", "centre": 60, "gain": 0.45}],
+      "low": [{"instrument": "growl", "centre": 36, "gain": 0.45}, {"instrument": "basses", "centre": 36, "gain": 0.6}],
+      "drone": [{"instrument": "didgeridoo", "centre": 36, "gain": 0.28}],
+      "solo": [{"instrument": "strumstick", "centre": 62, "gain": 0.8}],
+      "solo2": [{"instrument": "clarinet", "centre": 62, "gain": 0.65}, {"instrument": "bassoon", "centre": 48, "gain": 0.4}],
+      "lead": [{"instrument": "strumstick", "centre": 62, "gain": 0.8}, {"instrument": "bassoon", "centre": 48, "gain": 0.55}, {"instrument": "clarinet", "centre": 67, "gain": 0.45}],
+      "hero": [{"instrument": "horns", "centre": 58, "gain": 0.8}, {"instrument": "trumpets", "centre": 67, "gain": 0.5}, {"instrument": "strumstick", "centre": 67, "gain": 0.7}],
+      "stab": [{"instrument": "stab", "centre": 50, "gain": 0.5}, {"instrument": "trombones-short", "centre": 46, "gain": 0.7}],
+      "riff": [{"instrument": "strumstick", "centre": 55, "gain": 0.6}, {"instrument": "basses-short", "centre": 36, "gain": 0.8}],
+      "high": [{"instrument": "zither", "centre": 67, "gain": 0.45}],
+      "synth": [{"instrument": "pulse", "centre": 50, "gain": 0.5}],
+      "growl": [{"instrument": "growl", "centre": 34, "gain": 0.9}],
+      "shimmer": [{"instrument": "zither", "centre": 72, "gain": 0.3}, {"instrument": "strumstick", "centre": 74, "gain": 0.25}],
+      "tremble": [{"instrument": "violins-tremolo", "centre": 70, "gain": 0.45}, {"instrument": "stab", "centre": 46, "gain": 0.2}]
+    },
+    "riffs": {"low": "0..0..0.0..0..0.", "mid": "0.00.10.0.00.2.1", "high": "3.2.3..2.3.2..1.", "stab": "X..X..X...x.x..."},
+    "grooves": {
+      "calm": {"log-drum": ["..o...o.........", "......o...o....."], "ratchet": ["................", "................", "................", "............o..."]},
+      "march": {"brake-drum": ["....x.......x..."], "log-drum": ["x..x..x...x.x..."], "frame-drum": ["x.......x..x...."]},
+      "battle": {"brake-drum": ["....X..x....X.x."], "low-tom": ["X..x..X...x.X..x"], "darbuka": ["x.xxo.xxo.xxo.xx"], "taiko": ["X.......X..X...."], "anvil": ["..x.......x....."], "ratchet": ["................", "................", "................", "........x......."]},
+      "siege": {"taiko": ["X..X....X..X..X."], "brake-drum": ["....X.......X..."], "anvil": ["X.......X......."], "low-tom": ["xxoxxoxoxxoxxoxX"]},
+      "heart": {"low-tom": ["X.x.......X.x..."], "anvil": ["................", "........x......."]}
+    }
+  }
 ]

@@ -1,3 +1,4 @@
+import { DEFAULT_VOLUMES } from '@/game/audio/Mixer';
 import { describe, expect, it } from 'vitest';
 import { campaigns, endings, missions, modules, ships, weapons } from '@/data/registry';
 import { MODULE_SLOTS } from '@/data/economy';
@@ -189,9 +190,17 @@ describe('saves', () => {
   });
   it('keeps preferences from the version before missions', () => {
     const now = parsePreferences(null);
-    const { music, cinematics, ...old } = now;
-    expect([music, cinematics]).toEqual([0.5, true]);
+    const { volumes, cinematics, ...old } = now;
+    expect([volumes, cinematics]).toEqual([DEFAULT_VOLUMES, true]);
     const kept = parsePreferences(JSON.stringify({ ...old, version: 2, sensitivity: 1.4 }));
-    expect(kept).toMatchObject({ version: 3, sensitivity: 1.4, music: 0.5, cinematics: true });
+    expect(kept).toMatchObject({ version: 4, sensitivity: 1.4, volumes: DEFAULT_VOLUMES, cinematics: true });
+  });
+  it('carries two old volumes over to eight', () => {
+    const { volumes: _, ...old } = parsePreferences(null);
+    const read = (volume: number, music: number) => parsePreferences(JSON.stringify({ ...old, version: 3, volume, music })).volumes;
+    expect(read(0.7, 0.5)).toEqual(DEFAULT_VOLUMES); // never touched: the new balance
+    expect(read(0.7, 0)).toEqual({ ...DEFAULT_VOLUMES, music: 0 });
+    expect(read(0.35, 0.5).engines).toBeCloseTo(DEFAULT_VOLUMES.engines / 2);
+    expect(Math.max(...Object.values(read(1, 1)))).toBeLessThanOrEqual(1);
   });
 });

@@ -2,6 +2,7 @@
   "id": "bazaar-roads",
   "name": "Bazaar roads",
   "environment": "rustline",
+  "ambience": "station",
   "lighting": "dust-light",
   "spawn": {
     "position": [

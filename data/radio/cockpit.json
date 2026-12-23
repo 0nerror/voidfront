@@ -1,0 +1,54 @@
+[
+  {
+    "id": "terran",
+    "lines": {
+      "missile": "Missile. Missile.",
+      "shields": "Shields down.",
+      "restored": "Shields restored.",
+      "hull": "Hull critical.",
+      "engine": "Engine fault.",
+      "boundary": "Leaving mission area.",
+      "collision": "Collision. Pull up.",
+      "rearmed": "Rearmed and ready."
+    }
+  },
+  {
+    "id": "veyr",
+    "lines": {
+      "missile": "Seeker inbound. Evade.",
+      "shields": "Your shield has failed.",
+      "restored": "Shield raised.",
+      "hull": "Hull failing.",
+      "engine": "Drive fault.",
+      "boundary": "You are leaving the field.",
+      "collision": "Collision. Turn away.",
+      "rearmed": "Magazines filled."
+    }
+  },
+  {
+    "id": "sylari",
+    "lines": {
+      "missile": "Something follows you.",
+      "shields": "The veil has fallen.",
+      "restored": "The veil has grown back.",
+      "hull": "The hull is dying.",
+      "engine": "The heart is stumbling.",
+      "boundary": "You are drifting too far.",
+      "collision": "Too close. Turn.",
+      "rearmed": "You are whole again."
+    }
+  },
+  {
+    "id": "kharad",
+    "lines": {
+      "missile": "Missile! Missile!",
+      "shields": "Shields are bust.",
+      "restored": "Shields are back. Mostly.",
+      "hull": "Hull is about gone.",
+      "engine": "Engine is not happy.",
+      "boundary": "Wrong way, pilot.",
+      "collision": "Wall! Wall!",
+      "rearmed": "Loaded up. You owe us."
+    }
+  }
+]

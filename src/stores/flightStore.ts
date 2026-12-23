@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import type { Line } from '@/game/audio/Comms';
 import type { FlightNotice, FlightPhase } from '@/game/flight/FlightGame';
 import type { EncounterResult } from '@/game/combat/events';
 import type { StageStats } from '@/game/world/SpaceStage';
@@ -12,8 +13,10 @@ export interface FightReport extends EncounterResult {
 
 interface FlightState {
   phase: FlightPhase;
-  /** Radio traffic still to be shown, oldest first. */
-  comms: Array<{ id: number; who: string; text: string }>;
+  /** What is being said on the radio at this moment. */
+  line: Line | null;
+  /** Which line of a briefing or debrief is being read aloud. */
+  reading: string | null;
   notice: FlightNotice | null;
   result: FightReport | null;
   progress: number;
@@ -25,7 +28,8 @@ interface FlightState {
 /** What the engine tells the interface. Per-frame values bypass this; see FlightGame.onFrame. */
 export const useFlight = create<FlightState>(() => ({
   phase: 'loading',
-  comms: [],
+  line: null,
+  reading: null,
   notice: null,
   result: null,
   progress: 0,
@@ -33,11 +37,3 @@ export const useFlight = create<FlightState>(() => ({
   error: null,
   stats: null,
 }));
-
-/** More than this many waiting and the oldest is dropped: old news is no use in a fight. */
-const BACKLOG = 5;
-let spoken = 0;
-
-export function hear(who: string, text: string): void {
-  useFlight.setState((s) => ({ comms: [...s.comms, { id: ++spoken, who, text }].slice(-BACKLOG) }));
-}

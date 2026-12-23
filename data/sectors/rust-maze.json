@@ -2,6 +2,7 @@
   "id": "rust-maze",
   "name": "The Rust Maze",
   "environment": "rustline",
+  "ambience": "derelict",
   "lighting": "dust-light",
   "spawn": {
     "position": [
