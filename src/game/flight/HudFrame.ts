@@ -10,7 +10,7 @@ export interface HudMark {
   angle: number;
 }
 
-export type ContactKind = 'hostile' | 'target' | 'missile' | 'gate';
+export type ContactKind = 'hostile' | 'target' | 'missile' | 'gate' | 'friend';
 
 /** A blip on the scope: the centre is dead ahead, the rim directly behind. Each -1..1. */
 export interface HudContact {
@@ -19,8 +19,10 @@ export interface HudContact {
   kind: ContactKind;
 }
 
-export const MAX_CONTACTS = 12;
-export const MAX_BRACKETS = 6;
+export const MAX_CONTACTS = 28;
+export const MAX_BRACKETS = 8;
+export const MAX_FRIENDS = 8;
+export const MAX_GOALS = 6;
 
 /** Everything the HUD shows, rewritten in place every frame so the HUD never allocates. */
 export interface HudFrame {
@@ -37,6 +39,8 @@ export interface HudFrame {
   drift: HudMark;
   gate: HudMark;
   gateDistance: number;
+  /** The gate mark is a place to go rather than a gate. */
+  waypoint: boolean;
   stick: { x: number; y: number; shown: boolean };
   course: { shown: boolean; state: CourseState; elapsed: number; next: number; total: number; delta: number | null };
   target: { shown: boolean; mark: HudMark; distance: number; shield: number; hull: number; name: string; /** 0..1 */ lock: number };
@@ -45,6 +49,14 @@ export interface HudFrame {
   /** Hostiles other than the target. Only the first `brackets` are live. */
   others: HudMark[];
   brackets: number;
+  /** Allies and things of interest, with names. Only the first `allies` are live. */
+  friends: Array<{ mark: HudMark; name: string }>;
+  allies: number;
+  /** The mission's list. Only the first `goals` are live. */
+  objectives: Array<{ text: string; detail: string; state: 'active' | 'done' | 'failed'; optional: boolean }>;
+  goals: number;
+  mission: boolean;
+  disrupted: boolean;
   /** Only the first `blips` are live. */
   contacts: HudContact[];
   blips: number;
@@ -61,12 +73,15 @@ const mark = (): HudMark => ({ x: 0.5, y: 0.5, onScreen: true, angle: 0 });
 
 export const createHudFrame = (): HudFrame => ({
   speed: 0, throttle: 0, boost: 1, boosting: false, gliding: false, shield: 1, hull: 1, alive: true, outOfBounds: false,
-  nose: mark(), drift: mark(), gate: mark(), gateDistance: 0,
+  nose: mark(), drift: mark(), gate: mark(), gateDistance: 0, waypoint: false,
   stick: { x: 0, y: 0, shown: false },
   course: { shown: false, state: 'waiting', elapsed: 0, next: 0, total: 0, delta: null },
   target: { shown: false, mark: mark(), distance: 0, shield: 0, hull: 0, name: '', lock: 0 },
   lead: { shown: false, mark: mark(), hot: false },
   others: Array.from({ length: MAX_BRACKETS }, mark), brackets: 0,
+  friends: Array.from({ length: MAX_FRIENDS }, () => ({ mark: mark(), name: '' })), allies: 0,
+  objectives: Array.from({ length: MAX_GOALS }, () => ({ text: '', detail: '', state: 'active' as const, optional: false })), goals: 0,
+  mission: false, disrupted: false,
   contacts: Array.from({ length: MAX_CONTACTS }, () => ({ x: 0, y: 0, kind: 'hostile' as ContactKind })), blips: 0,
   missiles: { incoming: 0, nearest: 0 },
   arms: { energy: 1, name: '', ammo: 0, seeking: false, decoys: 0 },

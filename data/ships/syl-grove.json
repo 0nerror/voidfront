@@ -1,0 +1,347 @@
+{
+  "id": "syl-grove",
+  "name": "The Quiet Grove",
+  "faction": "sylari",
+  "class": "carrier",
+  "role": "Worldship tender",
+  "lengthMeters": 524,
+  "description": "A forest with a harbour. Most of its crew are trees.",
+  "model": {
+    "kind": "kit",
+    "style": "sylari",
+    "shape": {
+      "kind": "capital",
+      "length": 540,
+      "beam": 66,
+      "height": 48,
+      "waist": 0.5,
+      "nose": 0.12,
+      "bridge": {
+        "z": -60,
+        "width": 54,
+        "height": 26,
+        "length": 120
+      },
+      "wings": [
+        {
+          "at": [
+            46,
+            6,
+            -40
+          ],
+          "span": 130,
+          "chord": 150,
+          "tip": 0.06,
+          "sweep": 190,
+          "rise": 56,
+          "thick": 13
+        },
+        {
+          "at": [
+            44,
+            -8,
+            50
+          ],
+          "span": 92,
+          "chord": 110,
+          "tip": 0.08,
+          "sweep": 130,
+          "rise": -46,
+          "thick": 10
+        }
+      ],
+      "pods": [
+        {
+          "at": [
+            70,
+            -8,
+            60
+          ],
+          "length": 150,
+          "radius": 19
+        }
+      ],
+      "engines": [
+        {
+          "at": [
+            24,
+            0,
+            240
+          ],
+          "radius": 16
+        },
+        {
+          "at": [
+            0,
+            -16,
+            242
+          ],
+          "radius": 11
+        }
+      ],
+      "hangar": {
+        "at": [
+          54,
+          -4,
+          10
+        ],
+        "size": [
+          16,
+          22,
+          70
+        ]
+      },
+      "turrets": [
+        {
+          "id": "pd-0",
+          "z": -160,
+          "angle": 60,
+          "size": 2.2
+        },
+        {
+          "id": "pd-1",
+          "z": -160,
+          "angle": -60,
+          "size": 2.2
+        },
+        {
+          "id": "pd-2",
+          "z": -160,
+          "angle": 140,
+          "size": 2.2
+        },
+        {
+          "id": "pd-3",
+          "z": -160,
+          "angle": -140,
+          "size": 2.2
+        },
+        {
+          "id": "pd-4",
+          "z": -60,
+          "angle": 60,
+          "size": 2.2
+        },
+        {
+          "id": "pd-5",
+          "z": -60,
+          "angle": -60,
+          "size": 2.2
+        },
+        {
+          "id": "pd-6",
+          "z": -60,
+          "angle": 140,
+          "size": 2.2
+        },
+        {
+          "id": "pd-7",
+          "z": -60,
+          "angle": -140,
+          "size": 2.2
+        },
+        {
+          "id": "pd-8",
+          "z": 40,
+          "angle": 60,
+          "size": 2.2
+        },
+        {
+          "id": "pd-9",
+          "z": 40,
+          "angle": -60,
+          "size": 2.2
+        },
+        {
+          "id": "pd-10",
+          "z": 40,
+          "angle": 140,
+          "size": 2.2
+        },
+        {
+          "id": "pd-11",
+          "z": 40,
+          "angle": -140,
+          "size": 2.2
+        },
+        {
+          "id": "pd-12",
+          "z": 140,
+          "angle": 60,
+          "size": 2.2
+        },
+        {
+          "id": "pd-13",
+          "z": 140,
+          "angle": -60,
+          "size": 2.2
+        },
+        {
+          "id": "pd-14",
+          "z": 140,
+          "angle": 140,
+          "size": 2.2
+        },
+        {
+          "id": "pd-15",
+          "z": 140,
+          "angle": -140,
+          "size": 2.2
+        },
+        {
+          "id": "gun-0",
+          "z": -150,
+          "angle": 20,
+          "size": 4
+        },
+        {
+          "id": "gun-1",
+          "z": -150,
+          "angle": -20,
+          "size": 4
+        },
+        {
+          "id": "gun-2",
+          "z": -100,
+          "angle": 20,
+          "size": 4
+        },
+        {
+          "id": "gun-3",
+          "z": -100,
+          "angle": -20,
+          "size": 4
+        }
+      ]
+    }
+  },
+  "render": {
+    "inkClass": "capital",
+    "panelScale": 10.8,
+    "panelLine": 0.18
+  },
+  "engine": {
+    "plumeLength": 108.0,
+    "plumeRadius": 15.2
+  },
+  "flight": {
+    "mass": 944784,
+    "maxSpeed": 30,
+    "mainThrust": 3306744,
+    "retroThrust": 2810732,
+    "lateralThrust": 4464104,
+    "rotationalInertia": [
+      22939184865,
+      35749379010,
+      13108105637
+    ],
+    "torque": [
+      616561028,
+      1222930964,
+      480437164
+    ],
+    "turnRateDeg": [
+      2.2,
+      2.8,
+      3
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 1.25,
+      "thrust": 1.5,
+      "turn": 0.8,
+      "seconds": 20,
+      "rechargeSeconds": 60,
+      "rechargeDelay": 5
+    }
+  },
+  "durability": {
+    "hull": 7000,
+    "shield": 8000,
+    "shieldRecharge": 70,
+    "shieldDelay": 10
+  },
+  "collision": {
+    "kind": "mesh"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      130,
+      621
+    ],
+    "chaseLook": [
+      0,
+      27,
+      -432
+    ],
+    "chaseFov": 50,
+    "cockpitFov": 70
+  },
+  "capital": {
+    "subsystems": [
+      {
+        "kind": "shields",
+        "name": "Shield generator",
+        "at": [
+          0,
+          43.2,
+          10.8
+        ],
+        "radius": 86.4,
+        "hull": 1400
+      },
+      {
+        "kind": "engines",
+        "name": "Engines",
+        "at": [
+          0,
+          0,
+          227
+        ],
+        "radius": 108.0,
+        "hull": 900
+      },
+      {
+        "kind": "command",
+        "name": "Bridge",
+        "at": [
+          0,
+          56.2,
+          -60
+        ],
+        "radius": 70.2,
+        "hull": 800
+      },
+      {
+        "kind": "hangar",
+        "name": "Hangar",
+        "at": [
+          54,
+          -4,
+          10
+        ],
+        "radius": 70.2,
+        "hull": 800
+      }
+    ],
+    "turrets": [
+      {
+        "weapon": "point-defence",
+        "prefix": "pd",
+        "hull": 70,
+        "turnRateDeg": 120,
+        "prefers": "fighter"
+      },
+      {
+        "weapon": "turret-laser",
+        "prefix": "gun",
+        "hull": 380,
+        "turnRateDeg": 45,
+        "prefers": "capital"
+      }
+    ]
+  },
+  "signature": 2.4,
+  "radar": 7000
+}

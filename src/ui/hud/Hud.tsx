@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'react';
 import type { FlightGame } from '@/game/flight/FlightGame';
-import { MAX_BRACKETS, type ContactKind, type HudFrame, type HudMark } from '@/game/flight/HudFrame';
+import { MAX_BRACKETS, MAX_FRIENDS, MAX_GOALS, type ContactKind, type HudFrame, type HudMark } from '@/game/flight/HudFrame';
 import { formatDelta, formatTime } from '@/ui/format';
 
 /** Nearer than this the ring itself is easier to see than a marker over it. */
 const CLOSE_GATE = 160;
 
-const SCOPE_COLORS: Record<ContactKind, string> = { hostile: '#ff7a5c', target: '#ff3d2a', missile: '#ffe14a', gate: '#ffb020' };
+const SCOPE_COLORS: Record<ContactKind, string> = { hostile: '#ff7a5c', target: '#ff3d2a', missile: '#ffe14a', gate: '#ffb020', friend: '#5fd0ff' };
 
 /**
  * Flight instruments. React mounts this once; after that `paint` writes to the elements
@@ -48,6 +48,15 @@ export function Hud({ game }: { game: FlightGame }) {
           <path d="M0 -13L6 -3L0 -6L-6 -3Z" className="arrow fill" />
         </Mark>
       ))}
+      {Array.from({ length: MAX_FRIENDS }, (_, i) => (
+        <Mark key={i} name={`friend-${i}`} className="mark-friend">
+          <path d="M-8 5L0 -4L8 5" className="box" />
+          <path d="M0 -10L5 -2L0 -5L-5 -2Z" className="arrow fill" />
+        </Mark>
+      ))}
+      {Array.from({ length: MAX_FRIENDS }, (_, i) => (
+        <span key={i} className="friend-name" data-hud={`friend-name-${i}`} />
+      ))}
       <Mark name="target">
         <path d="M-20 -10V-20H-10M10 -20H20V-10M20 10V20H10M-10 20H-20V10" className="box" />
         <circle r="28" className="lock" pathLength="1" />
@@ -73,6 +82,14 @@ export function Hud({ game }: { game: FlightGame }) {
         <span data-hud="gates" />
         <i data-hud="delta" />
       </div>
+      <ul className="objectives" data-hud="objectives">
+        {Array.from({ length: MAX_GOALS }, (_, i) => (
+          <li key={i} data-hud={`goal-${i}`}>
+            <span data-hud={`goal-text-${i}`} />
+            <b data-hud={`goal-detail-${i}`} />
+          </li>
+        ))}
+      </ul>
       <p className="alert" data-hud="alert" />
 
       <div className="gauge gauge-speed">
@@ -116,6 +133,8 @@ function Meter({ name, label }: { name: string; label: string }) {
   );
 }
 
+const metres = (m: number): string => (m >= 1995 ? `${(m / 1000).toFixed(1)} km` : `${Math.round(m / 10) * 10} m`);
+
 function createPainter(root: HTMLElement): (hud: HudFrame) => void {
   const find = (name: string) => root.querySelector<HTMLElement>(`[data-hud="${name}"]`)!;
   const mark = (name: string) => root.querySelector<SVGElement>(`[data-mark="${name}"]`)!;
@@ -125,7 +144,9 @@ function createPainter(root: HTMLElement): (hud: HudFrame) => void {
     nose: mark('nose'), drift: mark('drift'), stick: mark('stick'), gate: mark('gate'),
     target: mark('target'), lead: mark('lead'), hit: mark('hit'), others: Array.from({ length: MAX_BRACKETS }, (_, i) => mark(`other-${i}`)),
     tag: find('target-tag'), targetName: find('target-name'), targetDistance: find('target-distance'), targetShield: find('target-shield'), targetHull: find('target-hull'),
-    energy: find('energy'), missile: find('missile'), lock: find('lock'), flares: find('flares'), wound: find('wound'),
+    energy: find('energy'), missile: find('missile'), lock: find('lock'), flares: find('flares'), wound: find('wound'), clock: root.querySelector<HTMLElement>('.clock')!, objectives: find('objectives'),
+    friends: Array.from({ length: MAX_FRIENDS }, (_, i) => ({ mark: mark(`friend-${i}`), name: find(`friend-name-${i}`) })),
+    goals: Array.from({ length: MAX_GOALS }, (_, i) => ({ row: find(`goal-${i}`), text: find(`goal-text-${i}`), detail: find(`goal-detail-${i}`) })),
   };
   const scope = createScope(root.querySelector('canvas')!);
   /** Flashes that decay on their own. The game counts events; the HUD only notices the count move. */
@@ -163,7 +184,7 @@ function createPainter(root: HTMLElement): (hud: HudFrame) => void {
     flash.kills = hud.kills;
     flash.wounds = hud.wounds;
 
-    const marked = course.shown && hud.alive && (!hud.gate.onScreen || hud.gateDistance > CLOSE_GATE);
+    const marked = (course.shown || hud.waypoint) && hud.alive && (!hud.gate.onScreen || hud.gateDistance > CLOSE_GATE);
     text(el.speed, String(Math.round(hud.speed)));
     fill(el.throttle, hud.throttle);
     fill(el.boost, hud.boost);
@@ -175,7 +196,7 @@ function createPainter(root: HTMLElement): (hud: HudFrame) => void {
     move(el.drift, hud.drift, hud.alive && hud.drift.onScreen && hud.speed > 12);
     point(el.gate, hud.gate, marked);
     move(el.distance, hud.gate, marked);
-    text(el.distance, `${Math.round(hud.gateDistance / 10) * 10} m`);
+    text(el.distance, metres(hud.gateDistance));
     const reach = Math.min(root.clientWidth, root.clientHeight) * 0.2;
     el.stick.style.transform = `translate(${(root.clientWidth / 2 + hud.stick.x * reach).toFixed(1)}px, ${(root.clientHeight / 2 - hud.stick.y * reach).toFixed(1)}px)`;
     el.stick.style.opacity = hud.stick.shown && hud.alive ? '1' : '0';
@@ -188,12 +209,28 @@ function createPainter(root: HTMLElement): (hud: HudFrame) => void {
     move(el.tag, target.mark, aiming);
     el.tag.classList.toggle('off', !target.mark.onScreen);
     text(el.targetName, target.name);
-    text(el.targetDistance, `${Math.round(target.distance / 10) * 10} m`);
+    text(el.targetDistance, metres(target.distance));
     fill(el.targetShield, target.shield);
     fill(el.targetHull, target.hull);
     move(el.lead, hud.lead.mark, aiming && hud.lead.shown && hud.lead.mark.onScreen);
     el.lead.classList.toggle('hot', hud.lead.hot);
     el.others.forEach((node, i) => point(node, hud.others[i]!, hud.alive && i < hud.brackets));
+    el.friends.forEach(({ mark: node, name }, i) => {
+      const f = hud.friends[i]!;
+      const shown = hud.alive && i < hud.allies;
+      point(node, f.mark, shown);
+      move(name, f.mark, shown && f.mark.onScreen);
+      text(name, f.name);
+    });
+    el.goals.forEach(({ row, text: label, detail }, i) => {
+      const o = hud.objectives[i]!;
+      const shown = i < hud.goals;
+      row.hidden = !shown;
+      if (!shown) return;
+      row.className = `${o.state}${o.optional ? ' optional' : ''}`;
+      text(label, o.text);
+      text(detail, o.detail);
+    });
     move(el.hit, hud.nose);
     el.hit.style.opacity = String(flash.hit);
     el.hit.classList.toggle('kill', flash.killed);
@@ -205,6 +242,7 @@ function createPainter(root: HTMLElement): (hud: HudFrame) => void {
     text(el.lock, !arms.seeking ? '' : arms.ammo === 0 ? 'Empty' : target.lock >= 1 ? 'Locked' : target.lock > 0 ? 'Locking' : 'No lock');
     text(el.flares, `Flares ${arms.decoys}`);
 
+    el.clock.hidden = hud.mission;
     if (fight.shown) {
       text(el.time, formatTime(fight.time));
       text(el.gates, fight.wave === 0 ? 'Contacts inbound' : `Wave ${fight.wave} of ${fight.waves}, ${fight.left === 0 ? 'clear' : `${fight.left} left`}`);
@@ -219,9 +257,9 @@ function createPainter(root: HTMLElement): (hud: HudFrame) => void {
     const missile = hud.missiles.incoming > 0 && hud.alive;
     text(
       el.alert,
-      missile ? `Missile, ${Math.round(hud.missiles.nearest / 10) * 10} m` : hud.outOfBounds ? 'Leaving the sector. Turn back.' : hud.gliding ? 'Gliding' : '',
+      missile ? `Missile, ${Math.round(hud.missiles.nearest / 10) * 10} m` : hud.outOfBounds ? 'Leaving the sector. Turn back.' : hud.disrupted ? 'Systems down' : hud.gliding ? 'Gliding' : '',
     );
-    el.alert.classList.toggle('danger', missile || hud.outOfBounds);
+    el.alert.classList.toggle('danger', missile || hud.outOfBounds || hud.disrupted);
   };
 }
 
@@ -252,7 +290,7 @@ function createScope(canvas: HTMLCanvasElement): (hud: HudFrame) => void {
       const { x, y, kind } = hud.contacts[i]!;
       const px = c + x * (r - 10);
       const py = c - y * (r - 10);
-      const size = kind === 'target' ? 11 : kind === 'missile' ? 7 : 8;
+      const size = kind === 'target' ? 11 : kind === 'missile' ? 7 : kind === 'friend' ? 6 : 8;
       g.fillStyle = SCOPE_COLORS[kind];
       g.strokeStyle = '#070512';
       g.lineWidth = 4;

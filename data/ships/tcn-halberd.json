@@ -24,9 +24,21 @@
     "mainThrust": 1520,
     "retroThrust": 1330,
     "lateralThrust": 2100,
-    "rotationalInertia": [385, 600, 220],
-    "torque": [2500, 2700, 3300],
-    "turnRateDeg": [80, 52, 170],
+    "rotationalInertia": [
+      385,
+      600,
+      220
+    ],
+    "torque": [
+      2500,
+      2700,
+      3300
+    ],
+    "turnRateDeg": [
+      80,
+      52,
+      170
+    ],
     "cornerSpeed": 0.42,
     "boost": {
       "speed": 2.1,
@@ -47,34 +59,66 @@
     "kind": "spheres",
     "spheres": [
       {
-        "at": [0, 0, -6.4],
+        "at": [
+          0,
+          0,
+          -6.4
+        ],
         "radius": 1.1
       },
       {
-        "at": [0, 0.1, -2.6],
+        "at": [
+          0,
+          0.1,
+          -2.6
+        ],
         "radius": 1.6
       },
       {
-        "at": [0, 0.1, 2.2],
+        "at": [
+          0,
+          0.1,
+          2.2
+        ],
         "radius": 2.6
       },
       {
-        "at": [-6.2, -0.6, 1.6],
+        "at": [
+          -6.2,
+          -0.6,
+          1.6
+        ],
         "radius": 1.3
       },
       {
-        "at": [6.2, -0.6, 1.6],
+        "at": [
+          6.2,
+          -0.6,
+          1.6
+        ],
         "radius": 1.3
       },
       {
-        "at": [0, 0.6, 5],
+        "at": [
+          0,
+          0.6,
+          5
+        ],
         "radius": 2.2
       }
     ]
   },
   "camera": {
-    "chaseOffset": [0, 6, 25],
-    "chaseLook": [0, 4, -70],
+    "chaseOffset": [
+      0,
+      6,
+      25
+    ],
+    "chaseLook": [
+      0,
+      4,
+      -70
+    ],
     "chaseFov": 58,
     "cockpitFov": 70,
     "cockpit": "halberd-cockpit"
@@ -86,20 +130,39 @@
     "primary": [
       {
         "weapon": "pulse-laser",
-        "hardpoints": ["chin-l", "boom-r", "chin-r", "boom-l"]
+        "hardpoints": [
+          "chin-l",
+          "boom-r",
+          "chin-r",
+          "boom-l"
+        ]
       }
     ],
     "secondary": [
       {
         "weapon": "seeker",
         "ammo": 6,
-        "hardpoints": ["pylon-l0", "pylon-r0"]
+        "hardpoints": [
+          "pylon-l0",
+          "pylon-r0"
+        ]
       },
       {
         "weapon": "rocket",
         "ammo": 14,
-        "hardpoints": ["pylon-l1", "pylon-r1"]
+        "hardpoints": [
+          "pylon-l1",
+          "pylon-r1"
+        ]
       }
     ]
-  }
+  },
+  "market": {
+    "price": 7000,
+    "rank": 0
+  },
+  "description": "The ship that held the line at Cassander. Forgiving, flexible, and easy to rebuild from parts of other Halberds.",
+  "signature": 1,
+  "power": 10,
+  "radar": 3200
 }

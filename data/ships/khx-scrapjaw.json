@@ -1,0 +1,304 @@
+{
+  "id": "khx-scrapjaw",
+  "name": "Scrapjaw",
+  "faction": "kharad",
+  "class": "frigate",
+  "role": "Raider frigate",
+  "lengthMeters": 222,
+  "description": "The jaw is off a Dominion cruiser. The Dominion would like it back.",
+  "model": {
+    "kind": "kit",
+    "style": "kharad",
+    "shape": {
+      "kind": "capital",
+      "length": 228,
+      "beam": 30,
+      "height": 22,
+      "waist": 0.5,
+      "nose": 0.55,
+      "seed": 7,
+      "bridge": {
+        "z": 66,
+        "width": 20,
+        "height": 18,
+        "length": 30
+      },
+      "wings": [
+        {
+          "at": [
+            24,
+            6,
+            30
+          ],
+          "span": 44,
+          "chord": 26,
+          "tip": 1,
+          "sweep": 10,
+          "rise": 8,
+          "thick": 4
+        }
+      ],
+      "pods": [
+        {
+          "at": [
+            38,
+            -8,
+            10
+          ],
+          "length": 90,
+          "radius": 9
+        },
+        {
+          "at": [
+            -34,
+            12,
+            -10
+          ],
+          "length": 60,
+          "radius": 8,
+          "single": true
+        }
+      ],
+      "engines": [
+        {
+          "at": [
+            14,
+            0,
+            101
+          ],
+          "radius": 8
+        },
+        {
+          "at": [
+            0,
+            11,
+            101
+          ],
+          "radius": 5
+        }
+      ],
+      "hangar": {
+        "at": [
+          24,
+          -6,
+          -24
+        ],
+        "size": [
+          10,
+          12,
+          34
+        ]
+      },
+      "turrets": [
+        {
+          "id": "pd-0",
+          "z": -70,
+          "angle": 60,
+          "size": 1.4
+        },
+        {
+          "id": "pd-1",
+          "z": -70,
+          "angle": -80,
+          "size": 1.4
+        },
+        {
+          "id": "pd-2",
+          "z": -70,
+          "angle": 170,
+          "size": 1.4
+        },
+        {
+          "id": "pd-3",
+          "z": -10,
+          "angle": 60,
+          "size": 1.4
+        },
+        {
+          "id": "pd-4",
+          "z": -10,
+          "angle": -80,
+          "size": 1.4
+        },
+        {
+          "id": "pd-5",
+          "z": -10,
+          "angle": 170,
+          "size": 1.4
+        },
+        {
+          "id": "pd-6",
+          "z": 60,
+          "angle": 60,
+          "size": 1.4
+        },
+        {
+          "id": "pd-7",
+          "z": 60,
+          "angle": -80,
+          "size": 1.4
+        },
+        {
+          "id": "pd-8",
+          "z": 60,
+          "angle": 170,
+          "size": 1.4
+        },
+        {
+          "id": "gun-0",
+          "z": -84,
+          "angle": 0,
+          "size": 2.4
+        },
+        {
+          "id": "gun-1",
+          "z": -84,
+          "angle": 180,
+          "size": 2.4
+        },
+        {
+          "id": "gun-2",
+          "z": -60,
+          "angle": 0,
+          "size": 2.4
+        },
+        {
+          "id": "gun-3",
+          "z": -60,
+          "angle": 180,
+          "size": 2.4
+        },
+        {
+          "id": "gun-4",
+          "z": -5,
+          "angle": 0,
+          "size": 2.4
+        },
+        {
+          "id": "gun-5",
+          "z": -5,
+          "angle": 180,
+          "size": 2.4
+        }
+      ]
+    }
+  },
+  "render": {
+    "inkClass": "capital",
+    "panelScale": 4.6,
+    "panelLine": 0.076
+  },
+  "engine": {
+    "plumeLength": 45.6,
+    "plumeRadius": 7.6
+  },
+  "flight": {
+    "mass": 71114,
+    "maxSpeed": 46,
+    "mainThrust": 568912,
+    "retroThrust": 483575,
+    "lateralThrust": 768031,
+    "rotationalInertia": [
+      307810006,
+      479703905,
+      175891432
+    ],
+    "torque": [
+      22563652,
+      41024822,
+      15042435
+    ],
+    "turnRateDeg": [
+      6,
+      7,
+      7
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 1.25,
+      "thrust": 1.5,
+      "turn": 0.8,
+      "seconds": 20,
+      "rechargeSeconds": 60,
+      "rechargeDelay": 5
+    }
+  },
+  "durability": {
+    "hull": 3400,
+    "shield": 900,
+    "shieldRecharge": 22,
+    "shieldDelay": 10
+  },
+  "collision": {
+    "kind": "mesh"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      55,
+      262
+    ],
+    "chaseLook": [
+      0,
+      11,
+      -182
+    ],
+    "chaseFov": 50,
+    "cockpitFov": 70
+  },
+  "capital": {
+    "subsystems": [
+      {
+        "kind": "shields",
+        "name": "Shield generator",
+        "at": [
+          0,
+          19.8,
+          4.56
+        ],
+        "radius": 36.5,
+        "hull": 380
+      },
+      {
+        "kind": "engines",
+        "name": "Engines",
+        "at": [
+          0,
+          0,
+          95.76
+        ],
+        "radius": 45.6,
+        "hull": 620
+      },
+      {
+        "kind": "command",
+        "name": "Bridge",
+        "at": [
+          0,
+          28.8,
+          66
+        ],
+        "radius": 29.6,
+        "hull": 360
+      }
+    ],
+    "turrets": [
+      {
+        "weapon": "point-defence",
+        "prefix": "pd",
+        "hull": 70,
+        "turnRateDeg": 120,
+        "prefers": "fighter"
+      },
+      {
+        "weapon": "turret-plasma",
+        "prefix": "gun",
+        "hull": 240,
+        "turnRateDeg": 45,
+        "prefers": "capital"
+      }
+    ]
+  },
+  "signature": 1.0,
+  "radar": 5200
+}

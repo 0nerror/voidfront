@@ -1,6 +1,7 @@
 {
   "id": "hard",
   "name": "Hard",
+  "description": "Enemies work together, dodge and use flares. Losses are heavier.",
   "order": 3,
   "reaction": 0.42,
   "aimErrorDeg": 1.6,

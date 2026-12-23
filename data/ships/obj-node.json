@@ -1,0 +1,99 @@
+{
+  "id": "obj-node",
+  "name": "Gate node",
+  "faction": "ancient",
+  "class": "object",
+  "role": "Builder node",
+  "lengthMeters": 120,
+  "description": "A knuckle of the Gate, still turning.",
+  "model": {
+    "kind": "kit",
+    "style": "ancient",
+    "shape": {
+      "kind": "object",
+      "form": "node",
+      "size": 170,
+      "seed": 1
+    }
+  },
+  "render": {
+    "inkClass": "capital",
+    "panelScale": 3.4,
+    "panelLine": 0.057
+  },
+  "engine": {
+    "plumeLength": 1,
+    "plumeRadius": 0.5
+  },
+  "flight": {
+    "mass": 19652,
+    "maxSpeed": 30,
+    "mainThrust": 78608,
+    "retroThrust": 66817,
+    "lateralThrust": 106121,
+    "rotationalInertia": [
+      47289261,
+      73697550,
+      27022435
+    ],
+    "torque": [
+      307380198,
+      331638975,
+      405336525
+    ],
+    "turnRateDeg": [
+      20,
+      20,
+      20
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 2.1,
+      "thrust": 2.6,
+      "turn": 0.55,
+      "seconds": 4.5,
+      "rechargeSeconds": 8,
+      "rechargeDelay": 0.8
+    }
+  },
+  "durability": {
+    "hull": 5000,
+    "shield": 3000,
+    "shieldRecharge": 30.0,
+    "shieldDelay": 10
+  },
+  "collision": {
+    "kind": "mesh"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      68,
+      272
+    ],
+    "chaseLook": [
+      0,
+      0,
+      -170
+    ],
+    "chaseFov": 50,
+    "cockpitFov": 70
+  },
+  "signature": 1,
+  "capital": {
+    "subsystems": [
+      {
+        "kind": "command",
+        "name": "Heart",
+        "at": [
+          0,
+          0,
+          0
+        ],
+        "radius": 60,
+        "hull": 900
+      }
+    ],
+    "turrets": []
+  }
+}

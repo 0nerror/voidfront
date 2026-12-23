@@ -1,0 +1,83 @@
+{
+  "id": "obj-wreck",
+  "name": "Freighter wreck",
+  "faction": "kharad",
+  "class": "object",
+  "role": "Wreck",
+  "lengthMeters": 110,
+  "description": "Somebody's bad day, going cold.",
+  "model": {
+    "kind": "kit",
+    "style": "kharad",
+    "shape": {
+      "kind": "object",
+      "form": "wreck",
+      "size": 110,
+      "seed": 5
+    }
+  },
+  "render": {
+    "inkClass": "capital",
+    "panelScale": 2.2,
+    "panelLine": 0.037
+  },
+  "engine": {
+    "plumeLength": 1,
+    "plumeRadius": 0.5
+  },
+  "flight": {
+    "mass": 5324,
+    "maxSpeed": 30,
+    "mainThrust": 21296,
+    "retroThrust": 18102,
+    "lateralThrust": 28750,
+    "rotationalInertia": [
+      5363908,
+      8359338,
+      3065090
+    ],
+    "torque": [
+      34865404,
+      37617020,
+      45976357
+    ],
+    "turnRateDeg": [
+      20,
+      20,
+      20
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 2.1,
+      "thrust": 2.6,
+      "turn": 0.55,
+      "seconds": 4.5,
+      "rechargeSeconds": 8,
+      "rechargeDelay": 0.8
+    }
+  },
+  "durability": {
+    "hull": 1500,
+    "shield": 1,
+    "shieldRecharge": 0.1,
+    "shieldDelay": 10
+  },
+  "collision": {
+    "kind": "mesh"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      44,
+      176
+    ],
+    "chaseLook": [
+      0,
+      0,
+      -110
+    ],
+    "chaseFov": 50,
+    "cockpitFov": 70
+  },
+  "signature": 1
+}

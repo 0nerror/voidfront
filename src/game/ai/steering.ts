@@ -1,4 +1,5 @@
 import { Quaternion, Vector3 } from 'three';
+import type { Craft } from '../combat/Craft';
 import { clamp } from '../core/math';
 import type { FlightControls, FlightModel } from '../physics/FlightModel';
 import type { CollisionBody, CollisionWorld } from '../physics/CollisionWorld';
@@ -31,6 +32,23 @@ const probe = new Vector3();
 const rel = new Vector3();
 const away = new Vector3();
 const bend = new Vector3();
+const centre = new Vector3();
+
+/** Add one obstacle's push to `bend`. Returns its urgency. */
+function skirt(flight: FlightModel, position: Vector3, radius: number, look: number): number {
+  rel.copy(position).sub(flight.position);
+  const along = rel.dot(probe);
+  if (along < -radius * 0.3) return 0;
+  away.copy(probe).multiplyScalar(clamp(along, 0, look)).sub(rel);
+  const miss = away.length();
+  const room = radius + 13;
+  if (miss > room) return 0;
+  const gap = Math.max(0, rel.length() - radius);
+  const urgency = clamp(1.15 - gap / look, 0, 1) * clamp((room - miss) / 16, 0.15, 1);
+  if (miss < 0.5) away.set(0.3, 1, 0.1).cross(probe); // dead centre: any side will do
+  bend.addScaledVector(away.normalize(), urgency);
+  return urgency;
+}
 
 /**
  * Bend `direction` (unit) around rocks in the ship's path. Returns 0..1 urgency; above about
@@ -44,20 +62,9 @@ export function avoidObstacles(flight: FlightModel, world: CollisionWorld, direc
   let worst = 0;
   bend.set(0, 0, 0);
   for (const body of nearby) {
-    const radius = body.shape.radius * body.scale;
-    rel.copy(body.position).sub(flight.position);
-    const along = rel.dot(probe);
-    if (along < -radius * 0.3) continue;
-    const t = clamp(along, 0, look);
-    away.copy(probe).multiplyScalar(t).sub(rel);
-    const miss = away.length();
-    const room = radius + 13;
-    if (miss > room) continue;
-    const gap = Math.max(0, rel.length() - radius);
-    const urgency = clamp(1.15 - gap / look, 0, 1) * clamp((room - miss) / 16, 0.15, 1);
-    if (miss < 0.5) away.set(0.3, 1, 0.1).cross(probe); // dead centre: any side will do
-    bend.addScaledVector(away.normalize(), urgency);
-    worst = Math.max(worst, urgency);
+    const ship = body.owner as Craft | undefined;
+    if (!ship) worst = Math.max(worst, skirt(flight, body.position, body.shape.radius * body.scale, look));
+    else if (ship.flight !== flight) for (const s of ship.spheres) worst = Math.max(worst, skirt(flight, ship.locate(s, centre), s.radius, look));
   }
   if (worst > 0) {
     if (bend.lengthSq() > 1) bend.normalize();

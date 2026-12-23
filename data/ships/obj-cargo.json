@@ -1,0 +1,83 @@
+{
+  "id": "obj-cargo",
+  "name": "Cargo canister",
+  "faction": "kharad",
+  "class": "object",
+  "role": "Cargo",
+  "lengthMeters": 9,
+  "description": "Sealed. Mostly.",
+  "model": {
+    "kind": "kit",
+    "style": "kharad",
+    "shape": {
+      "kind": "object",
+      "form": "crate",
+      "size": 9,
+      "seed": 1
+    }
+  },
+  "render": {
+    "inkClass": "fighter",
+    "panelScale": 0.6,
+    "panelLine": 0.016
+  },
+  "engine": {
+    "plumeLength": 1,
+    "plumeRadius": 0.5
+  },
+  "flight": {
+    "mass": 4,
+    "maxSpeed": 30,
+    "mainThrust": 16,
+    "retroThrust": 13.6,
+    "lateralThrust": 21.6,
+    "rotationalInertia": [
+      26.978,
+      42.043,
+      15.416
+    ],
+    "torque": [
+      175,
+      189,
+      231
+    ],
+    "turnRateDeg": [
+      20,
+      20,
+      20
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 2.1,
+      "thrust": 2.6,
+      "turn": 0.55,
+      "seconds": 4.5,
+      "rechargeSeconds": 8,
+      "rechargeDelay": 0.8
+    }
+  },
+  "durability": {
+    "hull": 80,
+    "shield": 1,
+    "shieldRecharge": 0.1,
+    "shieldDelay": 10
+  },
+  "collision": {
+    "kind": "auto"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      4,
+      14
+    ],
+    "chaseLook": [
+      0,
+      0,
+      -9
+    ],
+    "chaseFov": 50,
+    "cockpitFov": 70
+  },
+  "signature": 1
+}

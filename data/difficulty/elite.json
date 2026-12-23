@@ -1,6 +1,7 @@
 {
   "id": "elite",
   "name": "Elite",
+  "description": "Every enemy flies like an ace. One lost wingman in two does not come back.",
   "order": 5,
   "reaction": 0.24,
   "aimErrorDeg": 0.85,

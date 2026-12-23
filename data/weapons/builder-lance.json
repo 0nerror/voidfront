@@ -1,0 +1,23 @@
+{
+  "id": "builder-lance",
+  "name": "Builder lance",
+  "kind": "gun",
+  "sound": "particle",
+  "description": "",
+  "damage": 13,
+  "shieldFactor": 1,
+  "hullFactor": 1,
+  "speed": 900,
+  "range": 1000,
+  "shotsPerSecond": 6,
+  "energy": 3,
+  "spreadDeg": 0.1,
+  "gimbalDeg": 5,
+  "size": 3,
+  "rank": 0,
+  "bolt": {
+    "color": "#8affea",
+    "radius": 0.4,
+    "length": 34
+  }
+}

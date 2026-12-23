@@ -1,0 +1,191 @@
+{
+  "id": "syl-reed",
+  "name": "Reed",
+  "faction": "sylari",
+  "class": "corvette",
+  "role": "Escort",
+  "lengthMeters": 109,
+  "description": "Bends, and does not break. The Collective sends Reeds to stand between.",
+  "model": {
+    "kind": "kit",
+    "style": "sylari",
+    "shape": {
+      "kind": "capital",
+      "length": 112,
+      "beam": 10,
+      "height": 8,
+      "waist": 0.45,
+      "nose": 0.1,
+      "bridge": {
+        "z": -14,
+        "width": 9,
+        "height": 5,
+        "length": 24
+      },
+      "wings": [
+        {
+          "at": [
+            7,
+            1,
+            -6
+          ],
+          "span": 24,
+          "chord": 30,
+          "tip": 0.1,
+          "sweep": 34,
+          "rise": 9,
+          "thick": 2.4
+        }
+      ],
+      "engines": [
+        {
+          "at": [
+            4,
+            0,
+            50
+          ],
+          "radius": 3.2
+        }
+      ],
+      "turrets": [
+        {
+          "id": "pd-0",
+          "z": -22,
+          "angle": 50,
+          "size": 1.0
+        },
+        {
+          "id": "pd-1",
+          "z": -22,
+          "angle": -50,
+          "size": 1.0
+        },
+        {
+          "id": "pd-2",
+          "z": 18,
+          "angle": 50,
+          "size": 1.0
+        },
+        {
+          "id": "pd-3",
+          "z": 18,
+          "angle": -50,
+          "size": 1.0
+        },
+        {
+          "id": "gun-0",
+          "z": -32,
+          "angle": 0,
+          "size": 1.6
+        }
+      ]
+    }
+  },
+  "render": {
+    "inkClass": "capital",
+    "panelScale": 3,
+    "panelLine": 0.07
+  },
+  "engine": {
+    "plumeLength": 22.4,
+    "plumeRadius": 3.0
+  },
+  "flight": {
+    "mass": 8430,
+    "maxSpeed": 84,
+    "mainThrust": 118020,
+    "retroThrust": 100317,
+    "lateralThrust": 159327,
+    "rotationalInertia": [
+      8804842,
+      13721831,
+      5031338
+    ],
+    "torque": [
+      1506000,
+      2347013,
+      983510
+    ],
+    "turnRateDeg": [
+      14,
+      14,
+      16
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 1.25,
+      "thrust": 1.5,
+      "turn": 0.8,
+      "seconds": 20,
+      "rechargeSeconds": 60,
+      "rechargeDelay": 5
+    }
+  },
+  "durability": {
+    "hull": 900,
+    "shield": 1100,
+    "shieldRecharge": 20,
+    "shieldDelay": 10
+  },
+  "collision": {
+    "kind": "mesh"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      27,
+      129
+    ],
+    "chaseLook": [
+      0,
+      6,
+      -90
+    ],
+    "chaseFov": 50,
+    "cockpitFov": 70
+  },
+  "capital": {
+    "subsystems": [
+      {
+        "kind": "shields",
+        "name": "Shield generator",
+        "at": [
+          0,
+          7.2,
+          2.24
+        ],
+        "radius": 17.9,
+        "hull": 340
+      },
+      {
+        "kind": "engines",
+        "name": "Engines",
+        "at": [
+          0,
+          0,
+          47.04
+        ],
+        "radius": 22.4,
+        "hull": 260
+      }
+    ],
+    "turrets": [
+      {
+        "weapon": "point-defence",
+        "prefix": "pd",
+        "hull": 70,
+        "turnRateDeg": 120,
+        "prefers": "fighter"
+      },
+      {
+        "weapon": "turret-laser",
+        "prefix": "gun",
+        "hull": 130,
+        "turnRateDeg": 70,
+        "prefers": "capital"
+      }
+    ]
+  },
+  "signature": 1.4,
+  "radar": 4200
+}

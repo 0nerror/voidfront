@@ -1,5 +1,5 @@
 import { Vector3 } from 'three';
-import type { Craft } from './Craft';
+import type { Craft, Part } from './Craft';
 
 const rel = new Vector3();
 const relV = new Vector3();
@@ -7,10 +7,12 @@ const nose = new Vector3();
 
 /**
  * Where to aim so a shot fired now meets the target, allowing for both ships' motion.
- * Shots inherit the shooter's velocity, so only relative velocity matters.
+ * Shots inherit the shooter's velocity, so only relative velocity matters. `from` is the
+ * muzzle, for guns far from the middle of a large ship.
  */
-export function leadPoint(shooter: Craft, target: Craft, shotSpeed: number, out: Vector3): Vector3 {
-  rel.copy(target.flight.position).sub(shooter.flight.position);
+export function leadPoint(shooter: Craft, target: Craft, shotSpeed: number, out: Vector3, from: Vector3 = shooter.flight.position): Vector3 {
+  sightPoint(shooter, target, out);
+  rel.copy(out).sub(from);
   relV.copy(target.flight.velocity).sub(shooter.flight.velocity);
   const a = relV.lengthSq() - shotSpeed * shotSpeed;
   const b = 2 * rel.dot(relV);
@@ -27,7 +29,18 @@ export function leadPoint(shooter: Craft, target: Craft, shotSpeed: number, out:
       if (!Number.isFinite(t)) t = 0;
     }
   }
-  return out.copy(target.flight.position).addScaledVector(relV, t);
+  return out.addScaledVector(relV, t);
+}
+
+/** What a ship is aiming at: the chosen part of its target, or the middle of it. */
+export function sightPoint(shooter: Craft, target: Craft, out: Vector3): Vector3 {
+  return target.locate(shooter.target === target ? shooter.targetPart : null, out);
+}
+
+/** The next working part of a large ship, then the ship as a whole. */
+export function nextPart(target: Craft, current: Part | null): Part | null {
+  const parts = target.parts.filter((p) => p.hull > 0 && p.kind !== 'turret');
+  return parts[(current ? parts.indexOf(current) : -1) + 1] ?? null;
 }
 
 /** Radians between a ship's nose and a world point. */

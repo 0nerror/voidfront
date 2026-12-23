@@ -1,0 +1,205 @@
+{
+  "id": "vdm-scutum",
+  "name": "VDS Scutum-class",
+  "faction": "veyr",
+  "class": "corvette",
+  "role": "Assault corvette",
+  "lengthMeters": 137,
+  "description": "A shield with engines. Dominion squadrons advance behind it and are shamed if they pass it.",
+  "model": {
+    "kind": "kit",
+    "style": "veyr",
+    "shape": {
+      "kind": "capital",
+      "length": 126,
+      "beam": 14,
+      "height": 9,
+      "waist": 0.55,
+      "nose": 0.3,
+      "bridge": {
+        "z": 26,
+        "width": 9,
+        "height": 10,
+        "length": 18
+      },
+      "wings": [
+        {
+          "at": [
+            11,
+            0,
+            -4
+          ],
+          "span": 17,
+          "chord": 34,
+          "tip": 0.35,
+          "sweep": 14,
+          "rise": -4,
+          "thick": 3.4
+        }
+      ],
+      "engines": [
+        {
+          "at": [
+            6,
+            0,
+            57
+          ],
+          "radius": 4
+        },
+        {
+          "at": [
+            0,
+            -3,
+            58
+          ],
+          "radius": 2.8
+        }
+      ],
+      "turrets": [
+        {
+          "id": "pd-0",
+          "z": -30,
+          "angle": 60,
+          "size": 1.1
+        },
+        {
+          "id": "pd-1",
+          "z": -30,
+          "angle": -60,
+          "size": 1.1
+        },
+        {
+          "id": "pd-2",
+          "z": 30,
+          "angle": 60,
+          "size": 1.1
+        },
+        {
+          "id": "pd-3",
+          "z": 30,
+          "angle": -60,
+          "size": 1.1
+        },
+        {
+          "id": "gun-0",
+          "z": -24,
+          "angle": 0,
+          "size": 1.8
+        },
+        {
+          "id": "gun-1",
+          "z": 8,
+          "angle": 0,
+          "size": 1.8
+        }
+      ]
+    }
+  },
+  "render": {
+    "inkClass": "capital",
+    "panelScale": 3,
+    "panelLine": 0.07
+  },
+  "engine": {
+    "plumeLength": 25.2,
+    "plumeRadius": 3.8
+  },
+  "flight": {
+    "mass": 12002,
+    "maxSpeed": 72,
+    "mainThrust": 168028,
+    "retroThrust": 142824,
+    "lateralThrust": 226838,
+    "rotationalInertia": [
+      15865459,
+      24725391,
+      9065977
+    ],
+    "torque": [
+      2713664,
+      4229087,
+      1772189
+    ],
+    "turnRateDeg": [
+      14,
+      14,
+      16
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 1.25,
+      "thrust": 1.5,
+      "turn": 0.8,
+      "seconds": 20,
+      "rechargeSeconds": 60,
+      "rechargeDelay": 5
+    }
+  },
+  "durability": {
+    "hull": 1500,
+    "shield": 600,
+    "shieldRecharge": 12,
+    "shieldDelay": 10
+  },
+  "collision": {
+    "kind": "mesh"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      30,
+      145
+    ],
+    "chaseLook": [
+      0,
+      6,
+      -101
+    ],
+    "chaseFov": 50,
+    "cockpitFov": 70
+  },
+  "capital": {
+    "subsystems": [
+      {
+        "kind": "shields",
+        "name": "Shield generator",
+        "at": [
+          0,
+          8.1,
+          2.52
+        ],
+        "radius": 20.2,
+        "hull": 300
+      },
+      {
+        "kind": "engines",
+        "name": "Engines",
+        "at": [
+          0,
+          0,
+          52.92
+        ],
+        "radius": 25.2,
+        "hull": 340
+      }
+    ],
+    "turrets": [
+      {
+        "weapon": "point-defence",
+        "prefix": "pd",
+        "hull": 70,
+        "turnRateDeg": 120,
+        "prefers": "fighter"
+      },
+      {
+        "weapon": "turret-plasma",
+        "prefix": "gun",
+        "hull": 170,
+        "turnRateDeg": 50,
+        "prefers": "capital"
+      }
+    ]
+  },
+  "signature": 1.4,
+  "radar": 4200
+}

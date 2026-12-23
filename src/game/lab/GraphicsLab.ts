@@ -63,7 +63,7 @@ export class GraphicsLab implements LoopClient, Disposable {
   ) {
     this.settings = { ...settings };
     this.shot = labShots.get(settings.shot);
-    this.stage = new SpaceStage(canvas, this.environment, options);
+    this.stage = new SpaceStage(canvas, options);
     this.loop = new GameLoop(this);
   }
 
@@ -71,8 +71,9 @@ export class GraphicsLab implements LoopClient, Disposable {
   async load(): Promise<void> {
     const { stage } = this;
     const { shared, world } = stage.pipeline;
-    const sky = await stage.load({ debris: 'veyr', missile: 'terran' }, (f, label) => this.hooks.onProgress(f * 0.5, label));
+    const sky = await stage.enter(this.environment, (f, label) => this.hooks.onProgress(f * 0.5, label));
     if (!sky) return;
+    stage.setLiveries(factions.get('veyr').livery, factions.get('terran').livery);
 
     this.hooks.onProgress(0.55, 'Laying down hulls');
     await breathe();

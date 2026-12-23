@@ -1,6 +1,7 @@
 {
   "id": "veteran",
   "name": "Veteran",
+  "description": "Sharp shooting and little mercy. Expect to lose people.",
   "order": 4,
   "reaction": 0.3,
   "aimErrorDeg": 1.25,

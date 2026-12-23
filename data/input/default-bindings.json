@@ -19,6 +19,12 @@
     "cycleSecondary": ["KeyZ", "Pad:b2"],
     "targetAhead": ["KeyT", "Pad:b4"],
     "targetNext": ["Tab", "Pad:b11"],
+    "targetPart": ["KeyY", "Pad:b14"],
+    "orderAttack": ["Digit1", "Pad:b15"],
+    "orderDefend": ["Digit2", "Pad:b10"],
+    "orderEngage": ["Digit3"],
+    "orderReport": ["Digit4"],
+    "orderWithdraw": ["Digit5"],
     "toggleView": ["KeyV", "Pad:b3"],
     "restart": ["Backspace", "Pad:b8"],
     "pause": ["Escape", "KeyP", "Pad:b9"]

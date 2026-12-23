@@ -1,0 +1,224 @@
+{
+  "id": "khx-bruiser",
+  "name": "Bruiser",
+  "faction": "kharad",
+  "class": "heavy-fighter",
+  "role": "Gun platform",
+  "lengthMeters": 17.2,
+  "description": "The gun came first. Then they found something that could carry it, and something to carry that.",
+  "model": {
+    "kind": "kit",
+    "style": "kharad",
+    "shape": {
+      "kind": "fighter",
+      "length": 17.2,
+      "beam": 2.0,
+      "height": 1.4,
+      "waist": 0.5,
+      "nose": 0.6,
+      "seed": 12,
+      "wings": [
+        {
+          "at": [
+            1.8,
+            0.2,
+            -1.0
+          ],
+          "span": 4.0,
+          "chord": 4.4,
+          "tip": 0.7,
+          "sweep": 0.4,
+          "rise": 0.6,
+          "thick": 0.6
+        }
+      ],
+      "fins": [
+        {
+          "at": [
+            2.2,
+            1.0,
+            4.0
+          ],
+          "height": 1.6,
+          "chord": 2.4,
+          "lean": 0.4,
+          "sweep": 0.8
+        }
+      ],
+      "engines": [
+        {
+          "at": [
+            1.5,
+            0,
+            7.6
+          ],
+          "radius": 0.85
+        }
+      ],
+      "guns": [
+        {
+          "at": [
+            2.3,
+            -0.8,
+            -5.4
+          ],
+          "length": 4.2,
+          "radius": 0.2
+        },
+        {
+          "at": [
+            4.4,
+            0.2,
+            -2.8
+          ],
+          "length": 3.0,
+          "radius": 0.13
+        }
+      ],
+      "rails": [
+        {
+          "at": [
+            3.8,
+            -0.5,
+            0.6
+          ],
+          "size": 1.3
+        }
+      ],
+      "pods": [
+        {
+          "at": [
+            3.0,
+            1.2,
+            0.8
+          ],
+          "length": 4.4,
+          "radius": 0.6
+        },
+        {
+          "at": [
+            -1.2,
+            -1.5,
+            0.4
+          ],
+          "length": 4.0,
+          "radius": 0.55,
+          "single": true
+        }
+      ],
+      "canopy": {
+        "z": -4.0,
+        "y": 1.0,
+        "length": 2.8,
+        "width": 0.85,
+        "height": 0.8
+      }
+    }
+  },
+  "render": {
+    "inkClass": "fighter",
+    "panelScale": 1.05,
+    "panelLine": 0.016
+  },
+  "engine": {
+    "plumeLength": 8.3,
+    "plumeRadius": 0.81
+  },
+  "flight": {
+    "mass": 40,
+    "maxSpeed": 138,
+    "mainThrust": 2480,
+    "retroThrust": 2108,
+    "lateralThrust": 3348,
+    "rotationalInertia": [
+      985,
+      1536,
+      563
+    ],
+    "torque": [
+      6405,
+      6910,
+      8446
+    ],
+    "turnRateDeg": [
+      66,
+      44,
+      130
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 2.1,
+      "thrust": 2.6,
+      "turn": 0.55,
+      "seconds": 4.5,
+      "rechargeSeconds": 8,
+      "rechargeDelay": 0.8
+    }
+  },
+  "durability": {
+    "hull": 220,
+    "shield": 80,
+    "shieldRecharge": 11,
+    "shieldDelay": 4
+  },
+  "collision": {
+    "kind": "auto"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      6.6,
+      27.6
+    ],
+    "chaseLook": [
+      0,
+      4,
+      -70
+    ],
+    "chaseFov": 58,
+    "cockpitFov": 70,
+    "cockpit": "halberd-cockpit"
+  },
+  "weapons": {
+    "capacitor": 135,
+    "recharge": 21,
+    "decoys": 6,
+    "primary": [
+      {
+        "weapon": "plasma-cannon",
+        "size": 3,
+        "hardpoints": [
+          "gun-0l",
+          "gun-0r"
+        ]
+      },
+      {
+        "weapon": "scrap-cannon",
+        "size": 2,
+        "hardpoints": [
+          "gun-1l",
+          "gun-1r"
+        ]
+      }
+    ],
+    "secondary": [
+      {
+        "weapon": "rocket",
+        "size": 2,
+        "ammo": 28,
+        "hardpoints": [
+          "rail-0l",
+          "rail-0r"
+        ]
+      }
+    ]
+  },
+  "signature": 1.1,
+  "radar": 3200,
+  "power": 13,
+  "deflect": 0.1,
+  "market": {
+    "price": 17000,
+    "rank": 3
+  }
+}

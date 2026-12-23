@@ -1,5 +1,6 @@
-import type { SoundDef } from '@/data/schemas';
+import type { SoundDef, ThemeDef } from '@/data/schemas';
 import type { Disposable } from '../core/Disposer';
+import { Music } from './Music';
 
 const MAX_VOICES = 40;
 /** Part of each layer played at full level before it decays. */
@@ -12,6 +13,7 @@ const HOLD = 0.2;
 export class Synth implements Disposable {
   private context: AudioContext | null = null;
   private master!: GainNode;
+  private limiter!: DynamicsCompressorNode;
   private noise!: AudioBuffer;
   private voices = 0;
   private volume = 0.7;
@@ -23,7 +25,7 @@ export class Synth implements Disposable {
     if (!this.context) {
       if (typeof AudioContext === 'undefined') return;
       const context = (this.context = new AudioContext());
-      const limiter = new DynamicsCompressorNode(context, { threshold: -14, knee: 10, ratio: 8, attack: 0.003, release: 0.2 });
+      const limiter = (this.limiter = new DynamicsCompressorNode(context, { threshold: -14, knee: 10, ratio: 8, attack: 0.003, release: 0.2 }));
       this.master = new GainNode(context, { gain: this.target });
       this.master.connect(limiter).connect(context.destination);
       this.noise = context.createBuffer(1, context.sampleRate, context.sampleRate);
@@ -39,21 +41,27 @@ export class Synth implements Disposable {
     this.applyVolume();
   }
 
+  /** Music that shares this context but not its pause. Null until audio is unlocked. */
+  score(theme: ThemeDef): Music | null {
+    return this.context ? new Music(this.context, this.limiter, this.noise, theme) : null;
+  }
+
   /** Fade everything out, for pausing. */
   set silent(on: boolean) {
     this.muted = on;
     this.applyVolume();
   }
 
-  /** `pan` -1..1, `gain` 0..1. */
-  play(sound: SoundDef, gain = 1, pan = 0, pitch = 1): void {
+  /** `pan` -1..1, `gain` 0..1. `menu` sounds are heard even while the game is paused. */
+  play(sound: SoundDef, gain = 1, pan = 0, pitch = 1, menu = false): void {
     const { context } = this;
-    if (!context || context.state !== 'running' || this.muted || this.volume === 0 || gain < 0.01 || this.voices >= MAX_VOICES) return;
+    if (!context || context.state !== 'running' || (this.muted && !menu) || this.volume === 0 || gain < 0.01 || this.voices >= MAX_VOICES) return;
     const now = context.currentTime;
     if (now - (this.lastPlayed.get(sound) ?? -1) < sound.spacing) return;
     this.lastPlayed.set(sound, now);
     const out = new StereoPannerNode(context, { pan });
-    out.connect(this.master);
+    if (menu) out.connect(new GainNode(context, { gain: this.volume ** 1.6 })).connect(this.limiter);
+    else out.connect(this.master);
     let pending = sound.layers.length;
     for (const layer of sound.layers) {
       const start = now + (layer.delay ?? 0);

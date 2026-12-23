@@ -12,7 +12,7 @@ import { PUFF_EXHAUST, PUFF_FIRE, type EffectsSystem } from './EffectsSystem';
 import { InstancePool } from './InstancePool';
 import { buildMissile } from './missileMesh';
 
-const MAX_STREAKS = 420;
+const MAX_STREAKS = 700;
 const MAX_MISSILES = 32;
 const TRAIL_SPACING = 1.5;
 const MISSILE_SCALE = 1.35;

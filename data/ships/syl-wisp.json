@@ -1,0 +1,184 @@
+{
+  "id": "syl-wisp",
+  "name": "Wisp",
+  "faction": "sylari",
+  "class": "light-interceptor",
+  "role": "Interceptor",
+  "lengthMeters": 12.2,
+  "description": "Grown for one pilot and named by them. It turns before you have decided to.",
+  "model": {
+    "kind": "kit",
+    "style": "sylari",
+    "shape": {
+      "kind": "fighter",
+      "length": 12.8,
+      "beam": 0.95,
+      "height": 0.72,
+      "waist": 0.42,
+      "nose": 0.08,
+      "wings": [
+        {
+          "at": [
+            0.7,
+            0,
+            -1.8
+          ],
+          "span": 4.8,
+          "chord": 2.8,
+          "tip": 0.1,
+          "sweep": 4.6,
+          "rise": 1.0,
+          "thick": 0.3
+        }
+      ],
+      "fins": [
+        {
+          "at": [
+            0.4,
+            0.4,
+            3.6
+          ],
+          "height": 1.5,
+          "chord": 1.6,
+          "lean": 0.5,
+          "sweep": 1.6
+        }
+      ],
+      "engines": [
+        {
+          "at": [
+            0.55,
+            0,
+            5.4
+          ],
+          "radius": 0.46
+        }
+      ],
+      "guns": [
+        {
+          "at": [
+            0.9,
+            -0.2,
+            -3.8
+          ],
+          "length": 2.2,
+          "radius": 0.1
+        }
+      ],
+      "rails": [
+        {
+          "at": [
+            2.6,
+            0.1,
+            0.6
+          ],
+          "size": 0.8
+        }
+      ],
+      "canopy": {
+        "z": -1.8,
+        "y": 0.45,
+        "length": 2.8,
+        "width": 0.5,
+        "height": 0.5
+      }
+    }
+  },
+  "render": {
+    "inkClass": "fighter",
+    "panelScale": 0.78,
+    "panelLine": 0.016
+  },
+  "engine": {
+    "plumeLength": 6.2,
+    "plumeRadius": 0.44
+  },
+  "flight": {
+    "mass": 11,
+    "maxSpeed": 188,
+    "mainThrust": 1012,
+    "retroThrust": 860,
+    "lateralThrust": 1366,
+    "rotationalInertia": [
+      150,
+      234,
+      85.75
+    ],
+    "torque": [
+      975,
+      1052,
+      1286
+    ],
+    "turnRateDeg": [
+      92,
+      60,
+      200
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 2.1,
+      "thrust": 2.6,
+      "turn": 0.55,
+      "seconds": 4.5,
+      "rechargeSeconds": 8,
+      "rechargeDelay": 0.8
+    }
+  },
+  "durability": {
+    "hull": 54,
+    "shield": 76,
+    "shieldRecharge": 11,
+    "shieldDelay": 4
+  },
+  "collision": {
+    "kind": "auto"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      4.9,
+      20.5
+    ],
+    "chaseLook": [
+      0,
+      4,
+      -70
+    ],
+    "chaseFov": 58,
+    "cockpitFov": 70,
+    "cockpit": "halberd-cockpit"
+  },
+  "weapons": {
+    "capacitor": 85,
+    "recharge": 16,
+    "decoys": 4,
+    "primary": [
+      {
+        "weapon": "thorn-caster",
+        "size": 1,
+        "hardpoints": [
+          "gun-0l",
+          "gun-0r"
+        ]
+      }
+    ],
+    "secondary": [
+      {
+        "weapon": "hornet",
+        "size": 1,
+        "ammo": 6,
+        "hardpoints": [
+          "rail-0l",
+          "rail-0r"
+        ]
+      }
+    ]
+  },
+  "signature": 0.85,
+  "radar": 3000,
+  "power": 8,
+  "market": {
+    "price": 6500,
+    "rank": 0
+  }
+}

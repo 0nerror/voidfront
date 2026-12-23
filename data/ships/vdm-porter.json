@@ -1,0 +1,151 @@
+{
+  "id": "vdm-porter",
+  "name": "Porter-class",
+  "faction": "veyr",
+  "class": "transport",
+  "role": "Dominion transport",
+  "lengthMeters": 104.5,
+  "description": "Everything aboard is counted twice.",
+  "model": {
+    "kind": "kit",
+    "style": "veyr",
+    "shape": {
+      "kind": "capital",
+      "length": 96,
+      "beam": 12,
+      "height": 9,
+      "waist": 0.55,
+      "nose": 0.4,
+      "bridge": {
+        "z": 22,
+        "width": 8,
+        "height": 8,
+        "length": 12
+      },
+      "pods": [
+        {
+          "at": [
+            13,
+            -1,
+            2
+          ],
+          "length": 52,
+          "radius": 5
+        }
+      ],
+      "engines": [
+        {
+          "at": [
+            5,
+            0,
+            43
+          ],
+          "radius": 3.4
+        }
+      ],
+      "turrets": [
+        {
+          "id": "pd-0",
+          "z": -18,
+          "angle": 0,
+          "size": 1.0
+        },
+        {
+          "id": "pd-1",
+          "z": 16,
+          "angle": 0,
+          "size": 1.0
+        }
+      ]
+    }
+  },
+  "render": {
+    "inkClass": "capital",
+    "panelScale": 3,
+    "panelLine": 0.07
+  },
+  "engine": {
+    "plumeLength": 19.2,
+    "plumeRadius": 3.2
+  },
+  "flight": {
+    "mass": 5308,
+    "maxSpeed": 52,
+    "mainThrust": 47772,
+    "retroThrust": 40606,
+    "lateralThrust": 64492,
+    "rotationalInertia": [
+      4073159,
+      6347780,
+      2327519
+    ],
+    "torque": [
+      447867,
+      775528,
+      255924
+    ],
+    "turnRateDeg": [
+      9,
+      10,
+      9
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 1.25,
+      "thrust": 1.5,
+      "turn": 0.8,
+      "seconds": 20,
+      "rechargeSeconds": 60,
+      "rechargeDelay": 5
+    }
+  },
+  "durability": {
+    "hull": 1050,
+    "shield": 300,
+    "shieldRecharge": 8,
+    "shieldDelay": 10
+  },
+  "collision": {
+    "kind": "mesh"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      23,
+      110
+    ],
+    "chaseLook": [
+      0,
+      5,
+      -77
+    ],
+    "chaseFov": 50,
+    "cockpitFov": 70
+  },
+  "capital": {
+    "subsystems": [
+      {
+        "kind": "engines",
+        "name": "Engines",
+        "at": [
+          0,
+          0,
+          40.32
+        ],
+        "radius": 19.2,
+        "hull": 280
+      }
+    ],
+    "turrets": [
+      {
+        "weapon": "point-defence",
+        "prefix": "pd",
+        "hull": 50,
+        "turnRateDeg": 100,
+        "prefers": "fighter"
+      }
+    ]
+  },
+  "signature": 1.2,
+  "radar": 3000
+}

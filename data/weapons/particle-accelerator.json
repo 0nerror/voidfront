@@ -1,0 +1,24 @@
+{
+  "id": "particle-accelerator",
+  "name": "Particle accelerator",
+  "kind": "gun",
+  "sound": "particle",
+  "description": "One hard stroke at a time, from further off than they expect.",
+  "damage": 58,
+  "shieldFactor": 1.1,
+  "hullFactor": 1.1,
+  "speed": 1200,
+  "range": 1600,
+  "shotsPerSecond": 1.6,
+  "energy": 19,
+  "spreadDeg": 0,
+  "gimbalDeg": 2,
+  "size": 3,
+  "rank": 3,
+  "bolt": {
+    "color": "#c58cff",
+    "radius": 0.34,
+    "length": 46
+  },
+  "price": 6500
+}

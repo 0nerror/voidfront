@@ -1,21 +1,13 @@
 import { useEffect, useState, type RefObject } from 'react';
 import { FlightGame, type FlightSettings } from '@/game/flight/FlightGame';
-import { useFlight } from '@/stores/flightStore';
+import { instantAction } from '@/game/career/sortie';
+import { useCareer } from '@/stores/careerStore';
+import { hear, useFlight } from '@/stores/flightStore';
+import { captureKit } from './capture';
 import { usePreferences, type Preferences } from '@/stores/preferences';
 
-declare global {
-  interface Window {
-    /** Present only with ?capture, for scripted stills and tests. */
-    __voidfront?: FlightGame;
-  }
-}
-
-/** Everything the title offers, in order. */
-export const SECTORS = ['ambush-belt', 'inner-approach'] as const;
-export const SHIP = 'tcn-halberd';
-
-const toSettings = ({ bindings, sensitivity, invertPitch, recentre, autoLevel, view, shake, supersample, volume, difficulty }: Preferences): FlightSettings => ({
-  bindings, sensitivity, invertPitch, recentre, autoLevel, view, shake, supersample, volume, difficulty,
+const toSettings = ({ bindings, sensitivity, invertPitch, recentre, autoLevel, view, shake, supersample, volume, music, cinematics }: Preferences): FlightSettings => ({
+  bindings, sensitivity, invertPitch, recentre, autoLevel, view, shake, supersample, volume, music, cinematics,
 });
 
 /** Creates the engine for a canvas, wires it to the stores, and tears it down again. */
@@ -27,20 +19,18 @@ export function useFlightGame(canvasRef: RefObject<HTMLCanvasElement | null>): F
     const params = new URLSearchParams(location.search);
     const capture = params.has('capture');
     const preferences = usePreferences.getState();
-    useFlight.setState({ progress: 0, progressLabel: 'Starting', error: null, notice: null, result: null, phase: 'title', stats: null });
+    useFlight.setState({ progress: 0, progressLabel: 'Starting', error: null, notice: null, result: null, comms: [], phase: 'loading', stats: null });
     const fail = (error: string) => useFlight.setState({ error });
     let engine: FlightGame;
     try {
       engine = new FlightGame(
         canvas,
-        SECTORS,
-        capture ? (params.get('sector') ?? SECTORS[0]) : preferences.prefs.sector,
-        SHIP,
+        instantAction((capture && params.get('sector')) || 'ambush-belt', 'normal'),
         toSettings(preferences.prefs),
-        preferences.prefs.best,
+        () => usePreferences.getState().prefs.best,
         {
           onProgress: (progress, progressLabel) => useFlight.setState({ progress, progressLabel }),
-          onPhase: (phase) => useFlight.setState({ phase }),
+          onPhase: (phase) => useFlight.setState(phase === 'loading' ? { phase, comms: [], notice: null } : { phase }),
           onView: (view) => preferences.set({ view }),
           onNotice: (notice) => useFlight.setState({ notice }),
           onBest: (sector, splits) => preferences.set({ best: { ...usePreferences.getState().prefs.best, [sector]: splits } }),
@@ -51,6 +41,11 @@ export function useFlightGame(canvasRef: RefObject<HTMLCanvasElement | null>): F
             if (record) preferences.set({ clears: { ...clears, [sector]: { ...clears[sector], [difficulty]: result.time } } });
             useFlight.setState({ result: { ...result, sector, difficulty, record } });
           },
+          onMission: (result) => {
+            void useCareer.getState().close(result);
+            useFlight.setState({ result: null, comms: [] });
+          },
+          onSay: hear,
           onStats: (stats) => useFlight.setState({ stats }),
         },
         capture ? { adaptive: false, nebulaSize: Number(params.get('nebula') ?? 768) } : {},
@@ -68,7 +63,7 @@ export function useFlightGame(canvasRef: RefObject<HTMLCanvasElement | null>): F
     engine.load().then(
       () => {
         if (!live) return;
-        if (capture) window.__voidfront = engine;
+        if (capture) Object.assign(window, { __voidfront: engine, __kit: captureKit });
         else engine.loop.start();
         setGame(engine);
       },

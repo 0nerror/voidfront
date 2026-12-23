@@ -7,7 +7,7 @@ import type { CollisionWorld } from '../physics/CollisionWorld';
 import type { Craft } from './Craft';
 import type { SimEvent } from './events';
 import type { Ordnance } from './Ordnance';
-import { angleOff, leadPoint } from './targeting';
+import { angleOff, leadPoint, sightPoint } from './targeting';
 
 interface Mount<W> {
   weapon: W;
@@ -21,7 +21,7 @@ export interface MissileMount extends Mount<MissileDef> {
 }
 
 const DEG = Math.PI / 180;
-const NO_WEAPONS: ArmamentDef = { capacitor: 1, recharge: 1, decoys: 0, primary: [], secondary: [] };
+const NO_WEAPONS: ArmamentDef = { capacitor: 1, recharge: 1, decoys: 0, tuning: { lockRange: 1, lockSpeed: 1, gimbal: 1, spread: 1 }, primary: [], secondary: [] };
 /** Guns with nothing to lead cross this far ahead. */
 const CONVERGENCE = 600;
 const DECOY_RELOAD = 0.8;
@@ -83,6 +83,24 @@ export class Arms {
     for (const m of this.missiles) m.ammo = m.capacity;
   }
 
+  /** Pick the rail best suited to a target. For pilots who do not press keys. */
+  choose(target: Craft): void {
+    const rank = (m: MissileMount) =>
+      m.ammo === 0 ? 9 : m.weapon.targets === (target.large ? 'capital' : 'fighter') ? 0 : m.weapon.targets !== 'any' ? 8 : m.weapon.guidance === 'seeking' ? 1 : 2;
+    let best = this.selected;
+    this.missiles.forEach((m, i) => {
+      if (rank(m) < rank(this.missiles[best]!)) best = i;
+    });
+    if (best !== this.selected) this.lock = 0;
+    this.selected = best;
+  }
+
+  /** Whether the selected missile could ever lock this ship. */
+  canLock(target: Craft): boolean {
+    const kind = this.missile?.weapon.targets ?? 'any';
+    return kind === 'any' || (kind === 'capital') === target.large;
+  }
+
   cycle(): void {
     if (this.missiles.length > 1) this.selected = (this.selected + 1) % this.missiles.length;
     this.lock = 0;
@@ -125,13 +143,14 @@ export class Arms {
   private updateLock(dt: number, craft: Craft, world: CollisionWorld): void {
     const mount = this.missile;
     const { target } = craft;
-    if (!mount || mount.weapon.guidance === 'none' || mount.ammo === 0 || !target?.alive) {
+    if (!mount || mount.weapon.guidance === 'none' || mount.ammo === 0 || !target?.alive || !this.canLock(target)) {
       this.lock = 0;
       return;
     }
     const { weapon } = mount;
     const { position } = craft.flight;
-    this.aim.copy(target.flight.position).sub(position);
+    sightPoint(craft, target, this.lead);
+    this.aim.copy(this.lead).sub(position);
     const distance = this.aim.length();
     // Rock between the two ships breaks a lock, so cover is worth using
     this.sight -= dt;
@@ -139,8 +158,8 @@ export class Arms {
       this.sight = 0.15;
       this.blocked = distance > 1 && world.raycast(position, this.aim.divideScalar(distance), distance) < distance;
     }
-    const seen = !this.blocked && distance < weapon.lockRange && angleOff(craft, target.flight.position) < weapon.lockConeDeg * DEG;
-    this.lock = clamp(this.lock + (seen ? dt / weapon.lockSeconds : -dt * 1.8), 0, 1);
+    const seen = !this.blocked && distance < weapon.lockRange * this.def.tuning.lockRange * Math.min(1, target.def.signature) && angleOff(craft, this.lead) < weapon.lockConeDeg * DEG;
+    this.lock = clamp(this.lock + (seen ? (dt / weapon.lockSeconds) * this.def.tuning.lockSpeed * (1 - target.cover) : -dt * 1.8), 0, 1);
   }
 
   private shoot(mount: Mount<GunDef>, craft: Craft, world: CollisionWorld, ordnance: Ordnance, events: SimEvent[]): void {
@@ -150,10 +169,10 @@ export class Arms {
     const nose = flight.getForward(this.aim);
     if (craft.target?.alive) {
       leadPoint(craft, craft.target, weapon.speed, this.lead);
-      if (angleOff(craft, this.lead) <= weapon.gimbalDeg * DEG) nose.copy(this.lead).sub(this.muzzle).normalize();
+      if (angleOff(craft, this.lead) <= weapon.gimbalDeg * this.def.tuning.gimbal * DEG) nose.copy(this.lead).sub(this.muzzle).normalize();
       else this.converge(nose, flight.position);
     } else this.converge(nose, flight.position);
-    const error = (weapon.spreadDeg + this.wobble) * DEG;
+    const error = (weapon.spreadDeg * this.def.tuning.spread + this.wobble) * DEG;
     if (error > 0) {
       this.axis.set(ordnance.rng.range(-1, 1), ordnance.rng.range(-1, 1), ordnance.rng.range(-1, 1)).cross(nose).normalize();
       nose.applyQuaternion(this.tilt.setFromAxisAngle(this.axis, error * Math.sqrt(ordnance.rng.next())));

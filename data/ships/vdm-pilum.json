@@ -1,0 +1,198 @@
+{
+  "id": "vdm-pilum",
+  "name": "VM-4 Pilum",
+  "faction": "veyr",
+  "class": "multirole-fighter",
+  "role": "Line fighter",
+  "lengthMeters": 15.0,
+  "description": "The Dominion does not ask its line pilots to be brilliant. It asks them to be there, together, on time.",
+  "model": {
+    "kind": "kit",
+    "style": "veyr",
+    "shape": {
+      "kind": "fighter",
+      "length": 15.0,
+      "beam": 1.25,
+      "height": 1.0,
+      "waist": 0.56,
+      "nose": 0.05,
+      "wings": [
+        {
+          "at": [
+            1.1,
+            -0.1,
+            -1.6
+          ],
+          "span": 5.2,
+          "chord": 4.2,
+          "tip": 0.18,
+          "sweep": -2.2,
+          "rise": 0.7,
+          "thick": 0.46
+        },
+        {
+          "at": [
+            1.0,
+            0.2,
+            3.0
+          ],
+          "span": 2.2,
+          "chord": 2.2,
+          "tip": 0.2,
+          "sweep": 1.6,
+          "rise": 1.0,
+          "thick": 0.26
+        }
+      ],
+      "fins": [
+        {
+          "at": [
+            0,
+            0.9,
+            2.6
+          ],
+          "height": 1.7,
+          "chord": 2.8,
+          "lean": 0,
+          "sweep": 1.8,
+          "single": true
+        }
+      ],
+      "engines": [
+        {
+          "at": [
+            0.95,
+            0,
+            6.4
+          ],
+          "radius": 0.62
+        }
+      ],
+      "guns": [
+        {
+          "at": [
+            2.2,
+            -0.35,
+            -4.4
+          ],
+          "length": 3.0,
+          "radius": 0.12
+        }
+      ],
+      "rails": [
+        {
+          "at": [
+            3.6,
+            -0.35,
+            -0.4
+          ],
+          "size": 0.95
+        }
+      ],
+      "canopy": {
+        "z": -2.0,
+        "y": 0.7,
+        "length": 3.0,
+        "width": 0.55,
+        "height": 0.6
+      }
+    }
+  },
+  "render": {
+    "inkClass": "fighter",
+    "panelScale": 0.91,
+    "panelLine": 0.016
+  },
+  "engine": {
+    "plumeLength": 7.2,
+    "plumeRadius": 0.59
+  },
+  "flight": {
+    "mass": 18,
+    "maxSpeed": 165,
+    "mainThrust": 1440,
+    "retroThrust": 1224,
+    "lateralThrust": 1944,
+    "rotationalInertia": [
+      337,
+      526,
+      193
+    ],
+    "torque": [
+      2192,
+      2365,
+      2890
+    ],
+    "turnRateDeg": [
+      80,
+      52,
+      170
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 2.1,
+      "thrust": 2.6,
+      "turn": 0.55,
+      "seconds": 4.5,
+      "rechargeSeconds": 8,
+      "rechargeDelay": 0.8
+    }
+  },
+  "durability": {
+    "hull": 100,
+    "shield": 80,
+    "shieldRecharge": 10,
+    "shieldDelay": 4
+  },
+  "collision": {
+    "kind": "auto"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      5.8,
+      24.0
+    ],
+    "chaseLook": [
+      0,
+      4,
+      -70
+    ],
+    "chaseFov": 58,
+    "cockpitFov": 70,
+    "cockpit": "halberd-cockpit"
+  },
+  "weapons": {
+    "capacitor": 100,
+    "recharge": 17,
+    "decoys": 6,
+    "primary": [
+      {
+        "weapon": "heavy-laser",
+        "size": 2,
+        "hardpoints": [
+          "gun-0l",
+          "gun-0r"
+        ]
+      }
+    ],
+    "secondary": [
+      {
+        "weapon": "seeker",
+        "size": 2,
+        "ammo": 4,
+        "hardpoints": [
+          "rail-0l",
+          "rail-0r"
+        ]
+      }
+    ]
+  },
+  "signature": 1,
+  "radar": 3200,
+  "power": 10,
+  "market": {
+    "price": 8000,
+    "rank": 1
+  }
+}

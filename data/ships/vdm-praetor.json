@@ -1,0 +1,368 @@
+{
+  "id": "vdm-praetor",
+  "name": "VDS Praetor-class",
+  "faction": "veyr",
+  "class": "cruiser",
+  "role": "Heavy cruiser",
+  "lengthMeters": 447,
+  "description": "The Praetor is where a Dominion campaign keeps its patience.",
+  "model": {
+    "kind": "kit",
+    "style": "veyr",
+    "shape": {
+      "kind": "capital",
+      "length": 410,
+      "beam": 44,
+      "height": 30,
+      "waist": 0.56,
+      "nose": 0.3,
+      "bridge": {
+        "z": 88,
+        "width": 30,
+        "height": 36,
+        "length": 54
+      },
+      "wings": [
+        {
+          "at": [
+            36,
+            0,
+            -10
+          ],
+          "span": 54,
+          "chord": 120,
+          "tip": 0.4,
+          "sweep": 40,
+          "rise": -14,
+          "thick": 12
+        }
+      ],
+      "pods": [
+        {
+          "at": [
+            40,
+            -12,
+            110
+          ],
+          "length": 120,
+          "radius": 12
+        }
+      ],
+      "engines": [
+        {
+          "at": [
+            20,
+            2,
+            186
+          ],
+          "radius": 13
+        },
+        {
+          "at": [
+            0,
+            -9,
+            188
+          ],
+          "radius": 10
+        },
+        {
+          "at": [
+            40,
+            -12,
+            172
+          ],
+          "radius": 8
+        }
+      ],
+      "hangar": {
+        "at": [
+          38,
+          -6,
+          40
+        ],
+        "size": [
+          10,
+          14,
+          50
+        ]
+      },
+      "turrets": [
+        {
+          "id": "pd-0",
+          "z": -130,
+          "angle": 80,
+          "size": 1.9
+        },
+        {
+          "id": "pd-1",
+          "z": -130,
+          "angle": -80,
+          "size": 1.9
+        },
+        {
+          "id": "pd-2",
+          "z": -130,
+          "angle": 150,
+          "size": 1.9
+        },
+        {
+          "id": "pd-3",
+          "z": -130,
+          "angle": -150,
+          "size": 1.9
+        },
+        {
+          "id": "pd-4",
+          "z": -50,
+          "angle": 80,
+          "size": 1.9
+        },
+        {
+          "id": "pd-5",
+          "z": -50,
+          "angle": -80,
+          "size": 1.9
+        },
+        {
+          "id": "pd-6",
+          "z": -50,
+          "angle": 150,
+          "size": 1.9
+        },
+        {
+          "id": "pd-7",
+          "z": -50,
+          "angle": -150,
+          "size": 1.9
+        },
+        {
+          "id": "pd-8",
+          "z": 40,
+          "angle": 80,
+          "size": 1.9
+        },
+        {
+          "id": "pd-9",
+          "z": 40,
+          "angle": -80,
+          "size": 1.9
+        },
+        {
+          "id": "pd-10",
+          "z": 40,
+          "angle": 150,
+          "size": 1.9
+        },
+        {
+          "id": "pd-11",
+          "z": 40,
+          "angle": -150,
+          "size": 1.9
+        },
+        {
+          "id": "pd-12",
+          "z": 120,
+          "angle": 80,
+          "size": 1.9
+        },
+        {
+          "id": "pd-13",
+          "z": 120,
+          "angle": -80,
+          "size": 1.9
+        },
+        {
+          "id": "pd-14",
+          "z": 120,
+          "angle": 150,
+          "size": 1.9
+        },
+        {
+          "id": "pd-15",
+          "z": 120,
+          "angle": -150,
+          "size": 1.9
+        },
+        {
+          "id": "gun-0",
+          "z": -120,
+          "angle": 24,
+          "size": 3.4
+        },
+        {
+          "id": "gun-1",
+          "z": -120,
+          "angle": -24,
+          "size": 3.4
+        },
+        {
+          "id": "gun-2",
+          "z": -80,
+          "angle": 24,
+          "size": 3.4
+        },
+        {
+          "id": "gun-3",
+          "z": -80,
+          "angle": -24,
+          "size": 3.4
+        },
+        {
+          "id": "gun-4",
+          "z": -20,
+          "angle": 24,
+          "size": 3.4
+        },
+        {
+          "id": "gun-5",
+          "z": -20,
+          "angle": -24,
+          "size": 3.4
+        },
+        {
+          "id": "siege-0",
+          "z": -50,
+          "angle": 0,
+          "size": 6
+        }
+      ]
+    }
+  },
+  "render": {
+    "inkClass": "capital",
+    "panelScale": 8.2,
+    "panelLine": 0.137
+  },
+  "engine": {
+    "plumeLength": 82.0,
+    "plumeRadius": 12.3
+  },
+  "flight": {
+    "mass": 413526,
+    "maxSpeed": 38,
+    "mainThrust": 2067630,
+    "retroThrust": 1757486,
+    "lateralThrust": 2791300,
+    "rotationalInertia": [
+      5787999245,
+      9020258564,
+      3307428140
+    ],
+    "torque": [
+      240426753,
+      440812992,
+      161631430
+    ],
+    "turnRateDeg": [
+      3.4,
+      4,
+      4
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 1.25,
+      "thrust": 1.5,
+      "turn": 0.8,
+      "seconds": 20,
+      "rechargeSeconds": 60,
+      "rechargeDelay": 5
+    }
+  },
+  "durability": {
+    "hull": 7000,
+    "shield": 4000,
+    "shieldRecharge": 40,
+    "shieldDelay": 10
+  },
+  "collision": {
+    "kind": "mesh"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      98,
+      471
+    ],
+    "chaseLook": [
+      0,
+      20,
+      -328
+    ],
+    "chaseFov": 50,
+    "cockpitFov": 70
+  },
+  "capital": {
+    "subsystems": [
+      {
+        "kind": "shields",
+        "name": "Shield generator",
+        "at": [
+          0,
+          27.0,
+          8.2
+        ],
+        "radius": 65.6,
+        "hull": 900
+      },
+      {
+        "kind": "engines",
+        "name": "Engines",
+        "at": [
+          0,
+          0,
+          172
+        ],
+        "radius": 82.0,
+        "hull": 950
+      },
+      {
+        "kind": "command",
+        "name": "Bridge",
+        "at": [
+          0,
+          45.0,
+          88
+        ],
+        "radius": 53.3,
+        "hull": 700
+      },
+      {
+        "kind": "weapons",
+        "name": "Fire control",
+        "at": [
+          0,
+          15.0,
+          -98.4
+        ],
+        "radius": 65.6,
+        "hull": 800
+      }
+    ],
+    "turrets": [
+      {
+        "weapon": "point-defence",
+        "prefix": "pd",
+        "hull": 70,
+        "turnRateDeg": 120,
+        "prefers": "fighter"
+      },
+      {
+        "weapon": "turret-plasma",
+        "prefix": "gun",
+        "hull": 360,
+        "turnRateDeg": 34,
+        "prefers": "capital"
+      },
+      {
+        "weapon": "siege-cannon",
+        "prefix": "siege",
+        "hull": 600,
+        "turnRateDeg": 16,
+        "prefers": "capital"
+      }
+    ]
+  },
+  "signature": 2.2,
+  "radar": 6000,
+  "deflect": 0.15
+}

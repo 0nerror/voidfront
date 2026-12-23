@@ -6,6 +6,7 @@ import type { Hardpoint, ShipModel } from '../models/ShipModel';
 import { ToonMaterial } from '../rendering/materials/ToonMaterial';
 import { RenderLayer } from '../rendering/RenderLayers';
 import type { SharedUniforms } from '../rendering/SharedUniforms';
+import { TurretVisuals } from './TurretVisuals';
 
 /**
  * A ship as the renderer sees it. Holds no gameplay state: the simulation moves `root` and
@@ -16,6 +17,7 @@ export class ShipVisual implements Disposable {
   readonly velocity = new Vector3();
   private readonly material: ToonMaterial;
   protected readonly plumes: EnginePlumes;
+  protected readonly turrets: TurretVisuals | null;
   private readonly hull: Mesh;
 
   constructor(
@@ -39,6 +41,9 @@ export class ShipVisual implements Disposable {
     if (options.castShadow ?? true) hull.layers.enable(capital ? RenderLayer.CastFar : RenderLayer.CastNear);
     this.plumes = new EnginePlumes(shared, model.nozzles, def.engine, faction.engine);
     this.root.add(hull, this.plumes.group);
+    const emplacements = this.hardpoints('turret');
+    this.turrets = emplacements.length > 0 ? new TurretVisuals(faction.id, this.material, emplacements) : null;
+    if (this.turrets) this.root.add(...this.turrets.meshes);
   }
 
   setFaction(faction: FactionDef): void {
@@ -50,6 +55,7 @@ export class ShipVisual implements Disposable {
   set exteriorVisible(v: boolean) {
     this.hull.visible = v;
     this.plumes.group.visible = v;
+    if (this.turrets) this.turrets.visible = v;
   }
 
   setEngines(throttle: number, boost: number): void {
@@ -72,5 +78,6 @@ export class ShipVisual implements Disposable {
     this.root.removeFromParent();
     this.material.dispose();
     this.plumes.dispose();
+    this.turrets?.dispose();
   }
 }

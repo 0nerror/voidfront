@@ -25,6 +25,12 @@ const LABELS: Record<Action, string> = {
   cycleSecondary: 'Change missile type',
   targetAhead: 'Target ahead',
   targetNext: 'Next target',
+  targetPart: 'Next ship system',
+  orderAttack: 'Wing: attack my target',
+  orderDefend: 'Wing: cover me',
+  orderEngage: 'Wing: fight at will',
+  orderReport: 'Wing: report',
+  orderWithdraw: 'Wing: go home',
   toggleView: 'Switch view',
   restart: 'Restart',
   pause: 'Pause',
@@ -61,6 +67,7 @@ export function Options({ game, onClose }: { game: FlightGame; onClose(): void }
         </Group>
         <Group title="View">
           <Toggle label="Cockpit view" value={prefs.view === 'cockpit'} onChange={(on) => set({ view: on ? 'cockpit' : 'chase' })} />
+          <Toggle label="Fly-past before missions" value={prefs.cinematics} onChange={(cinematics) => set({ cinematics })} />
           <Slider label="Camera shake" value={prefs.shake} min={0} max={1} onChange={(shake) => set({ shake })} />
           <Toggle label="Supersample 1.5x" value={prefs.supersample} onChange={(supersample) => set({ supersample })} />
           {stats && (
@@ -70,7 +77,8 @@ export function Options({ game, onClose }: { game: FlightGame; onClose(): void }
           )}
         </Group>
         <Group title="Sound">
-          <Slider label="Volume" value={prefs.volume} min={0} max={1} onChange={(volume) => set({ volume })} />
+          <Slider label="Effects" value={prefs.volume} min={0} max={1} onChange={(volume) => set({ volume })} />
+          <Slider label="Music" value={prefs.music} min={0} max={1} onChange={(music) => set({ music })} />
         </Group>
         <Group title="Controls">
           <p className="note">Pick a row, then press a key, mouse button or gamepad control. Esc cancels.</p>

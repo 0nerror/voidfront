@@ -2,6 +2,7 @@ import { Color, Vector3 } from 'three';
 import type { Craft } from '../combat/Craft';
 import type { SimEvent } from '../combat/events';
 import { clamp } from '../core/math';
+import { FOUNDER_SECONDS } from '../entities/CraftVisual';
 import { Random } from '../core/random';
 import type { CameraRig } from '../rendering/camera/CameraRig';
 import { PUFF_FIRE, PUFF_SMOKE, type EffectsSystem } from './EffectsSystem';
@@ -9,6 +10,8 @@ import { PUFF_FIRE, PUFF_SMOKE, type EffectsSystem } from './EffectsSystem';
 const SHIELD = new Color('#6fd8ff');
 const SPARK = new Color('#ffb45a');
 const BLAST = new Color('#ff9a3a');
+const ARC = new Color('#9ff6ff');
+const JUMP = new Color('#a9d8ff');
 /** Ships trail smoke below this hull fraction, and fire below half of it. */
 const WOUNDED = 0.5;
 
@@ -71,6 +74,10 @@ export class CombatFeedback {
         break;
       }
       case 'destroyed': {
+        if (event.craft.large) {
+          this.founder(event.craft);
+          break;
+        }
         const size = event.craft.def.lengthMeters * 0.62;
         const drift = event.velocity.clone().multiplyScalar(0.22);
         effects.explosion(event.position, size, undefined, drift);
@@ -80,8 +87,50 @@ export class CombatFeedback {
         rig.addTrauma(event.craft === player ? 1 : this.near(event.position, 320) * 0.7);
         break;
       }
+      case 'part': {
+        const size = event.part.kind === 'turret' ? event.part.radius * 0.5 : Math.min(26, event.part.radius * 0.35);
+        effects.explosion(event.position, size, undefined, this.v.copy(event.craft.flight.velocity));
+        rig.addTrauma(this.near(event.position, 500) * 0.5);
+        break;
+      }
+      case 'disrupted':
+        effects.burst(event.craft.flight.position, 1, 3, Math.min(60, event.craft.reach * 1.6), 0.6, ARC, 1);
+        effects.burst(event.craft.flight.position, 0, 2, 9, 0.25, ARC, 1);
+        if (event.craft === player) rig.addTrauma(0.5);
+        break;
+      case 'arrived':
+      case 'departed': {
+        const { reach } = event.craft;
+        const line = event.craft.flight.getForward(new Vector3());
+        effects.burst(event.position, 1, reach * 0.5, reach * 3, 0.5, JUMP, 1, line);
+        effects.burst(event.position, 0, reach, reach * 3.4, 0.35, JUMP, 1);
+        break;
+      }
       default:
     }
+  }
+
+  /** A large ship breaks up from the inside: a string of blasts, then the reactor. */
+  private founder(craft: Craft): void {
+    const { effects, rig, rng } = this;
+    const { position, quaternion } = craft.flight;
+    const at = (p: Vector3) => p.applyQuaternion(quaternion).add(position);
+    const { reach } = craft;
+    const count = 12;
+    for (let i = 0; i < count; i++) {
+      const spot = at(new Vector3(rng.range(-0.12, 0.12), rng.range(-0.06, 0.12), rng.range(-0.75, 0.75)).multiplyScalar(reach));
+      effects.later((i / count) * FOUNDER_SECONDS * 0.9, () => {
+        effects.explosion(spot, reach * rng.range(0.05, 0.13));
+        rig.addTrauma(this.near(spot, 900) * 0.4);
+      });
+    }
+    const heart = position.clone();
+    effects.later(FOUNDER_SECONDS * 0.94, () => {
+      effects.explosion(heart, Math.min(150, reach * 0.42));
+      effects.burst(heart, 1, reach * 0.3, reach * 2.6, 1.1, BLAST, 1, new Vector3(0.2, 1, 0.1));
+      rig.addTrauma(0.3 + this.near(heart, 2500) * 0.7);
+      for (const z of [-0.5, 0.5]) effects.explosion(at(new Vector3(0, 0, z * reach)), Math.min(90, reach * 0.24), BLAST);
+    });
   }
 
   /** Smoke from damaged ships. Once per simulation step. */
@@ -96,6 +145,16 @@ export class CombatFeedback {
       }
       this.smoke.set(c, 0.035 + health * 0.06);
       const { position, quaternion, velocity } = c.flight;
+      if (c.large) {
+        // Fires along the hull, rather than a trail
+        this.p.set(this.rng.range(-0.1, 0.1), this.rng.range(0, 0.1), this.rng.range(-0.6, 0.6)).multiplyScalar(c.reach).applyQuaternion(quaternion).add(position);
+        this.v.copy(velocity).multiplyScalar(0.6);
+        const size = clamp(c.reach * 0.035, 3, 14);
+        this.effects.puff(PUFF_SMOKE, this.p, this.v, size * 0.5, size * 1.8, 1.9, 0.6, 1, 0.8);
+        this.effects.puff(PUFF_FIRE, this.p, this.v, size * 0.5, size * 0.9, 0.6, 1, 1.6, 0.6);
+        this.smoke.set(c, 0.09);
+        continue;
+      }
       const tail = c.def.lengthMeters * 0.32;
       this.p.set(this.rng.range(-1, 1), this.rng.range(0, 0.7), tail).applyQuaternion(quaternion).add(position);
       this.v.copy(velocity).multiplyScalar(0.45);

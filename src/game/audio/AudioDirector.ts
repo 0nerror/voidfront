@@ -1,19 +1,26 @@
 import { Quaternion, Vector3 } from 'three';
-import { soundSets } from '@/data/registry';
+import { soundSets, themes } from '@/data/registry';
 import type { SimEvent } from '../combat/events';
 import type { Disposable } from '../core/Disposer';
 import { clamp } from '../core/math';
 import type { SectorSim } from '../sector/SectorSim';
+import type { Music } from './Music';
 import { Synth, type EngineVoice } from './Synth';
 
 /** Metres at which a sound in the world has dropped to half volume. */
 const HALF_DISTANCE = 170;
+/** Enemies inside this make it a fight, as far as the music is concerned. */
+const BATTLE_RANGE = 2200;
 
 /** Decides what is heard, and from where. The simulation knows nothing about it. */
 export class AudioDirector implements Disposable {
   private readonly synth = new Synth();
   private readonly sounds = soundSets.get('default').sounds;
   private engine: EngineVoice | null = null;
+  private music: Music | null = null;
+  private loudness = 0.5;
+  private theme = 'gate';
+  private mood = 0.12;
   private beep = 0;
   private alarm = 0;
   private readonly ear = new Vector3();
@@ -23,14 +30,41 @@ export class AudioDirector implements Disposable {
   unlock(): void {
     this.synth.unlock();
     this.engine ??= this.synth.engine();
+    if (this.music) return;
+    this.music = this.synth.score(themes.get(this.theme));
+    if (this.music) this.music.volume = this.loudness;
   }
 
   set volume(v: number) {
     this.synth.level = v;
   }
 
-  set silent(on: boolean) {
-    this.synth.silent = on;
+  set musicVolume(v: number) {
+    this.loudness = v;
+    if (this.music) this.music.volume = v;
+  }
+
+  /** Whose music this is: a faction id, or `gate`. */
+  set host(theme: string) {
+    this.theme = themes.has(theme) ? theme : 'gate';
+    this.music?.play(themes.get(this.theme));
+  }
+
+  get playing(): string {
+    return this.theme;
+  }
+
+  /** Menus are quiet but for the score. */
+  set stage(phase: 'menu' | 'paused' | 'live') {
+    this.synth.silent = phase === 'menu' || phase === 'paused';
+    this.mood = phase === 'live' ? 0.36 : 0.12;
+    if (this.music) this.music.intensity = this.mood;
+  }
+
+  /** Keep the score going where nothing is being simulated. */
+  idle(dt: number): void {
+    this.music?.update(dt);
+    this.engine?.set(0, 0, false);
   }
 
   react(event: SimEvent, sim: SectorSim): void {
@@ -51,7 +85,7 @@ export class AudioDirector implements Disposable {
         this.at('explosion', event.position, 0.8, 1.25);
         break;
       case 'destroyed':
-        this.at('explosion', event.position, 1.3, 0.85);
+        this.at('explosion', event.position, event.craft.large ? 6 : 1.3, event.craft.large ? 0.5 : 0.85);
         if (event.craft !== player && event.by === player) this.play('kill');
         break;
       case 'impact':
@@ -74,6 +108,26 @@ export class AudioDirector implements Disposable {
       case 'finish':
         this.play('won');
         break;
+      case 'disrupted':
+        this.at('disrupted', event.craft.flight.position);
+        break;
+      case 'part':
+        this.at('part-lost', event.position, 3);
+        if (event.by === player) this.play('kill');
+        break;
+      case 'arrived':
+      case 'departed':
+        this.at('jump', event.position, event.craft.large ? 4 : 1.5);
+        break;
+      case 'say':
+        this.play('comms');
+        break;
+      case 'objective':
+        this.play(event.state === 'failed' ? 'objective-failed' : 'objective');
+        break;
+      case 'mission-over':
+        this.play(event.result.won ? 'won' : 'lost');
+        break;
       case 'over':
         this.play(event.result.won ? 'won' : 'lost');
         break;
@@ -87,6 +141,10 @@ export class AudioDirector implements Disposable {
     this.turn.copy(attitude).invert();
     const { player } = sim;
     const { flight, arms } = player;
+    if (this.music) {
+      if (live) this.music.intensity = this.heat(sim);
+      this.music.update(dt);
+    }
     this.engine?.set(flight.thrust, flight.boostBlend, live && player.alive);
     if (!live || !player.alive) return;
     this.beep -= dt;
@@ -112,6 +170,23 @@ export class AudioDirector implements Disposable {
 
   dispose(): void {
     this.synth.dispose();
+  }
+
+  /** Interface sounds: `click`, `buy`, `refused`. */
+  ui(id: string): void {
+    this.unlock();
+    const sound = this.sounds[id];
+    if (sound) this.synth.play(sound, 0.8, 0, 1, true);
+  }
+
+  /** How much of a fight this is right now. */
+  private heat(sim: SectorSim): number {
+    const { player } = sim;
+    let near = 0;
+    for (const h of sim.hostiles) if (h.def.class !== 'object' && h.flight.position.distanceTo(player.flight.position) < BATTLE_RANGE + h.reach) near += h.large ? 2 : 1;
+    const battle = near === 0 ? 0 : 0.36 + Math.min(near, 6) * 0.04;
+    const pressed = player.sinceHit < 5 || player.threats.length > 0 ? 0.14 : 0;
+    return Math.min(1, this.mood + battle + pressed);
   }
 
   private play(id: string, gain = 1, pan = 0, pitch = 1): void {

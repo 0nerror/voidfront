@@ -1,0 +1,196 @@
+{
+  "id": "khx-magpie",
+  "name": "Magpie",
+  "faction": "kharad",
+  "class": "light-interceptor",
+  "role": "Stealth raider",
+  "lengthMeters": 13.0,
+  "description": "Painted in something that eats radar. Nobody will say what it was scraped off.",
+  "model": {
+    "kind": "kit",
+    "style": "kharad",
+    "shape": {
+      "kind": "fighter",
+      "length": 13.0,
+      "beam": 1.1,
+      "height": 0.8,
+      "waist": 0.55,
+      "nose": 0.3,
+      "seed": 3,
+      "wings": [
+        {
+          "at": [
+            1.0,
+            0.1,
+            -1.0
+          ],
+          "span": 3.8,
+          "chord": 3.2,
+          "tip": 0.5,
+          "sweep": 1.4,
+          "rise": 0.5,
+          "thick": 0.3
+        }
+      ],
+      "fins": [
+        {
+          "at": [
+            1.0,
+            0.5,
+            3.4
+          ],
+          "height": 1.4,
+          "chord": 1.8,
+          "lean": -0.3,
+          "sweep": 0.8
+        }
+      ],
+      "engines": [
+        {
+          "at": [
+            0.75,
+            0,
+            5.6
+          ],
+          "radius": 0.58
+        }
+      ],
+      "guns": [
+        {
+          "at": [
+            1.4,
+            -0.4,
+            -3.6
+          ],
+          "length": 2.6,
+          "radius": 0.12
+        }
+      ],
+      "rails": [
+        {
+          "at": [
+            2.6,
+            -0.3,
+            0.8
+          ],
+          "size": 0.85
+        }
+      ],
+      "pods": [
+        {
+          "at": [
+            -1.7,
+            0.9,
+            1.2
+          ],
+          "length": 2.6,
+          "radius": 0.42
+        }
+      ],
+      "canopy": {
+        "z": -2.4,
+        "y": 0.5,
+        "length": 2.4,
+        "width": 0.6,
+        "height": 0.6
+      }
+    }
+  },
+  "render": {
+    "inkClass": "fighter",
+    "panelScale": 0.79,
+    "panelLine": 0.016
+  },
+  "engine": {
+    "plumeLength": 6.2,
+    "plumeRadius": 0.55
+  },
+  "flight": {
+    "mass": 15,
+    "maxSpeed": 174,
+    "mainThrust": 1380,
+    "retroThrust": 1173,
+    "lateralThrust": 1863,
+    "rotationalInertia": [
+      211,
+      329,
+      121
+    ],
+    "torque": [
+      1372,
+      1480,
+      1809
+    ],
+    "turnRateDeg": [
+      86,
+      56,
+      190
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 2.1,
+      "thrust": 2.6,
+      "turn": 0.55,
+      "seconds": 4.5,
+      "rechargeSeconds": 8,
+      "rechargeDelay": 0.8
+    }
+  },
+  "durability": {
+    "hull": 66,
+    "shield": 50,
+    "shieldRecharge": 8,
+    "shieldDelay": 4
+  },
+  "collision": {
+    "kind": "auto"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      5.0,
+      20.8
+    ],
+    "chaseLook": [
+      0,
+      4,
+      -70
+    ],
+    "chaseFov": 58,
+    "cockpitFov": 70,
+    "cockpit": "halberd-cockpit"
+  },
+  "weapons": {
+    "capacitor": 85,
+    "recharge": 16,
+    "decoys": 4,
+    "primary": [
+      {
+        "weapon": "scrap-cannon",
+        "size": 2,
+        "hardpoints": [
+          "gun-0l",
+          "gun-0r"
+        ]
+      }
+    ],
+    "secondary": [
+      {
+        "weapon": "hornet",
+        "size": 1,
+        "ammo": 4,
+        "hardpoints": [
+          "rail-0l",
+          "rail-0r"
+        ]
+      }
+    ]
+  },
+  "signature": 0.4,
+  "radar": 3000,
+  "power": 8,
+  "market": {
+    "price": 6500,
+    "rank": 0
+  }
+}

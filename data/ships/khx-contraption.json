@@ -1,0 +1,230 @@
+{
+  "id": "khx-contraption",
+  "name": "Contraption",
+  "faction": "kharad",
+  "class": "experimental",
+  "role": "Unlicensed prototype",
+  "lengthMeters": 16.8,
+  "description": "Four civilizations' best ideas, none of them asked permission.",
+  "model": {
+    "kind": "kit",
+    "style": "kharad",
+    "shape": {
+      "kind": "fighter",
+      "length": 16.8,
+      "beam": 1.4,
+      "height": 1.05,
+      "waist": 0.55,
+      "nose": 0.2,
+      "seed": 44,
+      "wings": [
+        {
+          "at": [
+            1.2,
+            0.1,
+            -2.4
+          ],
+          "span": 5.6,
+          "chord": 3.8,
+          "tip": 0.3,
+          "sweep": 4.4,
+          "rise": 0.8,
+          "thick": 0.42
+        }
+      ],
+      "fins": [
+        {
+          "at": [
+            -1.2,
+            0.8,
+            2.6
+          ],
+          "height": 2.4,
+          "chord": 2.6,
+          "lean": -0.6,
+          "sweep": 1.6,
+          "single": true
+        }
+      ],
+      "engines": [
+        {
+          "at": [
+            0,
+            0,
+            7.6
+          ],
+          "radius": 1.0
+        },
+        {
+          "at": [
+            2.1,
+            0.4,
+            5.6
+          ],
+          "radius": 0.5
+        }
+      ],
+      "guns": [
+        {
+          "at": [
+            1.8,
+            -0.4,
+            -5.4
+          ],
+          "length": 4.2,
+          "radius": 0.17
+        },
+        {
+          "at": [
+            3.8,
+            0.4,
+            -1.4
+          ],
+          "length": 2.6,
+          "radius": 0.12
+        }
+      ],
+      "rails": [
+        {
+          "at": [
+            3.0,
+            -0.5,
+            1.2
+          ],
+          "size": 1.1
+        }
+      ],
+      "pods": [
+        {
+          "at": [
+            2.3,
+            1.2,
+            0.8
+          ],
+          "length": 3.8,
+          "radius": 0.5
+        }
+      ],
+      "dome": {
+        "at": [
+          0.2,
+          1.9,
+          2.4
+        ],
+        "radius": 0.8
+      },
+      "canopy": {
+        "z": -2.8,
+        "y": 0.7,
+        "length": 2.8,
+        "width": 0.65,
+        "height": 0.66
+      }
+    }
+  },
+  "render": {
+    "inkClass": "fighter",
+    "panelScale": 1.02,
+    "panelLine": 0.016
+  },
+  "engine": {
+    "plumeLength": 8.1,
+    "plumeRadius": 0.95
+  },
+  "flight": {
+    "mass": 24,
+    "maxSpeed": 196,
+    "mainThrust": 2400,
+    "retroThrust": 2040,
+    "lateralThrust": 3240,
+    "rotationalInertia": [
+      564,
+      879,
+      322
+    ],
+    "torque": [
+      3666,
+      3955,
+      4834
+    ],
+    "turnRateDeg": [
+      90,
+      58,
+      190
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 2.1,
+      "thrust": 2.6,
+      "turn": 0.55,
+      "seconds": 4.5,
+      "rechargeSeconds": 8,
+      "rechargeDelay": 0.8
+    }
+  },
+  "durability": {
+    "hull": 150,
+    "shield": 100,
+    "shieldRecharge": 16,
+    "shieldDelay": 4
+  },
+  "collision": {
+    "kind": "auto"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      6.5,
+      26.9
+    ],
+    "chaseLook": [
+      0,
+      4,
+      -70
+    ],
+    "chaseFov": 58,
+    "cockpitFov": 70,
+    "cockpit": "halberd-cockpit"
+  },
+  "weapons": {
+    "capacitor": 130,
+    "recharge": 24,
+    "decoys": 6,
+    "primary": [
+      {
+        "weapon": "particle-accelerator",
+        "size": 3,
+        "hardpoints": [
+          "gun-0l",
+          "gun-0r"
+        ]
+      },
+      {
+        "weapon": "scrap-cannon",
+        "size": 2,
+        "hardpoints": [
+          "gun-1l",
+          "gun-1r"
+        ]
+      }
+    ],
+    "secondary": [
+      {
+        "weapon": "rocket",
+        "size": 3,
+        "ammo": 24,
+        "hardpoints": [
+          "rail-0l",
+          "rail-0r"
+        ]
+      }
+    ]
+  },
+  "signature": 0.55,
+  "radar": 4200,
+  "power": 16,
+  "market": {
+    "price": 40000,
+    "rank": 5
+  }
+}

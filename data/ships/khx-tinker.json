@@ -1,0 +1,211 @@
+{
+  "id": "khx-tinker",
+  "name": "Tinker",
+  "faction": "kharad",
+  "class": "corvette",
+  "role": "Salvage gunboat",
+  "lengthMeters": 104,
+  "description": "Three wrecks and a grudge.",
+  "model": {
+    "kind": "kit",
+    "style": "kharad",
+    "shape": {
+      "kind": "capital",
+      "length": 104,
+      "beam": 15,
+      "height": 11,
+      "waist": 0.5,
+      "nose": 0.5,
+      "seed": 4,
+      "bridge": {
+        "z": 24,
+        "width": 10,
+        "height": 9,
+        "length": 14
+      },
+      "wings": [
+        {
+          "at": [
+            12,
+            3,
+            8
+          ],
+          "span": 20,
+          "chord": 14,
+          "tip": 1,
+          "sweep": 4,
+          "rise": 4,
+          "thick": 2.4
+        }
+      ],
+      "pods": [
+        {
+          "at": [
+            18,
+            -5,
+            0
+          ],
+          "length": 40,
+          "radius": 4.6
+        }
+      ],
+      "engines": [
+        {
+          "at": [
+            7,
+            0,
+            46
+          ],
+          "radius": 4
+        },
+        {
+          "at": [
+            0,
+            5,
+            46
+          ],
+          "radius": 2.6
+        }
+      ],
+      "turrets": [
+        {
+          "id": "pd-0",
+          "z": -30,
+          "angle": 30,
+          "size": 1.1
+        },
+        {
+          "id": "pd-1",
+          "z": -30,
+          "angle": -50,
+          "size": 1.1
+        },
+        {
+          "id": "pd-2",
+          "z": 8,
+          "angle": 30,
+          "size": 1.1
+        },
+        {
+          "id": "pd-3",
+          "z": 8,
+          "angle": -50,
+          "size": 1.1
+        },
+        {
+          "id": "gun-0",
+          "z": -38,
+          "angle": 0,
+          "size": 1.9
+        }
+      ]
+    }
+  },
+  "render": {
+    "inkClass": "capital",
+    "panelScale": 3,
+    "panelLine": 0.07
+  },
+  "engine": {
+    "plumeLength": 20.8,
+    "plumeRadius": 3.8
+  },
+  "flight": {
+    "mass": 6749,
+    "maxSpeed": 72,
+    "mainThrust": 94486,
+    "retroThrust": 80313,
+    "lateralThrust": 127556,
+    "rotationalInertia": [
+      6078047,
+      9472281,
+      3473170
+    ],
+    "torque": [
+      1039603,
+      1620160,
+      678924
+    ],
+    "turnRateDeg": [
+      14,
+      14,
+      16
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 1.25,
+      "thrust": 1.5,
+      "turn": 0.8,
+      "seconds": 20,
+      "rechargeSeconds": 60,
+      "rechargeDelay": 5
+    }
+  },
+  "durability": {
+    "hull": 1400,
+    "shield": 350,
+    "shieldRecharge": 12,
+    "shieldDelay": 10
+  },
+  "collision": {
+    "kind": "mesh"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      25,
+      120
+    ],
+    "chaseLook": [
+      0,
+      5,
+      -83
+    ],
+    "chaseFov": 50,
+    "cockpitFov": 70
+  },
+  "capital": {
+    "subsystems": [
+      {
+        "kind": "shields",
+        "name": "Shield generator",
+        "at": [
+          0,
+          9.9,
+          2.08
+        ],
+        "radius": 16.6,
+        "hull": 180
+      },
+      {
+        "kind": "engines",
+        "name": "Engines",
+        "at": [
+          0,
+          0,
+          43.68
+        ],
+        "radius": 20.8,
+        "hull": 300
+      }
+    ],
+    "turrets": [
+      {
+        "weapon": "point-defence",
+        "prefix": "pd",
+        "hull": 70,
+        "turnRateDeg": 120,
+        "prefers": "fighter"
+      },
+      {
+        "weapon": "turret-plasma",
+        "prefix": "gun",
+        "hull": 150,
+        "turnRateDeg": 55,
+        "prefers": "capital"
+      }
+    ]
+  },
+  "signature": 0.8,
+  "radar": 4200
+}

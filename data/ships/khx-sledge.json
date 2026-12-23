@@ -1,0 +1,222 @@
+{
+  "id": "khx-sledge",
+  "name": "Sledge",
+  "faction": "kharad",
+  "class": "bomber",
+  "role": "Bomber",
+  "lengthMeters": 20.5,
+  "description": "Used to deliver ore. Still does, in a sense.",
+  "model": {
+    "kind": "kit",
+    "style": "kharad",
+    "shape": {
+      "kind": "fighter",
+      "length": 20.5,
+      "beam": 2.4,
+      "height": 1.5,
+      "waist": 0.46,
+      "nose": 0.75,
+      "seed": 21,
+      "wings": [
+        {
+          "at": [
+            2.2,
+            0.6,
+            0.4
+          ],
+          "span": 5.0,
+          "chord": 4.2,
+          "tip": 0.8,
+          "sweep": 0.8,
+          "rise": 0.4,
+          "thick": 0.7
+        }
+      ],
+      "fins": [
+        {
+          "at": [
+            5.0,
+            0.8,
+            1.4
+          ],
+          "height": 1.8,
+          "chord": 2.6,
+          "lean": -0.2,
+          "sweep": 0.8
+        }
+      ],
+      "engines": [
+        {
+          "at": [
+            1.7,
+            -0.1,
+            8.8
+          ],
+          "radius": 0.95
+        },
+        {
+          "at": [
+            4.6,
+            0.7,
+            5.4
+          ],
+          "radius": 0.6
+        }
+      ],
+      "guns": [
+        {
+          "at": [
+            1.7,
+            -1.1,
+            -7.2
+          ],
+          "length": 3.2,
+          "radius": 0.15
+        }
+      ],
+      "rails": [
+        {
+          "at": [
+            3.6,
+            -1.2,
+            0.2
+          ],
+          "size": 2.1
+        },
+        {
+          "at": [
+            5.8,
+            0.0,
+            0.8
+          ],
+          "size": 1.2
+        }
+      ],
+      "pods": [
+        {
+          "at": [
+            0,
+            -1.9,
+            0.6
+          ],
+          "length": 7.0,
+          "radius": 0.8,
+          "single": true
+        }
+      ],
+      "canopy": {
+        "z": -6.4,
+        "y": 0.9,
+        "length": 2.8,
+        "width": 0.95,
+        "height": 0.8
+      }
+    }
+  },
+  "render": {
+    "inkClass": "fighter",
+    "panelScale": 1.25,
+    "panelLine": 0.016
+  },
+  "engine": {
+    "plumeLength": 9.9,
+    "plumeRadius": 0.9
+  },
+  "flight": {
+    "mass": 54,
+    "maxSpeed": 118,
+    "mainThrust": 2592,
+    "retroThrust": 2203,
+    "lateralThrust": 3499,
+    "rotationalInertia": [
+      1890,
+      2945,
+      1080
+    ],
+    "torque": [
+      12282,
+      13251,
+      16196
+    ],
+    "turnRateDeg": [
+      54,
+      36,
+      100
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 2.1,
+      "thrust": 2.6,
+      "turn": 0.55,
+      "seconds": 4.5,
+      "rechargeSeconds": 8,
+      "rechargeDelay": 0.8
+    }
+  },
+  "durability": {
+    "hull": 280,
+    "shield": 100,
+    "shieldRecharge": 12,
+    "shieldDelay": 4
+  },
+  "collision": {
+    "kind": "auto"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      7.9,
+      32.9
+    ],
+    "chaseLook": [
+      0,
+      4,
+      -70
+    ],
+    "chaseFov": 58,
+    "cockpitFov": 70,
+    "cockpit": "halberd-cockpit"
+  },
+  "weapons": {
+    "capacitor": 95,
+    "recharge": 15,
+    "decoys": 8,
+    "primary": [
+      {
+        "weapon": "scrap-cannon",
+        "size": 2,
+        "hardpoints": [
+          "gun-0l",
+          "gun-0r"
+        ]
+      }
+    ],
+    "secondary": [
+      {
+        "weapon": "torpedo",
+        "size": 3,
+        "ammo": 5,
+        "hardpoints": [
+          "rail-0l",
+          "rail-0r"
+        ]
+      },
+      {
+        "weapon": "rocket",
+        "size": 2,
+        "ammo": 22,
+        "hardpoints": [
+          "rail-1l",
+          "rail-1r"
+        ]
+      }
+    ]
+  },
+  "signature": 1.5,
+  "radar": 3200,
+  "power": 12,
+  "market": {
+    "price": 13000,
+    "rank": 2
+  }
+}

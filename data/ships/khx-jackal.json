@@ -1,0 +1,214 @@
+{
+  "id": "khx-jackal",
+  "name": "Jackal",
+  "faction": "kharad",
+  "class": "multirole-fighter",
+  "role": "Raider",
+  "lengthMeters": 14.8,
+  "description": "Half Halberd, half something with too many legs. Flies like it is getting away with it.",
+  "model": {
+    "kind": "kit",
+    "style": "kharad",
+    "shape": {
+      "kind": "fighter",
+      "length": 14.8,
+      "beam": 1.4,
+      "height": 1.0,
+      "waist": 0.52,
+      "nose": 0.45,
+      "seed": 8,
+      "wings": [
+        {
+          "at": [
+            1.3,
+            -0.2,
+            -1.4
+          ],
+          "span": 4.6,
+          "chord": 3.8,
+          "tip": 0.55,
+          "sweep": 0.6,
+          "rise": -0.5,
+          "thick": 0.44
+        }
+      ],
+      "fins": [
+        {
+          "at": [
+            0,
+            0.8,
+            3.2
+          ],
+          "height": 1.8,
+          "chord": 2.4,
+          "lean": 0,
+          "sweep": 1.0,
+          "single": true
+        }
+      ],
+      "engines": [
+        {
+          "at": [
+            1.05,
+            0,
+            6.4
+          ],
+          "radius": 0.7
+        }
+      ],
+      "guns": [
+        {
+          "at": [
+            1.7,
+            -0.5,
+            -4.2
+          ],
+          "length": 3.0,
+          "radius": 0.14
+        }
+      ],
+      "rails": [
+        {
+          "at": [
+            3.2,
+            -0.65,
+            0.4
+          ],
+          "size": 1.0
+        },
+        {
+          "at": [
+            4.2,
+            -0.75,
+            0.6
+          ],
+          "size": 1.0
+        }
+      ],
+      "pods": [
+        {
+          "at": [
+            2.2,
+            0.9,
+            1.6
+          ],
+          "length": 3.4,
+          "radius": 0.5
+        }
+      ],
+      "canopy": {
+        "z": -2.8,
+        "y": 0.65,
+        "length": 2.6,
+        "width": 0.68,
+        "height": 0.7
+      }
+    }
+  },
+  "render": {
+    "inkClass": "fighter",
+    "panelScale": 0.9,
+    "panelLine": 0.016
+  },
+  "engine": {
+    "plumeLength": 7.1,
+    "plumeRadius": 0.66
+  },
+  "flight": {
+    "mass": 21,
+    "maxSpeed": 160,
+    "mainThrust": 1680,
+    "retroThrust": 1428,
+    "lateralThrust": 2268,
+    "rotationalInertia": [
+      383,
+      597,
+      219
+    ],
+    "torque": [
+      2490,
+      2686,
+      3283
+    ],
+    "turnRateDeg": [
+      80,
+      52,
+      170
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 2.1,
+      "thrust": 2.6,
+      "turn": 0.55,
+      "seconds": 4.5,
+      "rechargeSeconds": 8,
+      "rechargeDelay": 0.8
+    }
+  },
+  "durability": {
+    "hull": 120,
+    "shield": 60,
+    "shieldRecharge": 10,
+    "shieldDelay": 4
+  },
+  "collision": {
+    "kind": "auto"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      5.7,
+      23.7
+    ],
+    "chaseLook": [
+      0,
+      4,
+      -70
+    ],
+    "chaseFov": 58,
+    "cockpitFov": 70,
+    "cockpit": "halberd-cockpit"
+  },
+  "weapons": {
+    "capacitor": 100,
+    "recharge": 17,
+    "decoys": 6,
+    "primary": [
+      {
+        "weapon": "scrap-cannon",
+        "size": 2,
+        "hardpoints": [
+          "gun-0l",
+          "gun-0r"
+        ]
+      }
+    ],
+    "secondary": [
+      {
+        "weapon": "rocket",
+        "size": 2,
+        "ammo": 18,
+        "hardpoints": [
+          "rail-0l",
+          "rail-0r"
+        ]
+      },
+      {
+        "weapon": "hornet",
+        "size": 1,
+        "ammo": 6,
+        "hardpoints": [
+          "rail-1l",
+          "rail-1r"
+        ]
+      }
+    ]
+  },
+  "signature": 0.7,
+  "radar": 3200,
+  "power": 10,
+  "market": {
+    "price": 7500,
+    "rank": 1
+  }
+}

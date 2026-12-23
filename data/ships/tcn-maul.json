@@ -1,0 +1,220 @@
+{
+  "id": "tcn-maul",
+  "name": "SB-4 Maul",
+  "faction": "terran",
+  "class": "bomber",
+  "role": "Torpedo bomber",
+  "lengthMeters": 21.0,
+  "description": "Slow, broad and stubborn. Four of these ended the siege of Corrigan Station in eleven minutes.",
+  "model": {
+    "kind": "kit",
+    "style": "terran",
+    "shape": {
+      "kind": "fighter",
+      "length": 21.0,
+      "beam": 2.1,
+      "height": 1.4,
+      "waist": 0.5,
+      "nose": 0.55,
+      "wings": [
+        {
+          "at": [
+            2.0,
+            0.3,
+            -1.2
+          ],
+          "span": 7.4,
+          "chord": 4.8,
+          "tip": 0.55,
+          "sweep": 2.0,
+          "rise": -0.4,
+          "thick": 0.8
+        }
+      ],
+      "fins": [
+        {
+          "at": [
+            5.6,
+            0.5,
+            3.4
+          ],
+          "height": 2.6,
+          "chord": 2.6,
+          "lean": 0.3,
+          "sweep": 1.4
+        }
+      ],
+      "engines": [
+        {
+          "at": [
+            3.2,
+            0.2,
+            7.6
+          ],
+          "radius": 0.85
+        },
+        {
+          "at": [
+            1.1,
+            0.1,
+            9.0
+          ],
+          "radius": 0.7
+        }
+      ],
+      "guns": [
+        {
+          "at": [
+            1.3,
+            -1.1,
+            -7.6
+          ],
+          "length": 3.2,
+          "radius": 0.13
+        }
+      ],
+      "rails": [
+        {
+          "at": [
+            4.4,
+            -1.0,
+            0.6
+          ],
+          "size": 2.0
+        },
+        {
+          "at": [
+            6.4,
+            -0.7,
+            1.2
+          ],
+          "size": 1.2
+        }
+      ],
+      "pods": [
+        {
+          "at": [
+            2.4,
+            -1.3,
+            -0.6
+          ],
+          "length": 7.0,
+          "radius": 0.7
+        }
+      ],
+      "canopy": {
+        "z": -6.0,
+        "y": 0.8,
+        "length": 3.6,
+        "width": 0.9,
+        "height": 0.8
+      }
+    }
+  },
+  "render": {
+    "inkClass": "fighter",
+    "panelScale": 1.28,
+    "panelLine": 0.016
+  },
+  "engine": {
+    "plumeLength": 10.1,
+    "plumeRadius": 0.81
+  },
+  "flight": {
+    "mass": 52,
+    "maxSpeed": 118,
+    "mainThrust": 2496,
+    "retroThrust": 2122,
+    "lateralThrust": 3370,
+    "rotationalInertia": [
+      1909,
+      2976,
+      1091
+    ],
+    "torque": [
+      12411,
+      13391,
+      16366
+    ],
+    "turnRateDeg": [
+      54,
+      36,
+      100
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 2.1,
+      "thrust": 2.6,
+      "turn": 0.55,
+      "seconds": 4.5,
+      "rechargeSeconds": 8,
+      "rechargeDelay": 0.8
+    }
+  },
+  "durability": {
+    "hull": 240,
+    "shield": 150,
+    "shieldRecharge": 12,
+    "shieldDelay": 4
+  },
+  "collision": {
+    "kind": "auto"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      8.1,
+      33.7
+    ],
+    "chaseLook": [
+      0,
+      4,
+      -70
+    ],
+    "chaseFov": 58,
+    "cockpitFov": 70,
+    "cockpit": "halberd-cockpit"
+  },
+  "weapons": {
+    "capacitor": 95,
+    "recharge": 15,
+    "decoys": 8,
+    "primary": [
+      {
+        "weapon": "plasma-cannon",
+        "size": 2,
+        "hardpoints": [
+          "gun-0l",
+          "gun-0r"
+        ]
+      }
+    ],
+    "secondary": [
+      {
+        "weapon": "torpedo",
+        "size": 3,
+        "ammo": 6,
+        "hardpoints": [
+          "rail-0l",
+          "rail-0r"
+        ]
+      },
+      {
+        "weapon": "seeker",
+        "size": 2,
+        "ammo": 6,
+        "hardpoints": [
+          "rail-1l",
+          "rail-1r"
+        ]
+      }
+    ]
+  },
+  "signature": 1.5,
+  "radar": 3200,
+  "power": 12,
+  "market": {
+    "price": 15000,
+    "rank": 2
+  }
+}

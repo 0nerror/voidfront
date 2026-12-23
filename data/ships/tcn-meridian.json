@@ -1,0 +1,219 @@
+{
+  "id": "tcn-meridian",
+  "name": "XF-1 Meridian",
+  "faction": "terran",
+  "class": "experimental",
+  "role": "Gate-tech prototype",
+  "lengthMeters": 17.0,
+  "description": "Flight Research bolted a Gate fragment to a Halberd and stopped asking questions when it worked.",
+  "model": {
+    "kind": "kit",
+    "style": "terran",
+    "shape": {
+      "kind": "fighter",
+      "length": 17.0,
+      "beam": 1.15,
+      "height": 0.9,
+      "waist": 0.6,
+      "nose": 0.06,
+      "wings": [
+        {
+          "at": [
+            1.0,
+            0,
+            -2.6
+          ],
+          "span": 5.4,
+          "chord": 4.6,
+          "tip": 0.24,
+          "sweep": 5.2,
+          "rise": 0.9,
+          "thick": 0.36
+        },
+        {
+          "at": [
+            1.0,
+            -0.2,
+            2.0
+          ],
+          "span": 4.2,
+          "chord": 2.8,
+          "tip": 0.3,
+          "sweep": -1.6,
+          "rise": -1.2,
+          "thick": 0.3
+        }
+      ],
+      "fins": [],
+      "engines": [
+        {
+          "at": [
+            1.0,
+            0.1,
+            7.4
+          ],
+          "radius": 0.6
+        },
+        {
+          "at": [
+            0,
+            -0.5,
+            7.8
+          ],
+          "radius": 0.5
+        }
+      ],
+      "guns": [
+        {
+          "at": [
+            1.6,
+            -0.2,
+            -5.0
+          ],
+          "length": 3.4,
+          "radius": 0.14
+        },
+        {
+          "at": [
+            4.6,
+            0.7,
+            0.2
+          ],
+          "length": 2.2,
+          "radius": 0.1
+        }
+      ],
+      "rails": [
+        {
+          "at": [
+            2.8,
+            -1.0,
+            1.2
+          ],
+          "size": 1.0
+        }
+      ],
+      "dome": {
+        "at": [
+          0,
+          1.5,
+          2.2
+        ],
+        "radius": 0.8
+      },
+      "canopy": {
+        "z": -2.8,
+        "y": 0.6,
+        "length": 3.8,
+        "width": 0.58,
+        "height": 0.6
+      }
+    }
+  },
+  "render": {
+    "inkClass": "fighter",
+    "panelScale": 1.04,
+    "panelLine": 0.016
+  },
+  "engine": {
+    "plumeLength": 8.2,
+    "plumeRadius": 0.57
+  },
+  "flight": {
+    "mass": 20,
+    "maxSpeed": 192,
+    "mainThrust": 2000,
+    "retroThrust": 1700,
+    "lateralThrust": 2700,
+    "rotationalInertia": [
+      481,
+      750,
+      275
+    ],
+    "torque": [
+      3128,
+      3375,
+      4125
+    ],
+    "turnRateDeg": [
+      90,
+      58,
+      190
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 2.1,
+      "thrust": 2.6,
+      "turn": 0.55,
+      "seconds": 4.5,
+      "rechargeSeconds": 8,
+      "rechargeDelay": 0.8
+    }
+  },
+  "durability": {
+    "hull": 125,
+    "shield": 130,
+    "shieldRecharge": 16,
+    "shieldDelay": 4
+  },
+  "collision": {
+    "kind": "auto"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      6.5,
+      27.2
+    ],
+    "chaseLook": [
+      0,
+      4,
+      -70
+    ],
+    "chaseFov": 58,
+    "cockpitFov": 70,
+    "cockpit": "halberd-cockpit"
+  },
+  "weapons": {
+    "capacitor": 130,
+    "recharge": 24,
+    "decoys": 6,
+    "primary": [
+      {
+        "weapon": "particle-accelerator",
+        "size": 3,
+        "hardpoints": [
+          "gun-0l",
+          "gun-0r"
+        ]
+      },
+      {
+        "weapon": "pulse-laser",
+        "size": 2,
+        "hardpoints": [
+          "gun-1l",
+          "gun-1r"
+        ]
+      }
+    ],
+    "secondary": [
+      {
+        "weapon": "seeker",
+        "size": 3,
+        "ammo": 8,
+        "hardpoints": [
+          "rail-0l",
+          "rail-0r"
+        ]
+      }
+    ]
+  },
+  "signature": 0.9,
+  "radar": 4200,
+  "power": 16,
+  "jamming": 0.2,
+  "market": {
+    "price": 42000,
+    "rank": 5
+  }
+}

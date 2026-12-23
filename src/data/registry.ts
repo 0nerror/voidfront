@@ -17,7 +17,10 @@ import {
   type LightingDef,
   type SectorDef,
   type ShipDef,
+  themeSchema,
 } from './schemas';
+import { economySchema, moduleSchema } from './economy';
+import { campaignSchema, characterSchema, endingSchema, loreSchema, missionSchema } from './story';
 
 type JsonModules = Record<string, unknown>;
 
@@ -33,6 +36,14 @@ const weaponFiles = import.meta.glob('@data/weapons/*.json', { eager: true, impo
 const doctrineFiles = import.meta.glob('@data/ai/*.json', { eager: true, import: 'default' });
 const difficultyFiles = import.meta.glob('@data/difficulty/*.json', { eager: true, import: 'default' });
 const soundFiles = import.meta.glob('@data/audio/*.json', { eager: true, import: 'default' });
+const characterFiles = import.meta.glob('@data/characters/*.json', { eager: true, import: 'default' });
+const missionFiles = import.meta.glob('@data/missions/**/*.json', { eager: true, import: 'default' });
+const campaignFiles = import.meta.glob('@data/campaigns/*.json', { eager: true, import: 'default' });
+const endingFiles = import.meta.glob('@data/endings/*.json', { eager: true, import: 'default' });
+const loreFiles = import.meta.glob('@data/lore/*.json', { eager: true, import: 'default' });
+const moduleFiles = import.meta.glob('@data/modules/*.json', { eager: true, import: 'default' });
+const economyFiles = import.meta.glob('@data/economy/*.json', { eager: true, import: 'default' });
+const themeFiles = import.meta.glob('@data/music/*.json', { eager: true, import: 'default' });
 const bindingFiles = import.meta.glob('@data/input/*.json', { eager: true, import: 'default' });
 
 export class Registry<T extends { id: string }> {
@@ -99,6 +110,14 @@ export const weapons = new Registry('weapon', parseModules('weapon', weaponSchem
 export const doctrines = new Registry('doctrine', parseModules('doctrine', doctrineSchema, doctrineFiles));
 export const difficulties = new Registry('difficulty', parseModules('difficulty', difficultySchema, difficultyFiles));
 export const soundSets = new Registry('sound set', parseModules('sound set', soundSetSchema, soundFiles));
+export const themes = new Registry('music theme', parseModules('music theme', themeSchema, themeFiles));
+export const characters = new Registry('character', parseModules('character', characterSchema, characterFiles));
+export const missions = new Registry('mission', parseModules('mission', missionSchema, missionFiles));
+export const campaigns = new Registry('campaign', parseModules('campaign', campaignSchema, campaignFiles));
+export const endings = new Registry('ending', parseModules('ending', endingSchema, endingFiles));
+export const lore = new Registry('database entry', parseModules('database entry', loreSchema, loreFiles));
+export const modules = new Registry('module', parseModules('module', moduleSchema, moduleFiles));
+export const economies = new Registry('economy', parseModules('economy', economySchema, economyFiles));
 
 // Cross-references are checked at boot, for the same reason shapes are.
 for (const ship of ships.all()) {

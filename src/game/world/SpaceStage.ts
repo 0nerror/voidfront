@@ -1,6 +1,6 @@
 import { Vector3 } from 'three';
 import { factions, lightingPresets } from '@/data/registry';
-import type { EnvironmentDef } from '@/data/schemas';
+import type { EnvironmentDef, Livery } from '@/data/schemas';
 import { Disposer, type Disposable } from '../core/Disposer';
 import { EffectsSystem } from '../effects/EffectsSystem';
 import { Backdrop } from '../environment/Backdrop';
@@ -53,6 +53,8 @@ export class SpaceStage implements Disposable {
   dust!: SpaceDust;
   effects!: EffectsSystem;
   disposed = false;
+  private sky: NebulaBaker | null = null;
+  private place: string | null = null;
   private readonly adaptive = new AdaptiveResolution();
   private readonly viewport = { width: 1280, height: 720, dpr: 1 };
   private readonly fps = { time: 0, frames: 0 };
@@ -60,16 +62,18 @@ export class SpaceStage implements Disposable {
 
   constructor(
     canvas: HTMLCanvasElement,
-    private readonly environment: EnvironmentDef,
     private readonly options: StageOptions = {},
   ) {
     this.pipeline = new RenderPipeline(canvas, options.shadowSize ?? 2048);
   }
 
-  /** Bake the sky and add the scenery. Resolves false if disposed part-way. */
-  async load(liveries: { debris: string; missile: string }, progress: Progress): Promise<boolean> {
+  /** Go somewhere: bake its sky and put up its scenery. Resolves false if disposed part-way. */
+  async enter(environment: EnvironmentDef, progress: Progress): Promise<boolean> {
+    if (this.place === environment.id) return true;
     const { shared, renderer, world, backdrop } = this.pipeline;
-    const baker = this.disposer.add(new NebulaBaker(this.environment.nebula, this.options.nebulaSize ?? 1536));
+    // One sky at a time: a baked cube is the largest thing in video memory
+    this.leave();
+    const baker = (this.sky = new NebulaBaker(environment.nebula, this.options.nebulaSize ?? 1536));
     while (!baker.done) {
       progress(baker.progress, 'Painting the nebula');
       await breathe();
@@ -77,15 +81,31 @@ export class SpaceStage implements Disposable {
       baker.bakeNextFace(renderer);
     }
     shared.sky.uSkyCube.value = baker.target.texture;
-    this.backdrop = this.disposer.add(new Backdrop(shared, this.environment, factions.get('ancient').livery));
+    this.backdrop = new Backdrop(shared, environment, factions.get('ancient').livery);
     backdrop.add(this.backdrop.group);
-    this.dust = this.disposer.add(new SpaceDust(shared, this.environment.dust));
+    this.dust = new SpaceDust(shared, environment.dust);
     world.add(this.dust.mesh);
-    this.effects = this.disposer.add(
-      new EffectsSystem(shared, factions.get(liveries.debris).livery, factions.get(liveries.missile).livery),
-    );
-    world.add(this.effects.group);
+    if (!this.effects) {
+      const { livery } = factions.get('veyr');
+      this.effects = this.disposer.add(new EffectsSystem(shared, livery, livery));
+      world.add(this.effects.group);
+    }
+    this.place = environment.id;
     return true;
+  }
+
+  /** Whose wreckage flies about, and whose missiles. */
+  setLiveries(debris: Livery, missile: Livery): void {
+    this.effects.setLiveries(debris, missile);
+  }
+
+  private leave(): void {
+    if (this.place !== null) {
+      this.backdrop.dispose();
+      this.dust.dispose();
+    }
+    this.sky?.dispose();
+    this.sky = this.place = null;
   }
 
   applyLighting(id: string): void {
@@ -138,6 +158,7 @@ export class SpaceStage implements Disposable {
 
   dispose(): void {
     this.disposed = true;
+    this.leave();
     this.disposer.dispose();
     this.models.dispose();
     this.pipeline.dispose();

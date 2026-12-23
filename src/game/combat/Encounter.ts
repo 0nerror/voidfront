@@ -3,7 +3,8 @@ import { doctrines } from '@/data/registry';
 import type { DifficultyDef, EncounterDef } from '@/data/schemas';
 import { Squadron } from '../ai/Squadron';
 import type { Random } from '../core/random';
-import type { CollisionBody, CollisionWorld } from '../physics/CollisionWorld';
+import { clearSpot } from '../mission/Units';
+import type { CollisionWorld } from '../physics/CollisionWorld';
 import type { Craft } from './Craft';
 import type { SimEvent } from './events';
 
@@ -130,14 +131,4 @@ export class Encounter {
     }
     events.push({ type: 'wave', index: this.wave, count: this.remaining, total: this.groups.length });
   }
-}
-
-/** The nearest spot to `wanted` that is not inside a rock. */
-function clearSpot(wanted: Vector3, reach: number, world: CollisionWorld, rng: Random): Vector3 {
-  const found: CollisionBody[] = [];
-  const spot = wanted.clone();
-  for (let spread = 20; world.near(spot, reach + 15, found).length > 0 && spread < 900; spread += 12) {
-    spot.copy(wanted).add(new Vector3(rng.range(-spread, spread), rng.range(-spread, spread), rng.range(-spread, spread)));
-  }
-  return spot;
 }

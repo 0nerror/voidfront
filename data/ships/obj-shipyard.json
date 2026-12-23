@@ -1,0 +1,110 @@
+{
+  "id": "obj-shipyard",
+  "name": "Dominion yard",
+  "faction": "veyr",
+  "class": "station",
+  "role": "Shipyard",
+  "lengthMeters": 502,
+  "description": "Keels go in at one end.",
+  "model": {
+    "kind": "kit",
+    "style": "veyr",
+    "shape": {
+      "kind": "object",
+      "form": "station",
+      "size": 460,
+      "seed": 1
+    }
+  },
+  "render": {
+    "inkClass": "capital",
+    "panelScale": 9.2,
+    "panelLine": 0.153
+  },
+  "engine": {
+    "plumeLength": 1,
+    "plumeRadius": 0.5
+  },
+  "flight": {
+    "mass": 389344,
+    "maxSpeed": 30,
+    "mainThrust": 1557376,
+    "retroThrust": 1323770,
+    "lateralThrust": 2102458,
+    "rotationalInertia": [
+      6859730939,
+      10690489775,
+      3919846251
+    ],
+    "torque": [
+      44588251102,
+      48107203986,
+      58797693761
+    ],
+    "turnRateDeg": [
+      20,
+      20,
+      20
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 2.1,
+      "thrust": 2.6,
+      "turn": 0.55,
+      "seconds": 4.5,
+      "rechargeSeconds": 8,
+      "rechargeDelay": 0.8
+    }
+  },
+  "durability": {
+    "hull": 8000,
+    "shield": 2500,
+    "shieldRecharge": 25.0,
+    "shieldDelay": 10
+  },
+  "collision": {
+    "kind": "mesh"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      184,
+      736
+    ],
+    "chaseLook": [
+      0,
+      0,
+      -460
+    ],
+    "chaseFov": 50,
+    "cockpitFov": 70
+  },
+  "signature": 1,
+  "capital": {
+    "subsystems": [
+      {
+        "kind": "shields",
+        "name": "Shield generator",
+        "at": [
+          0,
+          120,
+          0
+        ],
+        "radius": 90,
+        "hull": 900
+      },
+      {
+        "kind": "engines",
+        "name": "Reactor",
+        "at": [
+          0,
+          -130,
+          0
+        ],
+        "radius": 100,
+        "hull": 1100
+      }
+    ],
+    "turrets": []
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "id": "obj-pod",
+  "name": "Escape pod",
+  "faction": "terran",
+  "class": "object",
+  "role": "Escape pod",
+  "lengthMeters": 4.8,
+  "description": "Air for nine hours and a light.",
+  "model": {
+    "kind": "kit",
+    "style": "terran",
+    "shape": {
+      "kind": "object",
+      "form": "pod",
+      "size": 5,
+      "seed": 1
+    }
+  },
+  "render": {
+    "inkClass": "fighter",
+    "panelScale": 0.6,
+    "panelLine": 0.016
+  },
+  "engine": {
+    "plumeLength": 1,
+    "plumeRadius": 0.5
+  },
+  "flight": {
+    "mass": 4,
+    "maxSpeed": 30,
+    "mainThrust": 16,
+    "retroThrust": 13.6,
+    "lateralThrust": 21.6,
+    "rotationalInertia": [
+      8.326,
+      12.976,
+      4.758
+    ],
+    "torque": [
+      54.122,
+      58.393,
+      71.369
+    ],
+    "turnRateDeg": [
+      20,
+      20,
+      20
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 2.1,
+      "thrust": 2.6,
+      "turn": 0.55,
+      "seconds": 4.5,
+      "rechargeSeconds": 8,
+      "rechargeDelay": 0.8
+    }
+  },
+  "durability": {
+    "hull": 60,
+    "shield": 1,
+    "shieldRecharge": 0.1,
+    "shieldDelay": 10
+  },
+  "collision": {
+    "kind": "auto"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      2,
+      8
+    ],
+    "chaseLook": [
+      0,
+      0,
+      -5
+    ],
+    "chaseFov": 50,
+    "cockpitFov": 70
+  },
+  "signature": 1
+}

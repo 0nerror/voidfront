@@ -1,0 +1,99 @@
+{
+  "id": "obj-relay",
+  "name": "Relay",
+  "faction": "terran",
+  "class": "object",
+  "role": "Communications relay",
+  "lengthMeters": 82.5,
+  "description": "A quarter of the sector talks through this.",
+  "model": {
+    "kind": "kit",
+    "style": "terran",
+    "shape": {
+      "kind": "object",
+      "form": "relay",
+      "size": 130,
+      "seed": 1
+    }
+  },
+  "render": {
+    "inkClass": "capital",
+    "panelScale": 2.6,
+    "panelLine": 0.043
+  },
+  "engine": {
+    "plumeLength": 1,
+    "plumeRadius": 0.5
+  },
+  "flight": {
+    "mass": 8788,
+    "maxSpeed": 30,
+    "mainThrust": 35152,
+    "retroThrust": 29879,
+    "lateralThrust": 47455,
+    "rotationalInertia": [
+      12366155,
+      19271930,
+      7066374
+    ],
+    "torque": [
+      80380007,
+      86723684,
+      105995614
+    ],
+    "turnRateDeg": [
+      20,
+      20,
+      20
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 2.1,
+      "thrust": 2.6,
+      "turn": 0.55,
+      "seconds": 4.5,
+      "rechargeSeconds": 8,
+      "rechargeDelay": 0.8
+    }
+  },
+  "durability": {
+    "hull": 2200,
+    "shield": 600,
+    "shieldRecharge": 6.0,
+    "shieldDelay": 10
+  },
+  "collision": {
+    "kind": "mesh"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      52,
+      208
+    ],
+    "chaseLook": [
+      0,
+      0,
+      -130
+    ],
+    "chaseFov": 50,
+    "cockpitFov": 70
+  },
+  "signature": 1,
+  "capital": {
+    "subsystems": [
+      {
+        "kind": "command",
+        "name": "Dish",
+        "at": [
+          0,
+          28,
+          -20
+        ],
+        "radius": 52,
+        "hull": 700
+      }
+    ],
+    "turrets": []
+  }
+}

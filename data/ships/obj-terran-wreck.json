@@ -1,0 +1,83 @@
+{
+  "id": "obj-terran-wreck",
+  "name": "TCS Cassander",
+  "faction": "terran",
+  "class": "object",
+  "role": "Wreck of the Cassander",
+  "lengthMeters": 210,
+  "description": "Lost with all hands, nine years ago. The logs say it was a drive failure.",
+  "model": {
+    "kind": "kit",
+    "style": "terran",
+    "shape": {
+      "kind": "object",
+      "form": "wreck",
+      "size": 190,
+      "seed": 9
+    }
+  },
+  "render": {
+    "inkClass": "capital",
+    "panelScale": 3.8,
+    "panelLine": 0.063
+  },
+  "engine": {
+    "plumeLength": 1,
+    "plumeRadius": 0.5
+  },
+  "flight": {
+    "mass": 27436,
+    "maxSpeed": 30,
+    "mainThrust": 109744,
+    "retroThrust": 93282,
+    "lateralThrust": 148154,
+    "rotationalInertia": [
+      82468088,
+      128521696,
+      47124622
+    ],
+    "torque": [
+      536042575,
+      578347633,
+      706869329
+    ],
+    "turnRateDeg": [
+      20,
+      20,
+      20
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 2.1,
+      "thrust": 2.6,
+      "turn": 0.55,
+      "seconds": 4.5,
+      "rechargeSeconds": 8,
+      "rechargeDelay": 0.8
+    }
+  },
+  "durability": {
+    "hull": 3000,
+    "shield": 1,
+    "shieldRecharge": 0.1,
+    "shieldDelay": 10
+  },
+  "collision": {
+    "kind": "mesh"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      76,
+      304
+    ],
+    "chaseLook": [
+      0,
+      0,
+      -190
+    ],
+    "chaseFov": 50,
+    "cockpitFov": 70
+  },
+  "signature": 1
+}

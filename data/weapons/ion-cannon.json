@@ -1,0 +1,25 @@
+{
+  "id": "ion-cannon",
+  "name": "Ion cannon",
+  "kind": "gun",
+  "sound": "ion",
+  "description": "Strips shields, stuns systems, and barely marks the paint.",
+  "damage": 6,
+  "shieldFactor": 2.3,
+  "hullFactor": 0.25,
+  "speed": 560,
+  "range": 850,
+  "shotsPerSecond": 8,
+  "energy": 4,
+  "spreadDeg": 0.25,
+  "gimbalDeg": 3,
+  "size": 2,
+  "rank": 2,
+  "bolt": {
+    "color": "#9ff6ff",
+    "radius": 0.4,
+    "length": 14
+  },
+  "disrupt": 0.32,
+  "price": 3800
+}

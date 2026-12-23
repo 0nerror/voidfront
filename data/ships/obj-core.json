@@ -1,0 +1,83 @@
+{
+  "id": "obj-core",
+  "name": "Data core",
+  "faction": "ancient",
+  "class": "object",
+  "role": "Builder data core",
+  "lengthMeters": 6,
+  "description": "Warm to the touch. It should not be.",
+  "model": {
+    "kind": "kit",
+    "style": "ancient",
+    "shape": {
+      "kind": "object",
+      "form": "crate",
+      "size": 6,
+      "seed": 1
+    }
+  },
+  "render": {
+    "inkClass": "fighter",
+    "panelScale": 0.6,
+    "panelLine": 0.016
+  },
+  "engine": {
+    "plumeLength": 1,
+    "plumeRadius": 0.5
+  },
+  "flight": {
+    "mass": 4,
+    "maxSpeed": 30,
+    "mainThrust": 16,
+    "retroThrust": 13.6,
+    "lateralThrust": 21.6,
+    "rotationalInertia": [
+      11.99,
+      18.686,
+      6.851
+    ],
+    "torque": [
+      77.935,
+      84.086,
+      103
+    ],
+    "turnRateDeg": [
+      20,
+      20,
+      20
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 2.1,
+      "thrust": 2.6,
+      "turn": 0.55,
+      "seconds": 4.5,
+      "rechargeSeconds": 8,
+      "rechargeDelay": 0.8
+    }
+  },
+  "durability": {
+    "hull": 80,
+    "shield": 1,
+    "shieldRecharge": 0.1,
+    "shieldDelay": 10
+  },
+  "collision": {
+    "kind": "auto"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      2,
+      10
+    ],
+    "chaseLook": [
+      0,
+      0,
+      -6
+    ],
+    "chaseFov": 50,
+    "cockpitFov": 70
+  },
+  "signature": 1
+}

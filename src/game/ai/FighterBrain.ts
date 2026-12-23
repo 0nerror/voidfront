@@ -1,7 +1,7 @@
 import { Quaternion, Vector3 } from 'three';
 import type { DifficultyDef, DoctrineDef } from '@/data/schemas';
 import type { Craft } from '../combat/Craft';
-import { angleOff, leadPoint } from '../combat/targeting';
+import { angleOff, leadPoint, sightPoint } from '../combat/targeting';
 import { clamp } from '../core/math';
 import type { Random } from '../core/random';
 import type { CollisionWorld } from '../physics/CollisionWorld';
@@ -14,6 +14,8 @@ const DEG = Math.PI / 180;
 const GUNSIGHT = 6 * DEG;
 /** Passes closer than this, metres, are treated as a collision in the making. */
 const MERGE_ROOM = 26;
+/** Metres from the point under attack at which a run on a large ship ends. */
+const BIG_BREAK = 260;
 /** Seconds by which steerNose trails a steadily moving heading. */
 const TRACKING_LAG = 0.28;
 
@@ -29,6 +31,8 @@ export class FighterBrain {
   /** Ship to keep station on while forming up, and the slot to hold. */
   leader: Craft | null = null;
   readonly slot = new Vector3();
+  /** Somewhere to be when there is nobody to fight, and how fast that place is moving. */
+  post: { position: Vector3; speed: number } | null = null;
   private clock = 0;
   private until = 0;
   private burst = 0;
@@ -37,6 +41,7 @@ export class FighterBrain {
   private nextMissile: number;
   private nextWeave = 0;
   private judged = false;
+  private quarry: Craft | null = null;
   private tracking = false;
   private readonly sweep = new Vector3();
   private readonly lastHeading = new Vector3();
@@ -72,7 +77,10 @@ export class FighterBrain {
       return;
     }
     const { position } = craft.flight;
-    this.to.copy(target.flight.position).sub(position);
+    if (target !== this.quarry) this.engage(target);
+    if (target.large && craft.targetPart && craft.targetPart.hull <= 0) this.pickPart(target);
+    const breakRange = target.large ? BIG_BREAK : this.doctrine.breakRange;
+    sightPoint(craft, target, this.to).sub(position);
     const distance = this.to.length();
     this.react(dt, target, distance);
 
@@ -87,11 +95,11 @@ export class FighterBrain {
       case 'attack':
         this.press(target, distance);
         boost = distance > this.doctrine.engageRange * 1.3 && angleOff(craft, this.lead) < 0.25;
-        if (distance < this.doctrine.breakRange || this.clock > this.until) this.enter('extend');
+        if (distance < breakRange || this.clock > this.until) this.enter('extend');
         else if (!this.cleared) this.enter('hold');
         break;
       case 'hold':
-        this.circle(distance);
+        this.circle(target, distance);
         if (this.cleared) this.enter('attack');
         break;
       case 'extend':
@@ -116,7 +124,7 @@ export class FighterBrain {
 
     if (this.mood === 'attack') this.anticipate(dt);
     else this.tracking = false;
-    const crowded = this.keepClear(target);
+    const crowded = !target.large && this.keepClear(target);
     const out = position.length() / bounds;
     if (out > 0.85) this.heading.addScaledVector(position, -clamp((out - 0.85) * 12, 0, 2.5) / position.length()).normalize();
     const danger = avoidObstacles(craft.flight, world, this.heading);
@@ -158,6 +166,22 @@ export class FighterBrain {
       this.gunned = -1.2; // think about it again only after a while
       if (rng.next() < skill.evade) this.enter('evade');
     }
+  }
+
+  /** A new target: choose the weapon for it, and on a large ship, a place to hit. */
+  private engage(target: Craft): void {
+    this.quarry = target;
+    this.craft.arms.choose(target);
+    this.craft.targetPart = null;
+    if (target.large) this.pickPart(target);
+  }
+
+  private pickPart(target: Craft): void {
+    const systems = target.parts.filter((p) => p.hull > 0);
+    const main = systems.filter((p) => p.kind !== 'turret');
+    // Better pilots go for what matters
+    const from = main.length > 0 && this.rng.next() < 0.35 + this.skill.nerve * 0.5 ? main : systems;
+    this.craft.targetPart = from.length > 0 ? this.rng.pick(from) : null;
   }
 
   private enter(mood: Mood): void {
@@ -204,11 +228,25 @@ export class FighterBrain {
   // ------------------------------------------------------------------ manoeuvres
   // Each sets `heading` (unit) and throttle.
 
+  /** Nobody to fight: go to the post and keep pace with it, or fly straight on. */
   private cruise(world: CollisionWorld): void {
-    this.craft.flight.getForward(this.heading);
+    const { craft, post } = this;
+    const { flight, controls } = craft;
+    this.mood = 'form';
+    this.quarry = null;
+    flight.getForward(this.heading);
     this.heading.y *= 0.96;
-    avoidObstacles(this.craft.flight, world, this.heading.normalize());
-    steerNose(this.craft.flight, this.heading, this.craft.controls);
+    if (post) {
+      this.to.copy(this.slot).applyQuaternion(flight.quaternion).add(post.position).sub(flight.position);
+      const distance = this.to.length();
+      if (distance > 90) this.heading.lerp(this.to.divideScalar(distance), clamp(distance / 260, 0.25, 1));
+      controls.throttle = clamp((post.speed + distance * 0.35) / flight.def.maxSpeed, 0.18, 1);
+      controls.boost = distance > 1100 && flight.boostCharge > 0.3 && !flight.boosting ? true : flight.boosting && distance > 700;
+    }
+    const danger = avoidObstacles(flight, world, this.heading.normalize());
+    if (danger > 0.4) controls.throttle = Math.min(controls.throttle, 0.5);
+    const off = steerNose(flight, this.heading, controls);
+    if (off > 0.4) controls.boost = false;
   }
 
   private keepStation(distance: number): boolean {
@@ -237,7 +275,7 @@ export class FighterBrain {
     this.heading.copy(this.lead).sub(flight.position).normalize();
     const off = angleOff(craft, this.lead);
     // Settle in behind instead of flashing past
-    const pace = target.flight.speed / flight.def.maxSpeed;
+    const pace = target.large ? 0.7 : target.flight.speed / flight.def.maxSpeed;
     c.throttle = clamp(pace + (distance - 220) / 300, 0.3, 0.6 + this.skill.nerve * 0.4);
 
     if (this.clock > this.burst + doctrine.burstSeconds + doctrine.burstPause) this.burst = this.clock;
@@ -246,17 +284,20 @@ export class FighterBrain {
     c.firePrimary = inBurst && !!gun && distance < Math.min(doctrine.engageRange, gun.range * 0.92) && off < cone;
 
     const mount = arms.missile;
-    if (mount && mount.ammo > 0 && this.clock > this.nextMissile && arms.lock >= 1 && distance > 220) {
+    if (!mount || mount.ammo === 0 || this.clock < this.nextMissile) return;
+    const ready = mount.weapon.guidance === 'seeking' ? arms.lock >= 1 && distance > 220 : distance < 520 && distance > 120 && off < 1.6 * DEG;
+    if (ready) {
       c.fireSecondary = true;
-      this.nextMissile = this.clock + this.skill.missileSeconds * this.rng.range(0.8, 1.4);
+      // Bombers exist to empty their racks
+      this.nextMissile = this.clock + this.skill.missileSeconds * (target.large ? 0.35 : 1) * this.rng.range(0.8, 1.4);
     }
   }
 
   /** Waiting for a turn: orbit at stand-off range, nose never quite on the target. */
-  private circle(distance: number): void {
+  private circle(target: Craft, distance: number): void {
     const outward = this.weave.copy(this.to).negate().divideScalar(Math.max(distance, 1));
     this.heading.set(0, this.side, 0.35).cross(outward).normalize();
-    this.heading.addScaledVector(outward, clamp((this.doctrine.standoff - distance) / 260, -1.2, 1.2)).normalize();
+    this.heading.addScaledVector(outward, clamp((this.doctrine.standoff + (target.large ? 500 : 0) - distance) / 260, -1.2, 1.2)).normalize();
     this.craft.controls.throttle = 0.62 + this.skill.nerve * 0.2;
   }
 

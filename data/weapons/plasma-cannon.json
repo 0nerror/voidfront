@@ -1,0 +1,24 @@
+{
+  "id": "plasma-cannon",
+  "name": "Plasma cannon",
+  "kind": "gun",
+  "sound": "plasma",
+  "description": "Slow bolts of something very hot. Shields smear it; hulls do not survive it.",
+  "damage": 26,
+  "shieldFactor": 0.7,
+  "hullFactor": 1.5,
+  "speed": 440,
+  "range": 800,
+  "shotsPerSecond": 3.5,
+  "energy": 9,
+  "spreadDeg": 0.3,
+  "gimbalDeg": 2,
+  "size": 2,
+  "rank": 2,
+  "bolt": {
+    "color": "#a6ff3c",
+    "radius": 0.55,
+    "length": 12
+  },
+  "price": 3600
+}

@@ -1,0 +1,83 @@
+{
+  "id": "obj-beacon",
+  "name": "Sensor buoy",
+  "faction": "terran",
+  "class": "object",
+  "role": "Sensor buoy",
+  "lengthMeters": 11,
+  "description": "Listens, and tells.",
+  "model": {
+    "kind": "kit",
+    "style": "terran",
+    "shape": {
+      "kind": "object",
+      "form": "beacon",
+      "size": 11,
+      "seed": 1
+    }
+  },
+  "render": {
+    "inkClass": "fighter",
+    "panelScale": 0.6,
+    "panelLine": 0.016
+  },
+  "engine": {
+    "plumeLength": 1,
+    "plumeRadius": 0.5
+  },
+  "flight": {
+    "mass": 5,
+    "maxSpeed": 30,
+    "mainThrust": 20,
+    "retroThrust": 17.0,
+    "lateralThrust": 27.0,
+    "rotationalInertia": [
+      50.375,
+      78.506,
+      28.786
+    ],
+    "torque": [
+      327,
+      353,
+      432
+    ],
+    "turnRateDeg": [
+      20,
+      20,
+      20
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 2.1,
+      "thrust": 2.6,
+      "turn": 0.55,
+      "seconds": 4.5,
+      "rechargeSeconds": 8,
+      "rechargeDelay": 0.8
+    }
+  },
+  "durability": {
+    "hull": 90,
+    "shield": 1,
+    "shieldRecharge": 0.1,
+    "shieldDelay": 10
+  },
+  "collision": {
+    "kind": "auto"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      4,
+      18
+    ],
+    "chaseLook": [
+      0,
+      0,
+      -11
+    ],
+    "chaseFov": 50,
+    "cockpitFov": 70
+  },
+  "signature": 1
+}

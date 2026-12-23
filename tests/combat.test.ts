@@ -20,8 +20,8 @@ const seeker = weapons.get('seeker') as MissileDef;
 class Range {
   readonly world = new CollisionWorld();
   readonly ordnance = new Ordnance();
-  readonly player = new Craft(0, halberd, 'friendly', modelOf(halberd).hardpoints);
-  readonly enemy = new Craft(1, falx, 'hostile', modelOf(falx).hardpoints);
+  readonly player = new Craft(0, halberd, 'friendly', modelOf(halberd));
+  readonly enemy = new Craft(1, falx, 'hostile', modelOf(falx));
   readonly events: SimEvent[] = [];
 
   constructor(distance: number, enemySpeed = 0) {
@@ -202,7 +202,7 @@ describe('missiles', () => {
 describe('targeting', () => {
   it('picks what is under the crosshair, and cycles through the rest', () => {
     const at = (x: number, z: number, id: number) => {
-      const c = new Craft(id, falx, 'hostile', modelOf(falx).hardpoints);
+      const c = new Craft(id, falx, 'hostile', modelOf(falx));
       c.place(new Vector3(x, 0, z), new Quaternion(), 0);
       return c;
     };

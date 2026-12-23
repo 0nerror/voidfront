@@ -1,0 +1,23 @@
+{
+  "id": "builder-ray",
+  "name": "Builder ray",
+  "kind": "gun",
+  "sound": "particle",
+  "description": "",
+  "damage": 30,
+  "shieldFactor": 1,
+  "hullFactor": 1,
+  "speed": 900,
+  "range": 1700,
+  "shotsPerSecond": 1.1,
+  "energy": 0,
+  "spreadDeg": 0.2,
+  "gimbalDeg": 180,
+  "size": 1,
+  "rank": 0,
+  "bolt": {
+    "color": "#8affea",
+    "radius": 0.8,
+    "length": 60
+  }
+}

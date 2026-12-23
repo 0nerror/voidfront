@@ -1,0 +1,146 @@
+{
+  "id": "khx-mule",
+  "name": "Mule",
+  "faction": "kharad",
+  "class": "transport",
+  "role": "Ore hauler",
+  "lengthMeters": 95.4,
+  "description": "Insured by nobody.",
+  "model": {
+    "kind": "kit",
+    "style": "kharad",
+    "shape": {
+      "kind": "capital",
+      "length": 98,
+      "beam": 14,
+      "height": 10,
+      "waist": 0.5,
+      "nose": 0.6,
+      "seed": 15,
+      "bridge": {
+        "z": 26,
+        "width": 9,
+        "height": 8,
+        "length": 12
+      },
+      "pods": [
+        {
+          "at": [
+            17,
+            0,
+            -2
+          ],
+          "length": 48,
+          "radius": 5.4
+        }
+      ],
+      "engines": [
+        {
+          "at": [
+            6,
+            0,
+            43
+          ],
+          "radius": 4
+        }
+      ],
+      "turrets": [
+        {
+          "id": "pd-0",
+          "z": -16,
+          "angle": 0,
+          "size": 1.1
+        }
+      ]
+    }
+  },
+  "render": {
+    "inkClass": "capital",
+    "panelScale": 3,
+    "panelLine": 0.07
+  },
+  "engine": {
+    "plumeLength": 19.6,
+    "plumeRadius": 3.8
+  },
+  "flight": {
+    "mass": 5647,
+    "maxSpeed": 52,
+    "mainThrust": 50823,
+    "retroThrust": 43200,
+    "lateralThrust": 68611,
+    "rotationalInertia": [
+      4515729,
+      7037500,
+      2580417
+    ],
+    "torque": [
+      496530,
+      859793,
+      283732
+    ],
+    "turnRateDeg": [
+      9,
+      10,
+      9
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 1.25,
+      "thrust": 1.5,
+      "turn": 0.8,
+      "seconds": 20,
+      "rechargeSeconds": 60,
+      "rechargeDelay": 5
+    }
+  },
+  "durability": {
+    "hull": 1200,
+    "shield": 150,
+    "shieldRecharge": 8,
+    "shieldDelay": 10
+  },
+  "collision": {
+    "kind": "mesh"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      24,
+      113
+    ],
+    "chaseLook": [
+      0,
+      5,
+      -78
+    ],
+    "chaseFov": 50,
+    "cockpitFov": 70
+  },
+  "capital": {
+    "subsystems": [
+      {
+        "kind": "engines",
+        "name": "Engines",
+        "at": [
+          0,
+          0,
+          41.16
+        ],
+        "radius": 19.6,
+        "hull": 300
+      }
+    ],
+    "turrets": [
+      {
+        "weapon": "point-defence",
+        "prefix": "pd",
+        "hull": 55,
+        "turnRateDeg": 90,
+        "prefers": "fighter"
+      }
+    ]
+  },
+  "signature": 1.2,
+  "radar": 3000
+}

@@ -1,0 +1,23 @@
+{
+  "id": "point-defence",
+  "name": "Point defence",
+  "kind": "gun",
+  "sound": "laser",
+  "description": "",
+  "damage": 4,
+  "shieldFactor": 1,
+  "hullFactor": 1,
+  "speed": 640,
+  "range": 900,
+  "shotsPerSecond": 5,
+  "energy": 0,
+  "spreadDeg": 0.5,
+  "gimbalDeg": 180,
+  "size": 1,
+  "rank": 0,
+  "bolt": {
+    "color": "#ffd27a",
+    "radius": 0.26,
+    "length": 14
+  }
+}

@@ -8,7 +8,7 @@ import {
   loft,
   MeshBuilder,
   place,
-  plate,
+
   rectRing,
   rod,
   type Ring,
@@ -52,9 +52,17 @@ export function buildVeyrBasilarch(): ShipModel {
     [118, 38, 48, 1], [-118, 38, 48, 1], [128, 32, 128, 1], [-128, 32, 128, 1],
     [70, 33, -140, 0.8], [-70, 33, -140, 0.8],
   ];
-  turrets.forEach(([x, y, z, s], i) => {
-    turret(b, x, y, z, s);
-    hardpoints.push({ id: `battery-${i}`, kind: 'turret', position: v(x, y + 9 * s, z - 26 * s), direction: v(0, 0, -1) });
+  const deck = (id: string, x: number, y: number, z: number, size: number, up: Vector3) =>
+    hardpoints.push({ id, kind: 'turret', position: v(x, y, z), direction: v(0, 0, -1), up, size });
+  turrets.forEach(([x, y, z, s], i) => deck(`battery-${i}`, x, y, z, 4.4 * s, v(0, 1, 0)));
+  // Point defence along the flanks, seated on whatever the keel is doing there
+  [0.9, 2.1, 3.2, 4.4].forEach((s, i) => {
+    for (const [j, u] of [2.4, 4.6].entries()) {
+      const p = keel.point(s, u);
+      const n = keel.normal(s, u);
+      deck(`pd-${i}${j}r`, p.x, p.y, p.z, 2.4, n);
+      deck(`pd-${i}${j}l`, -p.x, p.y, p.z, 2.4, v(-n.x, n.y, n.z));
+    }
   });
   hardpoints.push({ id: 'siege-lance', kind: 'gun', position: v(0, 0, -300), direction: v(0, 0, -1) });
 
@@ -259,21 +267,6 @@ function engines(b: MeshBuilder): ShipModel['nozzles'] {
     }
   }
   return list.map(([x, y, z, s]) => ({ position: v(x, y, z + 34 * s), scale: s }));
-}
-
-function turret(b: MeshBuilder, x: number, y: number, z: number, s: number): void {
-  const m = place(x, y, z, {}, s);
-  const add = (soup: Parameters<MeshBuilder['add']>[0], p: Paint, local = new Matrix4()) =>
-    b.add(soup, p, { at: m.clone().multiply(local), crease: 20 });
-  const upright = new Matrix4().makeRotationX(-Math.PI / 2);
-  add(lathe([[13, -8], [13, 3], [11, 4]], 14), GOLD, upright);
-  add(loft([rectRing(12, 8, 2, -13, 0, 7), rectRing(19, 12, 3, -3, 0, 8.5), rectRing(18, 11, 3, 10, 0, 8), rectRing(12, 7, 2, 15, 0, 7)]), RED);
-  add(plate([[-7, -8], [7, -8], [6, 8], [-6, 8]], 1.8, 0.8), HULL, at(0, 13.6, 0));
-  for (const dx of [-4.6, 4.6]) {
-    add(rod(v(dx, 8, -10), v(dx, 8.6, -34), 1.5, 8, 1.15), paint('metal'));
-    add(rod(v(dx, 8, -10), v(dx, 8.2, -19), 2.3, 8, 2), paint('trim'));
-    add(rod(v(dx, 8.5, -31), v(dx, 8.65, -36), 1.9, 8), paint('trim'));
-  }
 }
 
 function greebles(b: MeshBuilder, keel: Body, rng: Random): void {

@@ -1,18 +1,22 @@
-import { Mesh, Vector3 } from 'three';
-import { difficulties, doctrines, environments, factions, sectors, ships } from '@/data/registry';
+import { Mesh, Vector2, Vector3 } from 'three';
+import { difficulties, environments, factions, sectors } from '@/data/registry';
 import type { Action, ShipDef } from '@/data/schemas';
-import { FighterBrain } from '../ai/FighterBrain';
+import { MissionPilot } from '../ai/MissionPilot';
 import { AudioDirector } from '../audio/AudioDirector';
 import { neutralPilot } from '../combat/Craft';
 import type { EncounterResult, SimEvent } from '../combat/events';
 import type { Disposable } from '../core/Disposer';
 import { GameLoop, type LoopClient } from '../core/GameLoop';
 import { Random } from '../core/random';
+import { ShowRoom } from '../hangar/ShowRoom';
 import { InputManager, type InputSettings } from '../input/InputManager';
+import type { MissionResult, WingOrder } from '../mission/Mission';
+import { COCKPIT_EYE } from '../models/ModelLibrary';
 import type { ShipModel } from '../models/ShipModel';
 import type { Shot } from '../rendering/camera/CameraRig';
 import { ToonMaterial } from '../rendering/materials/ToonMaterial';
 import { SectorScene, shipsIn } from '../sector/SectorScene';
+import type { Assignment } from '../sector/SectorSim';
 import { breathe, DEFAULT_STYLE, SpaceStage, type Progress, type StageOptions, type StageStats } from '../world/SpaceStage';
 import { autoLevel } from './assists';
 import { Autopilot } from './Autopilot';
@@ -20,8 +24,9 @@ import type { HudFrame } from './HudFrame';
 import { HudWriter } from './HudWriter';
 import type { Medal } from './NavCourse';
 
-export type FlightPhase = 'title' | 'flying' | 'paused' | 'debrief';
-export type FlightView = 'chase' | 'cockpit';
+export type FlightPhase = 'loading' | 'title' | 'hangar' | 'flying' | 'paused' | 'debrief';
+export const VIEWS = ['chase', 'cockpit', 'cinema'] as const;
+export type FlightView = (typeof VIEWS)[number];
 
 export interface FlightSettings extends InputSettings {
   autoLevel: boolean;
@@ -30,13 +35,26 @@ export interface FlightSettings extends InputSettings {
   supersample: boolean;
   /** 0..1 */
   volume: number;
-  /** Difficulty id. Takes effect at the next launch. */
+  music: number;
+  /** Open each mission with a fly-past. */
+  cinematics: boolean;
+}
+
+/** Everything needed to put someone in a cockpit somewhere. */
+export interface Sortie {
+  sector: string;
+  /** Already fitted with whatever it carries. */
+  ship: ShipDef;
+  /** Difficulty id. */
   difficulty: string;
+  /** A story mission. Without one, the sector's own dogfight or course runs. */
+  assignment: Assignment | null;
 }
 
 export type FlightNotice =
   | { kind: 'finish'; time: number; medal: Medal | null; record: boolean }
   | { kind: 'wave'; wave: number; waves: number; count: number }
+  | { kind: 'title'; title: string; place: string }
   | { kind: 'destroyed' | 'recalled' | 'resupply' };
 
 export interface FlightHooks {
@@ -46,12 +64,19 @@ export interface FlightHooks {
   onNotice(notice: FlightNotice | null): void;
   /** A new best course run in this sector, as split times. */
   onBest(sector: string, splits: number[]): void;
-  /** A fight ended. */
+  /** A dogfight ended. */
   onResult(sector: string, difficulty: string, result: EncounterResult): void;
+  onMission(result: MissionResult): void;
+  /** Someone spoke on the radio. `who` is a character id, or empty for a voice with no face. */
+  onSay(who: string, text: string): void;
   onStats(stats: StageStats): void;
 }
 
-const DEMO_DOCTRINE = 'terran-wing';
+const ORDERS: Partial<Record<Action, WingOrder>> = {
+  orderAttack: 'attack', orderDefend: 'defend', orderEngage: 'engage', orderReport: 'report', orderWithdraw: 'withdraw',
+};
+/** Length of the fly-past that opens a mission. */
+const OPENING = 3.4;
 
 /** Composition root of the flyable game. Owns the loop; React only calls its methods. */
 export class FlightGame implements LoopClient, Disposable {
@@ -62,30 +87,35 @@ export class FlightGame implements LoopClient, Disposable {
   readonly audio = new AudioDirector();
   private readonly writer = new HudWriter();
   private readonly stage: SpaceStage;
-  private readonly ship: ShipDef;
   private readonly controls = neutralPilot();
-  private readonly scenes = new Map<string, SectorScene>();
   private scene!: SectorScene;
-  private phase: FlightPhase = 'title';
-  private ready = false;
+  private sortie: Sortie;
+  private room: ShowRoom | null = null;
+  private readonly aside = new Vector2();
+  private readonly gaze = new Vector3();
+  private readonly lateral = new Vector3();
+  private phase: FlightPhase = 'loading';
   private cockpit: Mesh | null = null;
   private scripted = false;
-  private racer: Autopilot | null = new Autopilot(0.62);
-  private fighter: FighterBrain | null = null;
+  private racer: Autopilot | null = null;
+  private pilot: MissionPilot | null = null;
+  /** Seconds of opening fly-past left. */
+  private opening = 0;
+  /** Raised by every change of place, so a slow load that has been overtaken gives up. */
+  private ticket = 0;
 
   constructor(
     canvas: HTMLCanvasElement,
-    /** Sectors to load. They share one environment, so changing between them is instant. */
-    private readonly sectorIds: readonly string[],
-    private selected: string,
-    shipId: string,
+    /** What flies behind the title screen. */
+    private readonly demo: Sortie,
     private settings: FlightSettings,
-    private readonly best: Readonly<Record<string, number[]>>,
+    /** Best course times by sector id. */
+    private readonly best: () => Readonly<Record<string, number[]>>,
     private readonly hooks: FlightHooks,
     options: StageOptions = {},
   ) {
-    this.ship = ships.get(shipId);
-    this.stage = new SpaceStage(canvas, environments.get(sectors.get(selected).environment), options);
+    this.sortie = demo;
+    this.stage = new SpaceStage(canvas, options);
     this.input = new InputManager(canvas, settings, { onAction: (a) => this.act(a), onInterrupted: () => this.pause() });
     this.loop = new GameLoop(this);
   }
@@ -98,47 +128,14 @@ export class FlightGame implements LoopClient, Disposable {
     return this.writer.frame;
   }
 
+  /** Whether this sortie is part of a story. */
+  get onMission(): boolean {
+    return this.sortie.assignment !== null;
+  }
+
+  /** Go to the title for the first time. */
   async load(): Promise<void> {
-    const { stage, ship, hooks } = this;
-    const defs = this.sectorIds.map((id) => sectors.get(id));
-    const others = [...new Set(defs.flatMap(shipsIn))];
-    const hostile = others[0]?.faction ?? ship.faction;
-    if (!(await stage.load({ debris: hostile, missile: ship.faction }, (f, label) => hooks.onProgress(f * 0.5, label)))) return;
-
-    hooks.onProgress(0.55, 'Laying down hulls');
-    await breathe();
-    const models = new Map<string, ShipModel>();
-    for (const def of [ship, ...others]) models.set(def.id, await stage.models.load(def));
-    if (stage.disposed) return;
-    this.addCockpit();
-    for (const [i, def] of defs.entries()) {
-      hooks.onProgress(0.65 + (0.25 * i) / defs.length, `Charting the ${def.name.toLowerCase()}`);
-      await breathe();
-      if (stage.disposed) return;
-      const scene = stage.disposer.add(new SectorScene(stage, def, ship, models, difficulties.get(this.settings.difficulty)));
-      const best = this.best[def.id];
-      if (scene.sim.course && best?.length === scene.sim.gates.length) scene.sim.course.best = best;
-      this.scenes.set(def.id, scene);
-      stage.pipeline.world.add(scene.group);
-    }
-
-    hooks.onProgress(0.92, 'Warming the shaders');
-    await breathe();
-    if (stage.disposed) return;
-    stage.applyStyle(DEFAULT_STYLE);
-    this.ready = true;
-    this.apply(this.settings);
-    // Draw every scene once with everything showing, so nothing compiles mid-fight
-    for (const id of [...this.sectorIds.filter((s) => s !== this.selected), this.selected]) {
-      this.show(id);
-      const { position, quaternion } = this.sim.player.flight;
-      for (const c of this.sim.crafts) c.place(position.clone().setY(position.y + c.id * 8), quaternion.clone(), 0);
-      stage.primeEffects(position);
-      if (this.cockpit) this.cockpit.visible = true;
-      this.draw(1, 0);
-    }
-    this.enterTitle();
-    hooks.onProgress(1, 'Ready');
+    await this.enterTitle();
   }
 
   // ------------------------------------------------------------------ controls
@@ -148,30 +145,34 @@ export class FlightGame implements LoopClient, Disposable {
     this.settings = settings;
     this.input.configure(settings);
     this.audio.volume = settings.volume;
+    this.audio.musicVolume = settings.music;
     this.stage.rig.shakeScale = settings.shake;
     this.stage.setQuality(settings.supersample ? 1.5 : 1);
-    if (this.ready && settings.view !== view && this.playing) this.frame();
+    if (settings.view !== view && this.playing) this.frame();
   }
 
   resize(width: number, height: number, dpr: number): void {
+    // Menus sit on the left of a wide screen and the bottom of a tall one, so show ships in what is left
+    this.aside.set(width > height * 1.15 ? 0.2 : 0, width > height * 1.15 ? 0 : -0.16);
     this.stage.resize(width, height, dpr);
   }
 
-  /** Choose which sector the title shows and Fly starts. */
-  select(sectorId: string): void {
-    if (!this.ready || this.phase !== 'title' || sectorId === this.selected) return;
-    this.show(sectorId);
-    this.enterTitle();
+  /** Load a sortie and take the controls. */
+  async launch(sortie: Sortie): Promise<void> {
+    this.audio.unlock();
+    if (await this.build(sortie)) this.fly();
   }
 
-  /** Take the controls at the start line. */
+  /** Take the controls at the start of the sortie already loaded. */
   fly(): void {
-    if (!this.ready) return;
     this.audio.unlock();
-    this.begin(this.settings.difficulty);
-    this.racer = this.fighter = null;
+    this.begin(this.sortie.difficulty);
+    this.racer = this.pilot = null;
     this.input.lever = 0.6;
+    const { assignment } = this.sortie;
+    this.opening = assignment && this.settings.cinematics && !this.scripted ? OPENING : 0;
     this.setPhase('flying');
+    if (assignment) this.hooks.onNotice({ kind: 'title', title: assignment.mission.title, place: assignment.mission.location });
     this.frame();
   }
 
@@ -183,22 +184,57 @@ export class FlightGame implements LoopClient, Disposable {
     if (this.phase === 'paused') this.setPhase('flying');
   }
 
-  /** Back to the title, where the computer flies behind the menu. */
-  enterTitle(): void {
+  /** The title, where the computer flies behind the menu. */
+  async enterTitle(): Promise<void> {
+    if (!(await this.build(this.demo))) return;
     this.begin('normal');
     this.engagePilot(0.62, 'elite');
     this.setPhase('title');
     this.frame();
   }
 
+  /** The flight bay, with a ship on the pad. The stars outside are wherever the pilot last was. */
+  async enterHangar(faction: string, ship: ShipDef): Promise<void> {
+    const ticket = ++this.ticket;
+    if (!this.room) {
+      this.room = new ShowRoom(this.stage.pipeline.shared, faction);
+      this.stage.pipeline.world.add(this.room.group);
+    }
+    this.room.host = faction;
+    this.audio.host = faction;
+    await this.display(ship);
+    if (ticket !== this.ticket) return;
+    this.stage.effects.clear();
+    this.hooks.onNotice(null);
+    this.setPhase('hangar');
+    this.frame();
+  }
+
+  /** Change the ship on show. */
+  async display(ship: ShipDef): Promise<void> {
+    const { room, stage } = this;
+    if (!room) return;
+    const model = await stage.models.load(ship);
+    if (stage.disposed) return;
+    room.show(ship, model);
+    if (this.phase === 'hangar') this.frame();
+  }
+
+  /** Turn the camera round whatever is on show. */
+  orbit(dx: number, dy: number, zoom = 1): void {
+    if (this.phase !== 'hangar') return;
+    this.stage.rig.rotateBy(dx, dy);
+    this.stage.rig.zoomBy(zoom);
+  }
+
   /** Deterministic still for art review and tests: the computer flies for `seconds`. */
-  still(seconds: number, view: FlightView, nerve = 0.8, sectorId = this.selected): void {
+  async still(seconds: number, view: FlightView, nerve = 0.8, sortie: Sortie = this.demo): Promise<void> {
     this.scripted = true;
     this.settings = { ...this.settings, view };
-    if (sectorId !== this.selected) this.show(sectorId);
+    if (!(await this.build(sortie))) return;
     this.fly();
     this.engagePilot(nerve, 'elite');
-    for (let t = 0; t < seconds; t += this.loop.step) {
+    for (let t = 0; t < seconds && this.phase === 'flying'; t += this.loop.step) {
       this.fixedUpdate(this.loop.step);
       this.present(1, this.loop.step);
     }
@@ -208,42 +244,54 @@ export class FlightGame implements LoopClient, Disposable {
   // ---------------------------------------------------------------- loop client
 
   fixedUpdate(dt: number): void {
-    if (!this.ready || this.phase === 'paused') return;
-    const { sim, controls, stage } = this;
+    if (this.phase === 'loading' || this.phase === 'paused') return;
+    const { stage } = this;
     stage.pipeline.shared.frame.uTime.value += dt;
-    if (this.fighter) {
-      this.fighter.think(dt, sim.world, sim.sector.boundary);
+    stage.backdrop.update(dt);
+    if (this.phase === 'hangar') return;
+    const { sim, controls } = this;
+    if (this.pilot) {
+      this.pilot.think(dt);
       Object.assign(controls, sim.player.controls);
     } else if (this.racer && sim.course) {
       Object.assign(controls, neutralPilot());
       this.racer.steer(sim.player.flight, sim.gates[sim.course.next]!.position, controls);
     } else {
       this.input.sample(controls, dt);
+      if (this.opening > 0) this.passBy(dt);
       if (this.settings.autoLevel) autoLevel(controls, sim.player.flight.quaternion);
     }
     for (const event of this.scene.step(controls, dt)) this.react(event);
     stage.effects.update(dt);
-    stage.backdrop.update(dt);
   }
 
   render(alpha: number, frameDt: number): void {
-    if (!this.ready) return;
-    if (!this.scripted) this.input.poll();
-    this.draw(alpha, frameDt);
-    const { rig } = this.stage;
-    this.audio.update(frameDt, this.sim, rig.camera.position, rig.camera.quaternion, this.phase === 'flying');
-    if (this.playing) {
-      this.writer.write(this.scene, this.input, rig.camera, frameDt, this.phase === 'flying' ? alpha * this.loop.step : 0);
-      this.onFrame?.(this.hud);
+    if (this.phase === 'loading') return;
+    if (this.phase === 'hangar') {
+      this.drawHangar(frameDt);
+      this.audio.idle(frameDt);
+    } else {
+      if (!this.scripted) this.input.poll();
+      this.draw(alpha, frameDt);
+      const { rig } = this.stage;
+      this.audio.update(frameDt, this.sim, rig.camera.position, rig.camera.quaternion, this.phase === 'flying');
+      if (this.playing) {
+        this.writer.write(this.scene, this.input, rig.camera, frameDt, this.phase === 'flying' ? alpha * this.loop.step : 0);
+        this.onFrame?.(this.hud);
+      }
     }
     const stats = this.stage.track(frameDt);
     if (stats) this.hooks.onStats(stats);
   }
 
   dispose(): void {
+    this.ticket++;
     this.loop.stop();
     this.input.dispose();
     this.audio.dispose();
+    this.scene?.dispose();
+    this.cockpit?.geometry.dispose();
+    this.room?.dispose();
     this.stage.dispose();
   }
 
@@ -256,18 +304,74 @@ export class FlightGame implements LoopClient, Disposable {
 
   private setPhase(phase: FlightPhase): void {
     this.phase = phase;
-    this.audio.silent = phase === 'title' || phase === 'paused';
+    this.audio.stage = phase === 'paused' ? 'paused' : phase === 'flying' || phase === 'debrief' ? 'live' : 'menu';
+    this.audio.host = phase === 'title' ? 'gate' : phase === 'flying' ? this.sortie.ship.faction : this.audio.playing;
     if (!this.scripted) this.input.setFlying(phase === 'flying');
     this.hooks.onPhase(phase);
   }
 
-  /** Make one sector the visible, running one. */
-  private show(sectorId: string): void {
-    this.selected = sectorId;
-    for (const [id, scene] of this.scenes) scene.group.visible = id === sectorId;
-    this.scene = this.scenes.get(sectorId)!;
-    this.stage.applyLighting(this.scene.sector.lighting);
-    if (this.cockpit) this.scene.player.root.add(this.cockpit);
+  /**
+   * Make the scene for a sortie, replacing the current one. Resolves false if something else was
+   * asked for meanwhile. Asking for the sortie already loaded costs nothing.
+   */
+  private async build(sortie: Sortie): Promise<boolean> {
+    const ticket = ++this.ticket;
+    const { stage, hooks } = this;
+    const stale = () => ticket !== this.ticket || stage.disposed;
+    const now = this.sortie;
+    if (this.scene && now.sector === sortie.sector && now.assignment === sortie.assignment && now.ship.id === sortie.ship.id && !sortie.assignment) {
+      this.sortie = sortie; // same place and ships: only the difficulty can differ, and starting over sets that
+      return true;
+    }
+    this.setPhase('loading');
+    const sector = sectors.get(sortie.sector);
+    hooks.onProgress(0, 'Painting the nebula');
+    await breathe();
+    if (stale()) return false;
+    if (!(await stage.enter(environments.get(sector.environment), (f, label) => hooks.onProgress(f * 0.55, label))) || stale()) return false;
+
+    const { ship, assignment } = sortie;
+    const models = new Map<string, ShipModel>();
+    const wanted = [ship, ...shipsIn(sector, assignment)];
+    for (const [i, def] of wanted.entries()) {
+      hooks.onProgress(0.55 + (0.2 * i) / wanted.length, 'Laying down hulls');
+      await breathe();
+      models.set(def.id, await stage.models.load(def));
+      if (stale()) return false;
+    }
+    hooks.onProgress(0.78, `Charting ${sector.name.replace(/^The /, 'the ')}`);
+    await breathe();
+    if (stale()) return false;
+    this.scene?.dispose();
+    this.sortie = sortie;
+    const scene = (this.scene = new SectorScene(stage, sector, ship, models, difficulties.get(sortie.difficulty), assignment));
+    stage.pipeline.world.add(scene.group);
+    const best = this.best()[sector.id];
+    if (scene.sim.course && best?.length === scene.sim.gates.length) scene.sim.course.best = best;
+    const enemy = scene.sim.crafts.find((c) => c.team === 'hostile')?.def.faction ?? 'veyr';
+    stage.setLiveries(factions.get(enemy).livery, factions.get(ship.faction).livery);
+    stage.applyLighting(sector.lighting);
+    stage.applyStyle(DEFAULT_STYLE);
+    this.addCockpit(ship);
+    this.apply(this.settings);
+
+    hooks.onProgress(0.94, 'Warming the shaders');
+    await breathe();
+    if (stale()) return false;
+    this.warm();
+    hooks.onProgress(1, 'Ready');
+    return true;
+  }
+
+  /** Draw once with everything showing, so nothing compiles or uploads mid-fight. */
+  private warm(): void {
+    const { sim } = this;
+    const { position, quaternion } = sim.player.flight;
+    for (const c of sim.crafts) c.place(position.clone().setY(position.y + c.id * 8), quaternion.clone(), 0);
+    this.stage.primeEffects(position);
+    this.frame();
+    if (this.cockpit) this.cockpit.visible = true;
+    this.draw(1, 0);
   }
 
   private begin(difficulty: string): void {
@@ -278,27 +382,39 @@ export class FlightGame implements LoopClient, Disposable {
 
   /** Hand the player's ship to the computer. */
   private engagePilot(nerve: number, skill: string): void {
-    this.racer = this.fighter = null;
+    this.racer = this.pilot = null;
     if (this.sim.course) this.racer = new Autopilot(nerve);
-    else {
-      this.fighter = new FighterBrain(this.sim.player, doctrines.get(DEMO_DOCTRINE), difficulties.get(skill), new Random(9));
-      this.fighter.cleared = true;
-    }
+    else this.pilot = new MissionPilot(this.sim, difficulties.get(skill), new Random(9));
+  }
+
+  /** Hold the ship steady while the camera swings round it. Any real input ends it. */
+  private passBy(dt: number): void {
+    const { controls } = this;
+    this.opening -= dt;
+    const touched = Math.hypot(controls.pitch, controls.yaw) > 0.12 || controls.firePrimary || controls.boost;
+    if (this.opening > 0 && !touched) return;
+    this.opening = 0;
+    this.frame();
   }
 
   private act(action: Action): void {
+    if (this.phase === 'title' || this.phase === 'hangar' || this.phase === 'loading') return;
     const { sim } = this;
-    if (this.phase === 'title') return;
     if (action === 'pause') {
       if (this.phase === 'paused') this.resume();
       else this.pause();
-    } else if (action === 'restart' && this.phase === 'debrief') this.fly();
-    else if (this.phase !== 'flying') return;
-    else if (action === 'toggleView') this.hooks.onView(this.settings.view === 'chase' ? 'cockpit' : 'chase');
+      return;
+    }
+    if (action === 'restart' && this.phase === 'debrief' && !this.sortie.assignment) this.fly();
+    if (this.phase !== 'flying') return;
+    const order = ORDERS[action];
+    if (order) sim.command(order);
+    else if (action === 'toggleView') this.hooks.onView(VIEWS[(VIEWS.indexOf(this.settings.view) + 1) % VIEWS.length]!);
     else if (action === 'restart') this.fly();
     else if (action === 'cycleSecondary') sim.player.arms.cycle();
     else if (action === 'targetAhead') sim.targetAhead();
     else if (action === 'targetNext') sim.targetNext();
+    else if (action === 'targetPart') sim.targetPart();
   }
 
   private react(event: SimEvent): void {
@@ -306,14 +422,18 @@ export class FlightGame implements LoopClient, Disposable {
     if (this.phase === 'title') {
       if (event.type === 'finish') sim.course?.reset();
       if (event.type === 'respawned') this.frame();
-      if (event.type === 'over') this.enterTitle();
+      if (event.type === 'over') {
+        this.begin('normal');
+        this.engagePilot(0.62, 'elite');
+        this.frame();
+      }
       return;
     }
     this.audio.react(event, sim);
     this.writer.note(event, this.scene);
     switch (event.type) {
       case 'finish':
-        if (event.record && sim.course?.best && !this.scripted) hooks.onBest(this.selected, sim.course.best);
+        if (event.record && sim.course?.best && !this.scripted) hooks.onBest(this.sortie.sector, sim.course.best);
         hooks.onNotice({ kind: 'finish', time: event.time, medal: event.medal, record: event.record });
         break;
       case 'wave':
@@ -321,6 +441,9 @@ export class FlightGame implements LoopClient, Disposable {
         break;
       case 'resupply':
         hooks.onNotice({ kind: 'resupply' });
+        break;
+      case 'say':
+        if (this.phase === 'flying') hooks.onSay(event.who, event.text);
         break;
       case 'destroyed':
         if (event.craft === sim.player && this.phase === 'flying') hooks.onNotice({ kind: 'destroyed' });
@@ -334,11 +457,12 @@ export class FlightGame implements LoopClient, Disposable {
         this.frame();
         break;
       case 'over':
+      case 'mission-over':
         if (this.phase !== 'flying') break;
         hooks.onNotice(null);
-        if (this.scripted) break;
-        hooks.onResult(this.selected, this.settings.difficulty, event.result);
-        this.engagePilot(0.62, 'normal');
+        if (event.type === 'over') hooks.onResult(this.sortie.sector, this.sortie.difficulty, event.result);
+        else hooks.onMission(event.result);
+        if (!this.pilot) this.engagePilot(0.62, 'normal');
         this.setPhase('debrief');
         this.frame();
         break;
@@ -348,12 +472,23 @@ export class FlightGame implements LoopClient, Disposable {
 
   /** Cut the camera to wherever this phase and view put it. */
   private frame(): void {
-    this.stage.rig.setShot(this.playing ? this.viewShot() : ORBIT);
+    const { rig } = this.stage;
+    if (this.phase === 'hangar') rig.setShot(this.room!.shot);
+    else if (!this.playing) rig.setShot(this.around(0.09));
+    else if (this.opening > 0) rig.setShot({ ...this.around(-0.42), yaw: 3.6, pitch: 0.08 });
+    else rig.setShot(this.viewShot());
+  }
+
+  /** Circling the player's ship. */
+  private around(drift: number): Shot & { kind: 'orbit' } {
+    const distance = Math.max(20, this.scene.player.craft.reach * 3.1);
+    return { kind: 'orbit', distance, yaw: 2.6, pitch: 0.16, fov: 46, minDistance: distance * 0.7, maxDistance: distance * 1.5, drift };
   }
 
   private viewShot(): Shot {
-    const c = this.ship.camera;
+    const c = this.sortie.ship.camera;
     if (this.settings.view === 'cockpit') return { kind: 'cockpit', eye: this.scene.player.model.cockpit, fov: c.cockpitFov };
+    if (this.settings.view === 'cinema') return { ...this.around(0.16), yaw: 0.5, fov: 52 };
     return {
       kind: 'chase',
       offset: new Vector3().fromArray(c.chaseOffset),
@@ -364,21 +499,22 @@ export class FlightGame implements LoopClient, Disposable {
     };
   }
 
-  private addCockpit(): void {
-    const { stage, ship } = this;
-    const geometry = stage.models.cockpit(ship);
-    if (!geometry) return;
-    const material = new ToonMaterial(stage.pipeline.shared, {
-      livery: factions.get(ship.faction).livery,
-      inkClass: 'fighter',
-      panelScale: 0.6,
-      panelLine: 0.006,
-      objectId: 2,
-    });
-    stage.disposer.add(geometry);
-    stage.disposer.add(material);
-    this.cockpit = new Mesh(geometry, material);
-    this.cockpit.frustumCulled = false;
+  /** The interior is modelled round one pair of eyes, so move it to wherever this pilot sits. */
+  private addCockpit(ship: ShipDef): void {
+    const { stage } = this;
+    const { livery } = factions.get(ship.faction);
+    if (!this.cockpit) {
+      const geometry = stage.models.cockpit(ship);
+      if (!geometry) return;
+      const material = stage.disposer.add(
+        new ToonMaterial(stage.pipeline.shared, { livery, inkClass: 'fighter', panelScale: 0.6, panelLine: 0.006, objectId: 2 }),
+      );
+      this.cockpit = new Mesh(geometry, material);
+      this.cockpit.frustumCulled = false;
+    }
+    (this.cockpit.material as ToonMaterial).setLivery(livery);
+    this.cockpit.position.copy(this.scene.player.model.cockpit).sub(COCKPIT_EYE);
+    this.scene.player.root.add(this.cockpit);
   }
 
   /** Pose everything the camera sees, without drawing it. */
@@ -386,11 +522,14 @@ export class FlightGame implements LoopClient, Disposable {
     const { stage, scene } = this;
     const { player } = scene;
     const { flight } = player.craft;
-    const inside = this.playing && this.settings.view === 'cockpit' && player.craft.alive;
+    const inside = this.playing && this.settings.view === 'cockpit' && player.craft.alive && this.opening <= 0;
+    scene.group.visible = true;
+    if (this.room) this.room.group.visible = false;
     scene.present(alpha, dt, inside, this.phase !== 'title');
     player.exteriorVisible = !inside;
     if (this.cockpit) this.cockpit.visible = inside;
     stage.rig.update(dt, { position: player.position, quaternion: player.attitude, boost: flight.boostBlend }, false);
+    stage.dust.mesh.visible = true;
     stage.dust.setVelocity(flight.velocity, flight.boostBlend);
   }
 
@@ -407,6 +546,23 @@ export class FlightGame implements LoopClient, Disposable {
     pipeline.speedLines = this.phase === 'title' ? 0 : Math.max(0, this.sim.player.flight.boostBlend - 0.25) * 0.9;
     pipeline.render(stage.rig.camera);
   }
-}
 
-const ORBIT: Shot = { kind: 'orbit', distance: 27, yaw: 2.6, pitch: 0.16, fov: 46, minDistance: 20, maxDistance: 40, drift: 0.09 };
+  private drawHangar(frameDt: number): void {
+    const { stage, room } = this;
+    const { pipeline } = stage;
+    this.scene.group.visible = false;
+    stage.dust.mesh.visible = false;
+    room!.group.visible = true;
+    stage.effects.sync(0);
+    const { camera } = stage.rig;
+    const distance = camera.position.distanceTo(this.gaze);
+    this.gaze.copy(room!.focus);
+    this.gaze.addScaledVector(this.lateral.set(1, 0, 0).applyQuaternion(camera.quaternion), -this.aside.x * distance * camera.aspect * 0.5);
+    this.gaze.addScaledVector(this.lateral.set(0, 1, 0).applyQuaternion(camera.quaternion), this.aside.y * distance);
+    stage.rig.update(frameDt, { position: this.gaze, quaternion: room!.group.quaternion, boost: 0 }, false);
+    pipeline.shadows.setFocus(0, room!.focus);
+    pipeline.shadows.setFocus(1, room!.focus);
+    pipeline.speedLines = 0;
+    pipeline.render(stage.rig.camera);
+  }
+}

@@ -8,6 +8,9 @@ export interface Hardpoint {
   position: Vector3;
   /** Unit vector, ship space. */
   direction: Vector3;
+  /** Turrets: which way is up from the deck, and how large to draw it. */
+  up?: Vector3;
+  size?: number;
 }
 
 export interface EngineNozzle {

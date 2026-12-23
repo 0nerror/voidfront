@@ -1,0 +1,99 @@
+{
+  "id": "obj-veyr-relay",
+  "name": "Dominion relay",
+  "faction": "veyr",
+  "class": "object",
+  "role": "Command relay",
+  "lengthMeters": 95.3,
+  "description": "Orders go out. Confirmation comes back.",
+  "model": {
+    "kind": "kit",
+    "style": "veyr",
+    "shape": {
+      "kind": "object",
+      "form": "relay",
+      "size": 150,
+      "seed": 1
+    }
+  },
+  "render": {
+    "inkClass": "capital",
+    "panelScale": 3.0,
+    "panelLine": 0.05
+  },
+  "engine": {
+    "plumeLength": 1,
+    "plumeRadius": 0.5
+  },
+  "flight": {
+    "mass": 13500,
+    "maxSpeed": 30,
+    "mainThrust": 54000,
+    "retroThrust": 45900,
+    "lateralThrust": 72900,
+    "rotationalInertia": [
+      25291479,
+      39415291,
+      14452273
+    ],
+    "torque": [
+      164394610,
+      177368810,
+      216784102
+    ],
+    "turnRateDeg": [
+      20,
+      20,
+      20
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 2.1,
+      "thrust": 2.6,
+      "turn": 0.55,
+      "seconds": 4.5,
+      "rechargeSeconds": 8,
+      "rechargeDelay": 0.8
+    }
+  },
+  "durability": {
+    "hull": 2600,
+    "shield": 800,
+    "shieldRecharge": 8.0,
+    "shieldDelay": 10
+  },
+  "collision": {
+    "kind": "mesh"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      60,
+      240
+    ],
+    "chaseLook": [
+      0,
+      0,
+      -150
+    ],
+    "chaseFov": 50,
+    "cockpitFov": 70
+  },
+  "signature": 1,
+  "capital": {
+    "subsystems": [
+      {
+        "kind": "command",
+        "name": "Dish",
+        "at": [
+          0,
+          32,
+          -23
+        ],
+        "radius": 60,
+        "hull": 800
+      }
+    ],
+    "turrets": []
+  }
+}

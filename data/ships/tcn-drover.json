@@ -1,0 +1,140 @@
+{
+  "id": "tcn-drover",
+  "name": "Drover-class",
+  "faction": "terran",
+  "class": "transport",
+  "role": "Bulk transport",
+  "lengthMeters": 89,
+  "description": "Food, spares, people. Everything a war is actually made of.",
+  "model": {
+    "kind": "kit",
+    "style": "terran",
+    "shape": {
+      "kind": "capital",
+      "length": 92,
+      "beam": 11,
+      "height": 9,
+      "waist": 0.6,
+      "nose": 0.5,
+      "bridge": {
+        "z": 24,
+        "width": 11,
+        "height": 7,
+        "length": 14
+      },
+      "engines": [
+        {
+          "at": [
+            6,
+            0,
+            40
+          ],
+          "radius": 3.4
+        }
+      ],
+      "turrets": [
+        {
+          "id": "pd-0",
+          "z": -20,
+          "angle": 0,
+          "size": 1.0
+        },
+        {
+          "id": "pd-1",
+          "z": 20,
+          "angle": 0,
+          "size": 1.0
+        }
+      ]
+    }
+  },
+  "render": {
+    "inkClass": "capital",
+    "panelScale": 3,
+    "panelLine": 0.07
+  },
+  "engine": {
+    "plumeLength": 18.4,
+    "plumeRadius": 3.2
+  },
+  "flight": {
+    "mass": 4672,
+    "maxSpeed": 52,
+    "mainThrust": 42048,
+    "retroThrust": 35741,
+    "lateralThrust": 56765,
+    "rotationalInertia": [
+      3292581,
+      5131295,
+      1881475
+    ],
+    "torque": [
+      362038,
+      626906,
+      206879
+    ],
+    "turnRateDeg": [
+      9,
+      10,
+      9
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 1.25,
+      "thrust": 1.5,
+      "turn": 0.8,
+      "seconds": 20,
+      "rechargeSeconds": 60,
+      "rechargeDelay": 5
+    }
+  },
+  "durability": {
+    "hull": 900,
+    "shield": 300,
+    "shieldRecharge": 8,
+    "shieldDelay": 10
+  },
+  "collision": {
+    "kind": "mesh"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      22,
+      106
+    ],
+    "chaseLook": [
+      0,
+      5,
+      -74
+    ],
+    "chaseFov": 50,
+    "cockpitFov": 70
+  },
+  "capital": {
+    "subsystems": [
+      {
+        "kind": "engines",
+        "name": "Engines",
+        "at": [
+          0,
+          0,
+          38.64
+        ],
+        "radius": 18.4,
+        "hull": 260
+      }
+    ],
+    "turrets": [
+      {
+        "weapon": "point-defence",
+        "prefix": "pd",
+        "hull": 50,
+        "turnRateDeg": 100,
+        "prefers": "fighter"
+      }
+    ]
+  },
+  "signature": 1.2,
+  "radar": 3000
+}

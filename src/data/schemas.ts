@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { shapeSchema } from './shapes';
 
 /**
  * Runtime-validated content definitions. Every JSON file under /data passes through one of
@@ -18,7 +19,7 @@ export const SLOT_NAMES = [
 export type SlotName = (typeof SLOT_NAMES)[number];
 
 const hex = z.string().regex(/^#[0-9a-f]{6}$/i, 'expected #rrggbb');
-const vec3 = z.tuple([z.number(), z.number(), z.number()]);
+export const vec3 = z.tuple([z.number(), z.number(), z.number()]);
 
 const slotPaint = z.object({
   base: hex,
@@ -90,6 +91,8 @@ export const durabilitySchema = z.object({
 
 /** Movers use a few spheres; anything flown around uses its exact mesh. */
 export const collisionSchema = z.discriminatedUnion('kind', [
+  /** Spheres measured from the model when it loads. */
+  z.object({ kind: z.literal('auto') }),
   z.object({
     kind: z.literal('spheres'),
     spheres: z.array(z.object({ at: vec3, radius: z.number().positive() })).min(1),
@@ -109,6 +112,15 @@ const weaponBase = {
   sound: z.string(),
   /** Metres per second, on top of the firing ship's own velocity. */
   speed: z.number().positive(),
+  /** Seconds of system failure each hit adds. */
+  disrupt: z.number().nonnegative().default(0),
+  /** Smallest mount that takes it: 1 light, 2 medium, 3 heavy. */
+  size: z.number().int().min(1).max(3).default(1),
+  /** Credits. Weapons without a price are not sold. */
+  price: z.number().int().nonnegative().optional(),
+  /** Rank index at which quartermasters release it. */
+  rank: z.number().int().nonnegative().default(0),
+  description: z.string().default(''),
 };
 
 export const gunSchema = z.object({
@@ -139,6 +151,10 @@ export const missileSchema = z.object({
   lockConeDeg: z.number().nonnegative(),
   lockRange: z.number().nonnegative(),
   reloadSeconds: z.number().positive(),
+  /** What its seeker will lock. */
+  targets: z.enum(['any', 'fighter', 'capital']).default('any'),
+  /** Space each round takes on a rail; a mount's capacity divided by this is its ammunition. */
+  bulk: z.number().positive().default(1),
 });
 
 export const weaponSchema = z.discriminatedUnion('kind', [gunSchema, missileSchema]);
@@ -148,32 +164,55 @@ export const armamentSchema = z.object({
   /** Energy per second. */
   recharge: z.number().positive(),
   decoys: z.number().int().nonnegative(),
-  primary: z.array(z.object({ weapon: z.string(), hardpoints: z.array(z.string()).min(1) })),
-  secondary: z.array(z.object({ weapon: z.string(), ammo: z.number().int().positive(), hardpoints: z.array(z.string()).min(1) })),
+  /** What fitted computers do for every weapon aboard. Multipliers. */
+  tuning: z.object({ lockRange: z.number().positive(), lockSpeed: z.number().positive(), gimbal: z.number().positive(), spread: z.number().positive() })
+    .default({ lockRange: 1, lockSpeed: 1, gimbal: 1, spread: 1 }),
+  primary: z.array(z.object({ weapon: z.string(), size: z.number().int().min(1).max(3).default(1), hardpoints: z.array(z.string()).min(1) })),
+  secondary: z.array(
+    z.object({
+      weapon: z.string(),
+      size: z.number().int().min(1).max(3).default(1),
+      ammo: z.number().int().positive(),
+      hardpoints: z.array(z.string()).min(1),
+    }),
+  ),
 });
+
+export const SUBSYSTEMS = ['shields', 'engines', 'command', 'weapons', 'hangar'] as const;
+export type SubsystemKind = (typeof SUBSYSTEMS)[number];
+
+/** Systems that can be shot out of a large ship one at a time, and the guns that defend it. */
+export const capitalSchema = z.object({
+  subsystems: z.array(z.object({ kind: z.enum(SUBSYSTEMS), name: z.string().min(1), at: vec3, radius: z.number().positive(), hull: z.number().positive() })),
+  turrets: z.array(
+    z.object({
+      weapon: z.string(),
+      /** Arms every turret hardpoint whose id starts with this. */
+      prefix: z.string().min(1),
+      hull: z.number().positive(),
+      turnRateDeg: z.number().positive(),
+      prefers: z.enum(['fighter', 'capital']),
+    }),
+  ),
+});
+
+export const SHIP_CLASSES = [
+  'light-interceptor', 'multirole-fighter', 'heavy-fighter', 'bomber', 'ew-fighter', 'experimental', 'gunship',
+  'transport', 'corvette', 'frigate', 'destroyer', 'cruiser', 'battleship', 'carrier', 'station', 'object',
+] as const;
+export type ShipClass = (typeof SHIP_CLASSES)[number];
 
 export const shipSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
   faction: z.string().min(1),
-  class: z.enum([
-    'light-interceptor',
-    'multirole-fighter',
-    'heavy-fighter',
-    'bomber',
-    'ew-fighter',
-    'experimental',
-    'corvette',
-    'frigate',
-    'destroyer',
-    'cruiser',
-    'battleship',
-    'carrier',
-  ]),
+  class: z.enum(SHIP_CLASSES),
   role: z.string().min(1),
   lengthMeters: z.number().positive(),
   model: z.discriminatedUnion('kind', [
     z.object({ kind: z.literal('procedural'), id: z.string().min(1) }),
+    /** Drawn by a faction's kit from a shape given in the ship's own file. */
+    z.object({ kind: z.literal('kit'), style: z.enum(['terran', 'veyr', 'sylari', 'kharad', 'ancient']), shape: shapeSchema }),
     z.object({ kind: z.literal('glb'), url: z.string().min(1), scale: z.number().positive().default(1) }),
   ]),
   render: z.object({
@@ -195,6 +234,20 @@ export const shipSchema = z.object({
     cockpit: z.string().optional(),
   }),
   weapons: armamentSchema.optional(),
+  capital: capitalSchema.optional(),
+  /** How visible it is to radar and missiles. 1 is an ordinary fighter. */
+  signature: z.number().min(0.1).max(4).default(1),
+  /** 0..1, how much it slows missile locks on itself and friends nearby. */
+  jamming: z.number().min(0).max(0.9).default(0),
+  /** Share of hull damage its armour turns aside. */
+  deflect: z.number().min(0).max(0.6).default(0),
+  /** Metres at which it notices an ordinary fighter. */
+  radar: z.number().positive().default(3200),
+  /** Power available to fitted modules. */
+  power: z.number().nonnegative().default(10),
+  description: z.string().default(''),
+  /** Present on ships a pilot can buy. */
+  market: z.object({ price: z.number().int().nonnegative(), rank: z.number().int().nonnegative() }).optional(),
 });
 
 const planetSchema = z.object({
@@ -291,12 +344,15 @@ export const doctrineSchema = z.object({
   formation: z.array(vec3).min(1),
   /** Disengages to recover shields below this hull fraction. */
   withdrawHull: z.number().min(0).max(1),
+  /** The whole group shoots at one ship. Otherwise each pair picks its own. */
+  focus: z.boolean().default(true),
 });
 
 /** Changes how enemies decide, react and aim. Never their hull, shields or engines. */
 export const difficultySchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
+  description: z.string().min(1),
   order: z.number().int(),
   /** Seconds before a pilot responds to a threat. */
   reaction: z.number().nonnegative(),
@@ -379,6 +435,12 @@ export const ACTIONS = [
   'cycleSecondary',
   'targetAhead',
   'targetNext',
+  'targetPart',
+  'orderAttack',
+  'orderDefend',
+  'orderEngage',
+  'orderReport',
+  'orderWithdraw',
   'toggleView',
   'restart',
   'pause',
@@ -407,6 +469,12 @@ export const bindingsSchema = z.object({
   cycleSecondary: codes,
   targetAhead: codes,
   targetNext: codes,
+  targetPart: codes,
+  orderAttack: codes,
+  orderDefend: codes,
+  orderEngage: codes,
+  orderReport: codes,
+  orderWithdraw: codes,
   toggleView: codes,
   restart: codes,
   pause: codes,
@@ -479,6 +547,20 @@ export const soundSetSchema = z.object({
     }),
   ),
 });
+/** A score: which chords, in which scale, at what pace. Music.ts plays it. */
+export const themeSchema = z.object({
+  id: z.string().min(1),
+  bpm: z.number().min(50).max(180),
+  /** MIDI note of the lowest tonic. */
+  root: z.number().int().min(24).max(60),
+  scale: z.array(z.number().int().min(0).max(11)).min(5),
+  /** Scale degree of each bar's chord, from 1. */
+  bars: z.array(z.number().int().min(1).max(7)).min(1),
+  /** Scale steps from the tonic, a beat each. */
+  motif: z.array(z.number().int()).min(1),
+  wave: z.enum(['sawtooth', 'square', 'triangle']),
+});
+export type ThemeDef = z.infer<typeof themeSchema>;
 export type SoundSetDef = z.infer<typeof soundSetSchema>;
 export type SoundDef = SoundSetDef['sounds'][string];
 

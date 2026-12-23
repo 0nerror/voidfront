@@ -1,6 +1,7 @@
 {
   "id": "easy",
   "name": "Easy",
+  "description": "Enemies are slow to react and shoot wide. Nobody in your wing dies.",
   "order": 1,
   "reaction": 0.9,
   "aimErrorDeg": 3.2,

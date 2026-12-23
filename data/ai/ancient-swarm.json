@@ -1,0 +1,41 @@
+{
+  "id": "ancient-swarm",
+  "name": "Sentinel swarm pattern",
+  "engageRange": 900,
+  "breakRange": 70,
+  "attackSeconds": 16,
+  "extendSeconds": [
+    0.8,
+    1.4
+  ],
+  "burstSeconds": 1.8,
+  "burstPause": 0.5,
+  "standoff": 300,
+  "formation": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      -18,
+      10,
+      10
+    ],
+    [
+      18,
+      10,
+      10
+    ],
+    [
+      0,
+      -20,
+      14
+    ]
+  ],
+  "withdrawHull": 0,
+  "evadeSeconds": [
+    0.8,
+    1.4
+  ]
+}

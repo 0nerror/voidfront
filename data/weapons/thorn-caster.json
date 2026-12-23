@@ -1,0 +1,24 @@
+{
+  "id": "thorn-caster",
+  "name": "Thorn caster",
+  "kind": "gun",
+  "sound": "laser",
+  "description": "Sylari work. It leads the target slightly before you do.",
+  "damage": 4,
+  "shieldFactor": 1.15,
+  "hullFactor": 0.9,
+  "speed": 760,
+  "range": 900,
+  "shotsPerSecond": 22,
+  "energy": 1.6,
+  "spreadDeg": 0.18,
+  "gimbalDeg": 4,
+  "size": 1,
+  "rank": 1,
+  "bolt": {
+    "color": "#4dffb4",
+    "radius": 0.24,
+    "length": 20
+  },
+  "price": 1900
+}

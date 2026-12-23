@@ -1,0 +1,90 @@
+{
+  "id": "standard",
+  "mission": {
+    "easy": 1000,
+    "normal": 2000,
+    "hard": 3500,
+    "veteran": 5500,
+    "elite": 8000
+  },
+  "kills": {
+    "light-interceptor": 175,
+    "multirole-fighter": 100,
+    "heavy-fighter": 200,
+    "bomber": 300,
+    "ew-fighter": 200,
+    "experimental": 400,
+    "gunship": 500,
+    "transport": 400,
+    "corvette": 1000,
+    "frigate": 2000,
+    "destroyer": 3000,
+    "cruiser": 4000,
+    "battleship": 8000,
+    "carrier": 8000,
+    "station": 3000,
+    "object": 25
+  },
+  "primary": 500,
+  "secondary": 250,
+  "protected": 250,
+  "noLosses": 500,
+  "defeatShare": 0.5,
+  "replayShare": 0.5,
+  "foreignStanding": 25,
+  "medals": {
+    "bronze": 1.0,
+    "silver": 1.15,
+    "gold": 1.3
+  },
+  "resale": 0.6,
+  "startingCredits": 3000,
+  "ranks": [
+    {
+      "name": "Flight Cadet",
+      "merit": 0
+    },
+    {
+      "name": "Ensign",
+      "merit": 18
+    },
+    {
+      "name": "Lieutenant",
+      "merit": 45
+    },
+    {
+      "name": "Senior Lieutenant",
+      "merit": 75
+    },
+    {
+      "name": "Captain",
+      "merit": 105
+    },
+    {
+      "name": "Major",
+      "merit": 140
+    },
+    {
+      "name": "Commander",
+      "merit": 185
+    },
+    {
+      "name": "Wing Commander",
+      "merit": 240
+    }
+  ],
+  "merit": {
+    "mission": 10,
+    "secondary": 3,
+    "kill": 1,
+    "capital": 5
+  },
+  "death": {
+    "easy": 0,
+    "normal": 0.12,
+    "hard": 0.22,
+    "veteran": 0.35,
+    "elite": 0.5
+  },
+  "injuryMissions": 2
+}

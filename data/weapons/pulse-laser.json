@@ -16,5 +16,9 @@
     "color": "#4fc8ff",
     "radius": 0.3,
     "length": 24
-  }
+  },
+  "size": 1,
+  "price": 800,
+  "rank": 0,
+  "description": "Fast, flat and forgiving. Two lines of blue light that go where you point them."
 }

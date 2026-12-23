@@ -4,7 +4,7 @@ import { useFlight } from '@/stores/flightStore';
 import { formatTime } from '@/ui/format';
 
 /** How long each message stays. A lost ship stays until something replaces it. */
-const SECONDS: Record<FlightNotice['kind'], number> = { finish: 9, wave: 3, resupply: 3, recalled: 4, destroyed: Infinity };
+const SECONDS: Record<FlightNotice['kind'], number> = { finish: 9, wave: 3, title: 4.5, resupply: 3, recalled: 4, destroyed: Infinity };
 
 export function Notice({ notice }: { notice: FlightNotice | null }) {
   useEffect(() => {
@@ -20,6 +20,8 @@ export function Notice({ notice }: { notice: FlightNotice | null }) {
       return <Card title="Turned back" lines={['You left the sector.']} />;
     case 'resupply':
       return <Card className="notice-brief" title="Wave clear" lines={['Rearmed, shields up, hull patched.']} />;
+    case 'title':
+      return <Card className="notice-title" title={notice.title} lines={[notice.place]} />;
     case 'wave':
       return (
         <Card

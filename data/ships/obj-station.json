@@ -1,0 +1,83 @@
+{
+  "id": "obj-station",
+  "name": "Corrigan Station",
+  "faction": "terran",
+  "class": "station",
+  "role": "Orbital station",
+  "lengthMeters": 458,
+  "description": "Eleven thousand people and a view of the Gate.",
+  "model": {
+    "kind": "kit",
+    "style": "terran",
+    "shape": {
+      "kind": "object",
+      "form": "station",
+      "size": 420,
+      "seed": 1
+    }
+  },
+  "render": {
+    "inkClass": "capital",
+    "panelScale": 8.4,
+    "panelLine": 0.14
+  },
+  "engine": {
+    "plumeLength": 1,
+    "plumeRadius": 0.5
+  },
+  "flight": {
+    "mass": 296352,
+    "maxSpeed": 30,
+    "mainThrust": 1185408,
+    "retroThrust": 1007597,
+    "lateralThrust": 1600301,
+    "rotationalInertia": [
+      4352756524,
+      6783516661,
+      2487289443
+    ],
+    "torque": [
+      28292917409,
+      30525824977,
+      37309341638
+    ],
+    "turnRateDeg": [
+      20,
+      20,
+      20
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 2.1,
+      "thrust": 2.6,
+      "turn": 0.55,
+      "seconds": 4.5,
+      "rechargeSeconds": 8,
+      "rechargeDelay": 0.8
+    }
+  },
+  "durability": {
+    "hull": 9000,
+    "shield": 3000,
+    "shieldRecharge": 30.0,
+    "shieldDelay": 10
+  },
+  "collision": {
+    "kind": "mesh"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      168,
+      672
+    ],
+    "chaseLook": [
+      0,
+      0,
+      -420
+    ],
+    "chaseFov": 50,
+    "cockpitFov": 70
+  },
+  "signature": 1
+}

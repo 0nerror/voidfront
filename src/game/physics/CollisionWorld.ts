@@ -7,16 +7,19 @@ export interface CollisionBody {
   position: Vector3;
   quaternion: Quaternion;
   scale: number;
+  /** Set for ships. A dead one is no longer solid, and sight lines ignore live ones. */
+  owner?: { readonly alive: boolean; readonly flight: { readonly velocity: Vector3 } };
 }
 
 export interface Contact {
+  body: CollisionBody | null;
   point: Vector3;
   /** Unit vector from the surface toward the sphere centre. */
   normal: Vector3;
   depth: number;
 }
 
-export const createContact = (): Contact => ({ point: new Vector3(), normal: new Vector3(), depth: 0 });
+export const createContact = (): Contact => ({ body: null, point: new Vector3(), normal: new Vector3(), depth: 0 });
 
 export class CollisionWorld {
   readonly bodies: CollisionBody[] = [];
@@ -34,6 +37,7 @@ export class CollisionWorld {
   near(centre: Vector3, radius: number, out: CollisionBody[]): CollisionBody[] {
     out.length = 0;
     for (const body of this.bodies) {
+      if (body.owner && !body.owner.alive) continue;
       const reach = radius + body.shape.radius * body.scale;
       if (body.position.distanceToSquared(centre) < reach * reach) out.push(body);
     }
@@ -50,6 +54,7 @@ export class CollisionWorld {
       const depth = radius - this.hit.distance * body.scale;
       if (depth <= deepest) continue;
       deepest = depth;
+      out.body = body;
       out.depth = depth;
       out.point.copy(this.hit.point).multiplyScalar(body.scale).applyQuaternion(body.quaternion).add(body.position);
       out.normal.copy(centre).sub(out.point);
@@ -60,13 +65,14 @@ export class CollisionWorld {
   }
 
   /**
-   * Distance to the first surface along a unit direction, or Infinity. Writes the surface
+   * Distance to the first rock or fixed structure along a unit direction, or Infinity. Writes the surface
    * normal into `normal` when there is a hit.
    */
   raycast(origin: Vector3, direction: Vector3, range: number, normal?: Vector3): number {
     let best = range;
     let found = false;
     for (const body of this.bodies) {
+      if (body.owner) continue;
       const radius = body.shape.radius * body.scale;
       this.local.copy(body.position).sub(origin);
       const along = this.local.dot(direction);

@@ -6,7 +6,7 @@ import { ACTIONS, bindingsSchema, type Action, type Bindings } from '@/data/sche
 const KEY = 'voidfront.preferences';
 
 const preferencesSchema = z.object({
-  version: z.literal(2),
+  version: z.literal(3),
   bindings: bindingsSchema,
   /** 0.3..2.5 */
   sensitivity: z.number().min(0.3).max(2.5),
@@ -15,24 +15,27 @@ const preferencesSchema = z.object({
   autoLevel: z.boolean(),
   /** Let the mouse stick spring back to centre. */
   recentre: z.boolean(),
-  view: z.enum(['chase', 'cockpit']),
+  view: z.enum(['chase', 'cockpit', 'cinema']),
   shake: z.number().min(0).max(1),
   supersample: z.boolean(),
   /** Best split times by sector id. */
   best: z.record(z.string(), z.array(z.number().nonnegative())),
   /** Fastest victories in seconds, by sector id then difficulty id. */
   clears: z.record(z.string(), z.record(z.string(), z.number().positive())),
-  /** Sector shown on the title screen. */
+  /** Instant action last chosen. */
   sector: z.string(),
   difficulty: z.string(),
   volume: z.number().min(0).max(1),
+  music: z.number().min(0).max(1),
+  /** Open missions with a fly-past. */
+  cinematics: z.boolean(),
 });
 export type Preferences = z.infer<typeof preferencesSchema>;
 
 const media = (query: string): boolean => typeof matchMedia === 'function' && matchMedia(query).matches;
 
 export const defaultPreferences = (): Preferences => ({
-  version: 2,
+  version: 3,
   bindings: structuredClone(bindingSets.get('default').bindings),
   sensitivity: 1,
   invertPitch: false,
@@ -46,6 +49,8 @@ export const defaultPreferences = (): Preferences => ({
   sector: 'ambush-belt',
   difficulty: 'normal',
   volume: 0.7,
+  music: 0.5,
+  cinematics: true,
 });
 
 /** Version 1 defaults that version 2 moved to make room for weapons. */
@@ -60,16 +65,17 @@ const V1_MOVED: Partial<Bindings> = {
  * touched follow the new defaults; new actions get whichever of their defaults are still free.
  */
 function migrate(raw: unknown): unknown {
-  if (typeof raw !== 'object' || raw === null || !('version' in raw) || raw.version !== 1) return raw;
+  if (typeof raw !== 'object' || raw === null || !('version' in raw) || (raw.version !== 1 && raw.version !== 2)) return raw;
+  const first = raw.version === 1;
   const fallback = defaultPreferences();
   const old = ('bindings' in raw ? raw.bindings : {}) as Partial<Bindings>;
-  const untouched = (a: Action) => V1_MOVED[a] !== undefined && JSON.stringify(old[a]) === JSON.stringify(V1_MOVED[a]);
+  const untouched = (a: Action) => first && V1_MOVED[a] !== undefined && JSON.stringify(old[a]) === JSON.stringify(V1_MOVED[a]);
   const chosen = ACTIONS.filter((a) => Array.isArray(old[a]) && !untouched(a));
   const taken = new Set(chosen.flatMap((a) => old[a]!));
   const bindings = Object.fromEntries(
     ACTIONS.map((a) => [a, chosen.includes(a) ? old[a] : fallback.bindings[a].filter((code) => !taken.has(code))]),
   );
-  return { ...fallback, ...raw, version: 2, bindings };
+  return { ...fallback, ...raw, version: 3, bindings };
 }
 
 /** Anything unreadable falls back to defaults: a bad preference must never stop the game. */

@@ -1,0 +1,318 @@
+{
+  "id": "tcn-resolute",
+  "name": "TCS Resolute-class",
+  "faction": "terran",
+  "class": "frigate",
+  "role": "Line frigate",
+  "lengthMeters": 236,
+  "description": "The ship every Commonwealth child draws. White bow, blue shoulders, guns forward.",
+  "model": {
+    "kind": "kit",
+    "style": "terran",
+    "shape": {
+      "kind": "capital",
+      "length": 236,
+      "beam": 24,
+      "height": 16,
+      "waist": 0.6,
+      "nose": 0.35,
+      "bridge": {
+        "z": 62,
+        "width": 22,
+        "height": 17,
+        "length": 36
+      },
+      "wings": [
+        {
+          "at": [
+            20,
+            2,
+            30
+          ],
+          "span": 26,
+          "chord": 44,
+          "tip": 0.55,
+          "sweep": 16,
+          "rise": -4,
+          "thick": 5
+        }
+      ],
+      "pods": [
+        {
+          "at": [
+            30,
+            -2,
+            58
+          ],
+          "length": 84,
+          "radius": 7
+        }
+      ],
+      "engines": [
+        {
+          "at": [
+            12,
+            2,
+            108
+          ],
+          "radius": 7
+        },
+        {
+          "at": [
+            30,
+            -2,
+            103
+          ],
+          "radius": 4.6
+        },
+        {
+          "at": [
+            0,
+            -7,
+            109
+          ],
+          "radius": 5
+        }
+      ],
+      "hangar": {
+        "at": [
+          20,
+          -3,
+          -6
+        ],
+        "size": [
+          8,
+          8,
+          30
+        ]
+      },
+      "turrets": [
+        {
+          "id": "pd-0",
+          "z": -80,
+          "angle": 60,
+          "size": 1.3
+        },
+        {
+          "id": "pd-1",
+          "z": -80,
+          "angle": -60,
+          "size": 1.3
+        },
+        {
+          "id": "pd-2",
+          "z": -80,
+          "angle": 150,
+          "size": 1.3
+        },
+        {
+          "id": "pd-3",
+          "z": -80,
+          "angle": -150,
+          "size": 1.3
+        },
+        {
+          "id": "pd-4",
+          "z": -20,
+          "angle": 60,
+          "size": 1.3
+        },
+        {
+          "id": "pd-5",
+          "z": -20,
+          "angle": -60,
+          "size": 1.3
+        },
+        {
+          "id": "pd-6",
+          "z": -20,
+          "angle": 150,
+          "size": 1.3
+        },
+        {
+          "id": "pd-7",
+          "z": -20,
+          "angle": -150,
+          "size": 1.3
+        },
+        {
+          "id": "pd-8",
+          "z": 82,
+          "angle": 60,
+          "size": 1.3
+        },
+        {
+          "id": "pd-9",
+          "z": 82,
+          "angle": -60,
+          "size": 1.3
+        },
+        {
+          "id": "pd-10",
+          "z": 82,
+          "angle": 150,
+          "size": 1.3
+        },
+        {
+          "id": "pd-11",
+          "z": 82,
+          "angle": -150,
+          "size": 1.3
+        },
+        {
+          "id": "gun-0",
+          "z": -70,
+          "angle": 0,
+          "size": 2.6
+        },
+        {
+          "id": "gun-1",
+          "z": -48,
+          "angle": 0,
+          "size": 2.6
+        },
+        {
+          "id": "gun-2",
+          "z": 34,
+          "angle": 0,
+          "size": 2.6
+        },
+        {
+          "id": "gun2-0",
+          "z": -60,
+          "angle": 180,
+          "size": 2.6
+        }
+      ]
+    }
+  },
+  "render": {
+    "inkClass": "capital",
+    "panelScale": 4.7,
+    "panelLine": 0.079
+  },
+  "engine": {
+    "plumeLength": 47.2,
+    "plumeRadius": 6.6
+  },
+  "flight": {
+    "mass": 78866,
+    "maxSpeed": 46,
+    "mainThrust": 630928,
+    "retroThrust": 536289,
+    "lateralThrust": 851753,
+    "rotationalInertia": [
+      365739403,
+      569983486,
+      208993945
+    ],
+    "torque": [
+      26810099,
+      48745634,
+      17873399
+    ],
+    "turnRateDeg": [
+      6,
+      7,
+      7
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 1.25,
+      "thrust": 1.5,
+      "turn": 0.8,
+      "seconds": 20,
+      "rechargeSeconds": 60,
+      "rechargeDelay": 5
+    }
+  },
+  "durability": {
+    "hull": 3000,
+    "shield": 1500,
+    "shieldRecharge": 22,
+    "shieldDelay": 10
+  },
+  "collision": {
+    "kind": "mesh"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      57,
+      271
+    ],
+    "chaseLook": [
+      0,
+      12,
+      -189
+    ],
+    "chaseFov": 50,
+    "cockpitFov": 70
+  },
+  "capital": {
+    "subsystems": [
+      {
+        "kind": "shields",
+        "name": "Shield generator",
+        "at": [
+          0,
+          14.4,
+          4.72
+        ],
+        "radius": 37.8,
+        "hull": 520
+      },
+      {
+        "kind": "engines",
+        "name": "Engines",
+        "at": [
+          0,
+          0,
+          99.12
+        ],
+        "radius": 47.2,
+        "hull": 600
+      },
+      {
+        "kind": "command",
+        "name": "Bridge",
+        "at": [
+          0,
+          22.9,
+          62
+        ],
+        "radius": 30.7,
+        "hull": 420
+      },
+      {
+        "kind": "weapons",
+        "name": "Fire control",
+        "at": [
+          0,
+          8.0,
+          -56.64
+        ],
+        "radius": 37.8,
+        "hull": 460
+      }
+    ],
+    "turrets": [
+      {
+        "weapon": "point-defence",
+        "prefix": "pd",
+        "hull": 70,
+        "turnRateDeg": 120,
+        "prefers": "fighter"
+      },
+      {
+        "weapon": "turret-laser",
+        "prefix": "gun",
+        "hull": 260,
+        "turnRateDeg": 45,
+        "prefers": "capital"
+      }
+    ]
+  },
+  "signature": 1.8,
+  "radar": 5200
+}

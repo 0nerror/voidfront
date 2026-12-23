@@ -1,9 +1,9 @@
-import { Quaternion, Vector3 } from 'three';
+import { Quaternion, Ray, Vector3 } from 'three';
 import type { GunDef, MissileDef } from '@/data/schemas';
 import { clamp } from '../core/math';
 import { Random } from '../core/random';
 import { createContact, type CollisionBody, type CollisionWorld } from '../physics/CollisionWorld';
-import type { Craft } from './Craft';
+import type { Craft, Part } from './Craft';
 import type { SimEvent } from './events';
 
 export interface Bolt {
@@ -29,13 +29,15 @@ export interface Missile {
   weapon: MissileDef;
   owner: Craft;
   target: Craft | Decoy | null;
+  /** Aimed at one part of a large ship. */
+  part: Part | null;
   position: Vector3;
   velocity: Vector3;
   speed: number;
   age: number;
 }
 
-const MAX_BOLTS = 360;
+const MAX_BOLTS = 640;
 const DECOY_LIFE = 3.2;
 /** Chance that a decoy pulls a missile off its target. */
 const DECOY_PULL = 0.72;
@@ -47,6 +49,7 @@ const ARMING = 0.3;
 /** Generous edges on fighters: near misses that look like hits, are. */
 const HIT_MARGIN = 0.55;
 
+const opposed = (a: Craft, b: Craft): boolean => a.team !== b.team && a.team !== 'neutral';
 const isCraft = (t: Craft | Decoy): t is Craft => 'flight' in t;
 
 /** Everything in flight between ships: bolts, missiles and decoys. */
@@ -65,6 +68,11 @@ export class Ordnance {
   private readonly turn = new Quaternion();
   private readonly near: CollisionBody[] = [];
   private readonly contact = createContact();
+  private readonly ray = new Ray();
+  private readonly rayHit = { normal: new Vector3(), distance: 0 };
+  private readonly closest = { point: new Vector3(), distance: 0 };
+  private readonly inverse = new Quaternion();
+  private readonly spot = new Vector3();
 
   clear(): void {
     this.spare.push(...this.bolts.splice(0));
@@ -92,7 +100,7 @@ export class Ordnance {
   launch(owner: Craft, weapon: MissileDef, position: Vector3, direction: Vector3, target: Craft | null): void {
     const carried = Math.max(0, owner.flight.velocity.dot(direction));
     const speed = Math.max(carried + 40, 90);
-    this.missiles.push({ weapon, owner, target, position: position.clone(), velocity: direction.clone().multiplyScalar(speed), speed, age: 0 });
+    this.missiles.push({ weapon, owner, target, part: target ? owner.targetPart : null, position: position.clone(), velocity: direction.clone().multiplyScalar(speed), speed, age: 0 });
   }
 
   dropDecoy(craft: Craft, events: SimEvent[]): void {
@@ -142,12 +150,13 @@ export class Ordnance {
     this.from.copy(b.position);
     b.position.addScaledVector(b.velocity, left);
     for (const craft of crafts) {
-      if (!craft.alive || craft.team === b.owner.team) continue;
-      const t = this.sweep(this.from, b.position, craft, b.weapon.bolt.radius + HIT_MARGIN);
+      if (!craft.alive || !opposed(craft, b.owner)) continue;
+      const t = craft.body ? this.pierce(this.from, b.position, craft) : this.sweep(this.from, b.position, craft, b.weapon.bolt.radius + HIT_MARGIN);
       if (t < 0) continue;
       const point = this.from.clone().lerp(b.position, t);
       events.push({ type: 'hit', craft, by: b.owner, point, shielded: craft.shield > 0, weapon: b.weapon });
-      craft.damage(b.weapon.damage, events, b.owner, b.weapon.shieldFactor, b.weapon.hullFactor);
+      craft.disrupt(b.weapon.disrupt, events);
+      craft.damage(b.weapon.damage, events, b.owner, b.weapon.shieldFactor, b.weapon.hullFactor, craft.body ? this.spot : null);
       return false;
     }
     b.age += dt;
@@ -156,6 +165,20 @@ export class Ordnance {
       return false;
     }
     return b.age < b.life;
+  }
+
+  /** Where a short segment meets a large ship's exact hull, 0..1, or -1. Leaves the spot, in ship space, in `spot`. */
+  private pierce(from: Vector3, to: Vector3, craft: Craft): number {
+    const { position, quaternion } = craft.flight;
+    this.seg.copy(to).sub(from);
+    const length = this.seg.length();
+    if (length < 1e-6 || from.distanceTo(position) > craft.reach + length) return -1;
+    this.inverse.copy(quaternion).invert();
+    this.ray.origin.copy(from).sub(position).applyQuaternion(this.inverse);
+    this.ray.direction.copy(this.seg).divideScalar(length).applyQuaternion(this.inverse);
+    if (!craft.body!.shape.raycast(this.ray, length, this.rayHit)) return -1;
+    this.spot.copy(this.ray.origin).addScaledVector(this.ray.direction, this.rayHit.distance);
+    return this.rayHit.distance / length;
   }
 
   /** Earliest contact, 0..1 along a step, between a moving point and a moving ship; -1 for none. */
@@ -189,7 +212,7 @@ export class Ordnance {
 
     if (m.age > ARMING) {
       for (const craft of crafts) {
-        if (!craft.alive || craft.team === m.owner.team) continue;
+        if (!craft.alive || craft.body || !opposed(craft, m.owner)) continue;
         const t = this.sweep(this.from, m.position, craft, m.weapon.fuse);
         if (t < 0) continue;
         m.position.lerpVectors(this.from, m.position, t);
@@ -198,6 +221,8 @@ export class Ordnance {
       if (m.target && !isCraft(m.target) && m.position.distanceTo(m.target.position) < m.weapon.fuse) return this.detonate(m, crafts, events);
     }
     world.near(m.position, 1 + m.speed * dt, this.near);
+    // Friendly hulls are not in the way: a missile leaving a hangar should not end there
+    for (let i = this.near.length - 1; i >= 0; i--) if (this.near[i]!.owner && !opposed(this.near[i]!.owner as Craft, m.owner)) this.near.splice(i, 1);
     if (this.near.length > 0) {
       const hops = Math.ceil((m.speed * dt) / 1.4);
       for (let i = 1; i <= hops; i++) {
@@ -211,8 +236,10 @@ export class Ordnance {
   }
 
   private guide(m: Missile, target: Craft | Decoy, dt: number): void {
-    const [position, velocity] = isCraft(target) ? [target.flight.position, target.flight.velocity] : [target.position, target.velocity];
-    this.goal.copy(position).sub(m.position);
+    const velocity = isCraft(target) ? target.flight.velocity : target.velocity;
+    if (isCraft(target)) target.locate(m.part && m.part.hull > 0 ? m.part : null, this.goal);
+    else this.goal.copy(target.position);
+    this.goal.sub(m.position);
     const eta = Math.min(this.goal.length() / m.speed, 1.6);
     if (m.velocity.angleTo(this.goal) > SEEKER_CONE) {
       m.target = null; // overshot or out-turned: it will not come back round
@@ -230,12 +257,23 @@ export class Ordnance {
     const { weapon } = m;
     events.push({ type: 'detonation', position: m.position.clone(), weapon, velocity: m.velocity.clone() });
     for (const craft of crafts) {
-      if (!craft.alive || craft.team === m.owner.team) continue;
-      const gap = Math.max(0, craft.flight.position.distanceTo(m.position) - 3);
+      if (!craft.alive || !opposed(craft, m.owner)) continue;
+      const gap = craft.body ? this.standoff(m.position, craft, weapon.blastRadius) : Math.max(0, craft.flight.position.distanceTo(m.position) - 3);
       if (gap > weapon.blastRadius) continue;
       const force = 1 - (gap / weapon.blastRadius) * 0.6;
-      craft.damage(weapon.damage * force, events, m.owner, weapon.shieldFactor, weapon.hullFactor);
+      craft.disrupt(weapon.disrupt * force, events);
+      craft.damage(weapon.damage * force, events, m.owner, weapon.shieldFactor, weapon.hullFactor, craft.body ? this.spot : null);
     }
     return false;
+  }
+
+  /** Metres from a point to a large hull, or Infinity beyond `range`. Leaves the nearest spot in `spot`. */
+  private standoff(from: Vector3, craft: Craft, range: number): number {
+    const { position, quaternion } = craft.flight;
+    if (from.distanceTo(position) > craft.reach + range) return Infinity;
+    this.spot.copy(from).sub(position).applyQuaternion(this.inverse.copy(quaternion).invert());
+    if (!craft.body!.shape.closest(this.spot, range, this.closest)) return Infinity;
+    this.spot.copy(this.closest.point);
+    return this.closest.distance;
   }
 }

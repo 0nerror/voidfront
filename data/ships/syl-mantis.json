@@ -1,0 +1,204 @@
+{
+  "id": "syl-mantis",
+  "name": "Mantis",
+  "faction": "sylari",
+  "class": "heavy-fighter",
+  "role": "Heavy fighter",
+  "lengthMeters": 16.3,
+  "description": "Two long forelimbs, two long shots. The Mantis does not chase.",
+  "model": {
+    "kind": "kit",
+    "style": "sylari",
+    "shape": {
+      "kind": "fighter",
+      "length": 17.0,
+      "beam": 1.5,
+      "height": 1.15,
+      "waist": 0.5,
+      "nose": 0.12,
+      "wings": [
+        {
+          "at": [
+            1.1,
+            0.3,
+            -0.4
+          ],
+          "span": 4.6,
+          "chord": 4.2,
+          "tip": 0.3,
+          "sweep": 2.6,
+          "rise": 1.8,
+          "thick": 0.6
+        }
+      ],
+      "fins": [
+        {
+          "at": [
+            0,
+            0.9,
+            3.4
+          ],
+          "height": 2.0,
+          "chord": 3.0,
+          "lean": 0,
+          "sweep": 2.2,
+          "single": true
+        }
+      ],
+      "engines": [
+        {
+          "at": [
+            1.0,
+            0,
+            7.2
+          ],
+          "radius": 0.7
+        },
+        {
+          "at": [
+            0,
+            0.6,
+            7.4
+          ],
+          "radius": 0.45
+        }
+      ],
+      "guns": [
+        {
+          "at": [
+            2.2,
+            -0.5,
+            -5.8
+          ],
+          "length": 4.6,
+          "radius": 0.16
+        }
+      ],
+      "rails": [
+        {
+          "at": [
+            3.4,
+            0.5,
+            1.4
+          ],
+          "size": 1.1
+        }
+      ],
+      "pods": [
+        {
+          "at": [
+            2.2,
+            -0.5,
+            -2.2
+          ],
+          "length": 7.0,
+          "radius": 0.55
+        }
+      ],
+      "canopy": {
+        "z": -2.4,
+        "y": 0.75,
+        "length": 3.2,
+        "width": 0.65,
+        "height": 0.62
+      }
+    }
+  },
+  "render": {
+    "inkClass": "fighter",
+    "panelScale": 1.04,
+    "panelLine": 0.016
+  },
+  "engine": {
+    "plumeLength": 8.2,
+    "plumeRadius": 0.66
+  },
+  "flight": {
+    "mass": 29,
+    "maxSpeed": 138,
+    "mainThrust": 1798,
+    "retroThrust": 1528,
+    "lateralThrust": 2427,
+    "rotationalInertia": [
+      698,
+      1088,
+      399
+    ],
+    "torque": [
+      4536,
+      4894,
+      5981
+    ],
+    "turnRateDeg": [
+      66,
+      44,
+      130
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 2.1,
+      "thrust": 2.6,
+      "turn": 0.55,
+      "seconds": 4.5,
+      "rechargeSeconds": 8,
+      "rechargeDelay": 0.8
+    }
+  },
+  "durability": {
+    "hull": 130,
+    "shield": 170,
+    "shieldRecharge": 16,
+    "shieldDelay": 4
+  },
+  "collision": {
+    "kind": "auto"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      6.5,
+      27.2
+    ],
+    "chaseLook": [
+      0,
+      4,
+      -70
+    ],
+    "chaseFov": 58,
+    "cockpitFov": 70,
+    "cockpit": "halberd-cockpit"
+  },
+  "weapons": {
+    "capacitor": 135,
+    "recharge": 21,
+    "decoys": 6,
+    "primary": [
+      {
+        "weapon": "particle-accelerator",
+        "size": 3,
+        "hardpoints": [
+          "gun-0l",
+          "gun-0r"
+        ]
+      }
+    ],
+    "secondary": [
+      {
+        "weapon": "seeker",
+        "size": 2,
+        "ammo": 8,
+        "hardpoints": [
+          "rail-0l",
+          "rail-0r"
+        ]
+      }
+    ]
+  },
+  "signature": 1.25,
+  "radar": 3200,
+  "power": 13,
+  "market": {
+    "price": 18500,
+    "rank": 3
+  }
+}

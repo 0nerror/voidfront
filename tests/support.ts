@@ -3,17 +3,19 @@ import type { ShipDef } from '@/data/schemas';
 import { FighterBrain } from '@/game/ai/FighterBrain';
 import type { EncounterResult, SimEvent } from '@/game/combat/events';
 import { Random } from '@/game/core/random';
-import { ModelLibrary } from '@/game/models/ModelLibrary';
+import { buildModel } from '@/game/models/ModelLibrary';
 import type { ShipModel } from '@/game/models/ShipModel';
 import { SectorSim } from '@/game/sector/SectorSim';
 import { buildSectorWorld } from '@/game/world/buildSectorWorld';
 
 export const STEP = 1 / 60;
 
-const library = new ModelLibrary();
 const models = new Map<string, ShipModel>();
-for (const def of ships.all()) models.set(def.id, await library.load(def));
-export const modelOf = (def: ShipDef): ShipModel => models.get(def.id)!;
+export const modelOf = (def: ShipDef): ShipModel => {
+  let model = models.get(def.id);
+  if (!model) models.set(def.id, (model = buildModel(def)!));
+  return model;
+};
 
 export interface FightLog {
   result: EncounterResult | null;

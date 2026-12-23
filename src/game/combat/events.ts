@@ -1,7 +1,8 @@
 import type { Vector3 } from 'three';
 import type { GunDef, MissileDef } from '@/data/schemas';
 import type { Medal } from '../flight/NavCourse';
-import type { Craft } from './Craft';
+import type { MissionResult } from '../mission/Mission';
+import type { Craft, Part } from './Craft';
 
 /** Everything the simulation tells the outside world. Rendering, sound and UI only listen. */
 export type SimEvent =
@@ -20,6 +21,16 @@ export type SimEvent =
   /** Guns out of energy, and a missile that would not fire. */
   | { type: 'dry'; craft: Craft }
   | { type: 'refused'; craft: Craft }
+  /** Systems knocked out by ion or EMP. */
+  | { type: 'disrupted'; craft: Craft }
+  /** A system or turret of a large ship destroyed. */
+  | { type: 'part'; craft: Craft; part: Part; by: Craft | null; position: Vector3 }
+  /** A ship came into the sector, or left it. */
+  | { type: 'arrived'; craft: Craft; position: Vector3 }
+  | { type: 'departed'; craft: Craft; position: Vector3 }
+  | { type: 'say'; who: string; text: string }
+  | { type: 'objective'; id: string; text: string; state: 'new' | 'done' | 'failed'; optional: boolean }
+  | { type: 'mission-over'; result: MissionResult }
   | { type: 'wave'; index: number; count: number; total: number }
   | { type: 'resupply' }
   | { type: 'over'; result: EncounterResult };

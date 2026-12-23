@@ -1,6 +1,7 @@
 {
   "id": "normal",
   "name": "Normal",
+  "description": "A fair fight. Wing pilots who are shot down are sometimes killed.",
   "order": 2,
   "reaction": 0.7,
   "aimErrorDeg": 2.6,

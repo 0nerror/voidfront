@@ -71,6 +71,7 @@ export class EffectsSystem implements Disposable {
   private readonly bursts: InstancePool<Burst>;
   private readonly shards: Shard[] = [];
   private readonly missiles: Missile[] = [];
+  private readonly paints: { debris: ToonMaterial; missile: ToonMaterial };
   private readonly shardMesh: InstancedMesh;
   private readonly missileMesh: InstancedMesh;
 
@@ -120,12 +121,18 @@ export class EffectsSystem implements Disposable {
     const missileMaterial = this.disposer.add(
       new ToonMaterial(shared, { livery: missileLivery, inkClass: 'fighter', panelScale: 0.5, panelLine: 0.01, objectId: 10 }),
     );
+    this.paints = { debris, missile: missileMaterial };
     this.missileMesh = this.disposer.add(new InstancedMesh(this.disposer.add(buildMissile()), missileMaterial, MAX_MISSILES));
     for (const mesh of [this.shardMesh, this.missileMesh]) {
       mesh.count = 0;
       mesh.frustumCulled = false;
       this.group.add(mesh);
     }
+  }
+
+  setLiveries(debris: Livery, missile: Livery): void {
+    this.paints.debris.setLivery(debris);
+    this.paints.missile.setLivery(missile);
   }
 
   get liveCount(): number {

@@ -1,0 +1,23 @@
+{
+  "id": "siege-cannon",
+  "name": "Siege cannon",
+  "kind": "gun",
+  "sound": "siege",
+  "description": "",
+  "damage": 420,
+  "shieldFactor": 1,
+  "hullFactor": 1.3,
+  "speed": 600,
+  "range": 3200,
+  "shotsPerSecond": 0.12,
+  "energy": 0,
+  "spreadDeg": 0.1,
+  "gimbalDeg": 180,
+  "size": 1,
+  "rank": 0,
+  "bolt": {
+    "color": "#ff3c5a",
+    "radius": 2.2,
+    "length": 90
+  }
+}

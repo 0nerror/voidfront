@@ -1,13 +1,16 @@
 import { Quaternion, Vector3, type PerspectiveCamera } from 'three';
 import type { SimEvent } from '../combat/events';
+import type { Craft } from '../combat/Craft';
 import { angleOff, leadPoint } from '../combat/targeting';
 import { clamp, damp } from '../core/math';
 import type { InputManager } from '../input/InputManager';
 import type { SectorScene } from '../sector/SectorScene';
-import { createHudFrame, MAX_BRACKETS, MAX_CONTACTS, projectMark, type ContactKind } from './HudFrame';
+import { createHudFrame, MAX_BRACKETS, MAX_CONTACTS, MAX_FRIENDS, MAX_GOALS, projectMark, type ContactKind } from './HudFrame';
 
 const FAR = 900;
 const NEAR = 120;
+/** Unmanned friends are only named when this close. */
+const LABEL_RANGE = 2600;
 
 /** Reads a scene and fills in the HUD frame. The only place that knows both. */
 export class HudWriter {
@@ -51,29 +54,38 @@ export class HudWriter {
     projectMark(v.copy(flight.velocity).setLength(FAR).add(position), camera, hud.drift);
 
     this.inverse.copy(scene.player.attitude).invert();
-    hud.blips = hud.brackets = 0;
+    hud.disrupted = player.disrupted > 0;
+    hud.blips = hud.brackets = hud.allies = 0;
     hud.target.shown = hud.lead.shown = target !== null;
     hud.target.lock = 0;
-    for (const visual of scene.hostiles) {
+    for (const visual of scene.others) {
       const { craft } = visual;
       if (!craft.alive) continue;
+      if (craft.team !== 'hostile') {
+        this.friend(craft, visual.position, position, camera);
+        continue;
+      }
+      if (craft !== target && !sim.detects(craft)) continue;
       this.blip(visual.position, position, craft === target ? 'target' : 'hostile');
       if (craft !== target) {
         if (hud.brackets < MAX_BRACKETS) projectMark(visual.position, camera, hud.others[hud.brackets++]!);
         continue;
       }
       const t = hud.target;
-      projectMark(visual.position, camera, t.mark);
-      t.distance = visual.position.distanceTo(position);
+      const part = player.targetPart;
+      this.lead.copy(visual.position);
+      if (part) craft.locate(part, this.lead).sub(craft.flight.position).add(visual.position);
+      projectMark(this.lead, camera, t.mark);
+      t.distance = Math.max(0, this.lead.distanceTo(position) - (part || !craft.large ? 0 : craft.reach * 0.5));
       t.shield = craft.shield / craft.def.durability.shield;
-      t.hull = craft.hull / craft.def.durability.hull;
-      t.name = craft.def.name;
+      t.hull = part ? part.hull / part.max : craft.hull / craft.def.durability.hull;
+      t.name = part ? part.name : craft.name;
       t.lock = arms.lock;
       const gun = arms.gun;
       hud.lead.shown = gun !== null && t.distance < gun.range * 1.25;
       if (gun) {
         leadPoint(player, craft, gun.speed, this.lead);
-        hud.lead.hot = t.distance < gun.range && angleOff(player, this.lead) < (gun.gimbalDeg * Math.PI) / 180;
+        hud.lead.hot = t.distance < gun.range && angleOff(player, this.lead) < (gun.gimbalDeg * arms.def.tuning.gimbal * Math.PI) / 180;
         this.lead.sub(craft.flight.position).add(visual.position);
         projectMark(this.lead, camera, hud.lead.mark);
       }
@@ -92,7 +104,24 @@ export class HudWriter {
     hud.arms.seeking = missile?.weapon.guidance === 'seeking';
     hud.arms.decoys = arms.decoys;
 
-    const { course, encounter } = sim;
+    const { course, encounter, mission } = sim;
+    const place = mission?.waypoint() ?? null;
+    hud.waypoint = place !== null;
+    if (place) {
+      projectMark(place, camera, hud.gate);
+      hud.gateDistance = place.distanceTo(position);
+      this.blip(place, position, 'gate');
+    }
+    hud.mission = mission !== null;
+    hud.goals = 0;
+    for (const o of mission?.objectives.list ?? []) {
+      if (o.state === 'hidden' || hud.goals >= MAX_GOALS) continue;
+      const line = hud.objectives[hud.goals++]!;
+      line.text = o.def.text;
+      line.detail = o.state === 'active' ? o.detail : '';
+      line.state = o.state;
+      line.optional = o.def.optional;
+    }
     hud.course.shown = course !== null;
     if (course) {
       const gate = sim.gates[course.next]!;
@@ -114,6 +143,16 @@ export class HudWriter {
       hud.fight.kills = encounter.kills;
       hud.fight.total = encounter.total;
     }
+  }
+
+  private friend(craft: Craft, at: Vector3, from: Vector3, camera: PerspectiveCamera): void {
+    const { frame: hud } = this;
+    if (hud.allies < MAX_FRIENDS && (craft.pilot !== null || at.distanceTo(from) < LABEL_RANGE)) {
+      const f = hud.friends[hud.allies++]!;
+      projectMark(at, camera, f.mark);
+      f.name = craft.name;
+    }
+    this.blip(at, from, 'friend');
   }
 
   private blip(at: Vector3, from: Vector3, kind: ContactKind): void {

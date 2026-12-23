@@ -16,5 +16,10 @@
   "lockSeconds": 0,
   "lockConeDeg": 0,
   "lockRange": 0,
-  "reloadSeconds": 0.28
+  "reloadSeconds": 0.28,
+  "size": 1,
+  "price": 700,
+  "rank": 0,
+  "bulk": 0.4,
+  "description": "Unguided and numerous. Meant for things too large to dodge."
 }

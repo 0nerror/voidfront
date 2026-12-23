@@ -1,0 +1,237 @@
+{
+  "id": "tcn-partisan",
+  "name": "HF-11 Partisan",
+  "faction": "terran",
+  "class": "heavy-fighter",
+  "role": "Heavy fighter",
+  "lengthMeters": 17.6,
+  "description": "Built after Cassander to stand still and trade. Its particle accelerators reach past anything that turns better.",
+  "model": {
+    "kind": "kit",
+    "style": "terran",
+    "shape": {
+      "kind": "fighter",
+      "length": 17.6,
+      "beam": 1.7,
+      "height": 1.25,
+      "waist": 0.58,
+      "nose": 0.3,
+      "wings": [
+        {
+          "at": [
+            1.6,
+            -0.2,
+            -1.6
+          ],
+          "span": 5.2,
+          "chord": 4.6,
+          "tip": 0.6,
+          "sweep": 1.6,
+          "rise": -0.7,
+          "thick": 0.6
+        }
+      ],
+      "fins": [
+        {
+          "at": [
+            2.6,
+            0.7,
+            4.4
+          ],
+          "height": 1.8,
+          "chord": 2.4,
+          "lean": 0.5,
+          "sweep": 1.2
+        }
+      ],
+      "engines": [
+        {
+          "at": [
+            1.55,
+            0.1,
+            7.6
+          ],
+          "radius": 0.72
+        },
+        {
+          "at": [
+            0,
+            0.75,
+            7.9
+          ],
+          "radius": 0.5
+        }
+      ],
+      "guns": [
+        {
+          "at": [
+            1.95,
+            -0.7,
+            -4.6
+          ],
+          "length": 3.4,
+          "radius": 0.16
+        },
+        {
+          "at": [
+            5.0,
+            -0.7,
+            -2.2
+          ],
+          "length": 3.0,
+          "radius": 0.12
+        }
+      ],
+      "rails": [
+        {
+          "at": [
+            3.6,
+            -1.15,
+            0.6
+          ],
+          "size": 1.1
+        },
+        {
+          "at": [
+            4.6,
+            -1.2,
+            1.0
+          ],
+          "size": 1.1
+        }
+      ],
+      "pods": [
+        {
+          "at": [
+            2.3,
+            0.9,
+            1.2
+          ],
+          "length": 4.6,
+          "radius": 0.42
+        }
+      ],
+      "canopy": {
+        "z": -3.2,
+        "y": 0.85,
+        "length": 3.4,
+        "width": 0.72,
+        "height": 0.75
+      }
+    }
+  },
+  "render": {
+    "inkClass": "fighter",
+    "panelScale": 1.07,
+    "panelLine": 0.016
+  },
+  "engine": {
+    "plumeLength": 8.5,
+    "plumeRadius": 0.68
+  },
+  "flight": {
+    "mass": 34,
+    "maxSpeed": 138,
+    "mainThrust": 2108,
+    "retroThrust": 1792,
+    "lateralThrust": 2846,
+    "rotationalInertia": [
+      877,
+      1367,
+      501
+    ],
+    "torque": [
+      5700,
+      6150,
+      7516
+    ],
+    "turnRateDeg": [
+      66,
+      44,
+      130
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 2.1,
+      "thrust": 2.6,
+      "turn": 0.55,
+      "seconds": 4.5,
+      "rechargeSeconds": 8,
+      "rechargeDelay": 0.8
+    }
+  },
+  "durability": {
+    "hull": 170,
+    "shield": 120,
+    "shieldRecharge": 11,
+    "shieldDelay": 4
+  },
+  "collision": {
+    "kind": "auto"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      6.8,
+      28.2
+    ],
+    "chaseLook": [
+      0,
+      4,
+      -70
+    ],
+    "chaseFov": 58,
+    "cockpitFov": 70,
+    "cockpit": "halberd-cockpit"
+  },
+  "weapons": {
+    "capacitor": 135,
+    "recharge": 21,
+    "decoys": 6,
+    "primary": [
+      {
+        "weapon": "particle-accelerator",
+        "size": 3,
+        "hardpoints": [
+          "gun-0l",
+          "gun-0r"
+        ]
+      },
+      {
+        "weapon": "pulse-laser",
+        "size": 2,
+        "hardpoints": [
+          "gun-1l",
+          "gun-1r"
+        ]
+      }
+    ],
+    "secondary": [
+      {
+        "weapon": "seeker",
+        "size": 2,
+        "ammo": 8,
+        "hardpoints": [
+          "rail-0l",
+          "rail-0r"
+        ]
+      },
+      {
+        "weapon": "rocket",
+        "size": 2,
+        "ammo": 20,
+        "hardpoints": [
+          "rail-1l",
+          "rail-1r"
+        ]
+      }
+    ]
+  },
+  "signature": 1.25,
+  "radar": 3200,
+  "power": 13,
+  "market": {
+    "price": 18000,
+    "rank": 3
+  }
+}

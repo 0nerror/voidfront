@@ -1,0 +1,216 @@
+{
+  "id": "anc-custodian",
+  "name": "Custodian",
+  "faction": "ancient",
+  "class": "cruiser",
+  "role": "Gate custodian",
+  "lengthMeters": 380,
+  "description": "It has been closing doors for eleven thousand years.",
+  "model": {
+    "kind": "kit",
+    "style": "ancient",
+    "shape": {
+      "kind": "capital",
+      "length": 380,
+      "beam": 92,
+      "height": 92,
+      "waist": 0.5,
+      "nose": 0.2,
+      "engines": [
+        {
+          "at": [
+            26,
+            0,
+            150
+          ],
+          "radius": 12
+        }
+      ],
+      "turrets": [
+        {
+          "id": "gun-0",
+          "z": -60,
+          "angle": 0,
+          "size": 4
+        },
+        {
+          "id": "gun-1",
+          "z": -60,
+          "angle": 90,
+          "size": 4
+        },
+        {
+          "id": "gun-2",
+          "z": -60,
+          "angle": 180,
+          "size": 4
+        },
+        {
+          "id": "gun-3",
+          "z": -60,
+          "angle": 270,
+          "size": 4
+        },
+        {
+          "id": "gun-4",
+          "z": 0,
+          "angle": 0,
+          "size": 4
+        },
+        {
+          "id": "gun-5",
+          "z": 0,
+          "angle": 90,
+          "size": 4
+        },
+        {
+          "id": "gun-6",
+          "z": 0,
+          "angle": 180,
+          "size": 4
+        },
+        {
+          "id": "gun-7",
+          "z": 0,
+          "angle": 270,
+          "size": 4
+        },
+        {
+          "id": "gun-8",
+          "z": 60,
+          "angle": 0,
+          "size": 4
+        },
+        {
+          "id": "gun-9",
+          "z": 60,
+          "angle": 90,
+          "size": 4
+        },
+        {
+          "id": "gun-10",
+          "z": 60,
+          "angle": 180,
+          "size": 4
+        },
+        {
+          "id": "gun-11",
+          "z": 60,
+          "angle": 270,
+          "size": 4
+        }
+      ]
+    }
+  },
+  "render": {
+    "inkClass": "capital",
+    "panelScale": 7.6,
+    "panelLine": 0.127
+  },
+  "engine": {
+    "plumeLength": 76.0,
+    "plumeRadius": 11.4
+  },
+  "flight": {
+    "mass": 329232,
+    "maxSpeed": 60,
+    "mainThrust": 3292320,
+    "retroThrust": 2798472,
+    "lateralThrust": 4444632,
+    "rotationalInertia": [
+      3958468245,
+      6169041420,
+      2261981854
+    ],
+    "torque": [
+      290170878,
+      452214355,
+      221082573
+    ],
+    "turnRateDeg": [
+      6,
+      6,
+      8
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 1.25,
+      "thrust": 1.5,
+      "turn": 0.8,
+      "seconds": 20,
+      "rechargeSeconds": 60,
+      "rechargeDelay": 5
+    }
+  },
+  "durability": {
+    "hull": 8000,
+    "shield": 7000,
+    "shieldRecharge": 90,
+    "shieldDelay": 10
+  },
+  "collision": {
+    "kind": "mesh"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      91,
+      437
+    ],
+    "chaseLook": [
+      0,
+      19,
+      -304
+    ],
+    "chaseFov": 50,
+    "cockpitFov": 70
+  },
+  "capital": {
+    "subsystems": [
+      {
+        "kind": "shields",
+        "name": "Shield generator",
+        "at": [
+          0,
+          82.8,
+          7.6
+        ],
+        "radius": 96.6,
+        "hull": 1100
+      },
+      {
+        "kind": "weapons",
+        "name": "Fire control",
+        "at": [
+          0,
+          46.0,
+          -91.2
+        ],
+        "radius": 96.6,
+        "hull": 900
+      },
+      {
+        "kind": "engines",
+        "name": "Engines",
+        "at": [
+          0,
+          0,
+          160
+        ],
+        "radius": 96.6,
+        "hull": 900
+      }
+    ],
+    "turrets": [
+      {
+        "weapon": "builder-ray",
+        "prefix": "gun",
+        "hull": 420,
+        "turnRateDeg": 60,
+        "prefers": "fighter"
+      }
+    ]
+  },
+  "signature": 2.2,
+  "radar": 6000
+}

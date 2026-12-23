@@ -1,7 +1,8 @@
-import type { BufferGeometry } from 'three';
+import { Vector3, type BufferGeometry } from 'three';
 import type { ShipDef } from '@/data/schemas';
 import type { Disposable } from '../core/Disposer';
 import { loadGlbShip } from './GlbShipSource';
+import { buildFromKit } from './kits';
 import { buildHalberdCockpit } from './procedural/halberdCockpit';
 import { buildTerranHalberd } from './procedural/terranHalberd';
 import { buildVeyrBasilarch } from './procedural/veyrBasilarch';
@@ -13,6 +14,18 @@ const PROCEDURAL: Record<string, () => ShipModel> = {
   'veyr-basilarch': buildVeyrBasilarch,
   'veyr-falx': buildVeyrFalx,
 };
+
+/** Build a ship that needs no files. Null for those that do. */
+export function buildModel(def: ShipDef): ShipModel | null {
+  if (def.model.kind === 'glb') return null;
+  if (def.model.kind === 'kit') return buildFromKit(def.model);
+  const build = PROCEDURAL[def.model.id];
+  if (!build) throw new Error(`Ship "${def.id}" uses unknown procedural model "${def.model.id}"`);
+  return build();
+}
+
+/** Where the pilot's eyes are in every cockpit model. */
+export const COCKPIT_EYE = new Vector3(0, 0.92, -2.5);
 
 /** Interiors seen from the pilot's seat, in the same space as the ship they belong to. */
 const COCKPITS: Record<string, () => BufferGeometry> = {
@@ -47,9 +60,6 @@ export class ModelLibrary implements Disposable {
   }
 
   private async create(def: ShipDef): Promise<ShipModel> {
-    if (def.model.kind === 'glb') return loadGlbShip(def.model.url, def.model.scale);
-    const build = PROCEDURAL[def.model.id];
-    if (!build) throw new Error(`Ship "${def.id}" uses unknown procedural model "${def.model.id}"`);
-    return build();
+    return def.model.kind === 'glb' ? loadGlbShip(def.model.url, def.model.scale) : buildModel(def)!;
   }
 }

@@ -16,5 +16,9 @@
     "color": "#ff4a2a",
     "radius": 0.36,
     "length": 20
-  }
+  },
+  "size": 2,
+  "price": 2200,
+  "rank": 1,
+  "description": "Slower pulses with more behind them. Bites hull harder than shields."
 }

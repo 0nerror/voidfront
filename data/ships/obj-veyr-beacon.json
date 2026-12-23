@@ -1,0 +1,83 @@
+{
+  "id": "obj-veyr-beacon",
+  "name": "Dominion buoy",
+  "faction": "veyr",
+  "class": "object",
+  "role": "Sensor buoy",
+  "lengthMeters": 12,
+  "description": "Listens, and reports.",
+  "model": {
+    "kind": "kit",
+    "style": "veyr",
+    "shape": {
+      "kind": "object",
+      "form": "beacon",
+      "size": 12,
+      "seed": 1
+    }
+  },
+  "render": {
+    "inkClass": "fighter",
+    "panelScale": 0.6,
+    "panelLine": 0.016
+  },
+  "engine": {
+    "plumeLength": 1,
+    "plumeRadius": 0.5
+  },
+  "flight": {
+    "mass": 7,
+    "maxSpeed": 30,
+    "mainThrust": 28,
+    "retroThrust": 23.8,
+    "lateralThrust": 37.8,
+    "rotationalInertia": [
+      83.93,
+      131,
+      47.96
+    ],
+    "torque": [
+      546,
+      589,
+      719
+    ],
+    "turnRateDeg": [
+      20,
+      20,
+      20
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 2.1,
+      "thrust": 2.6,
+      "turn": 0.55,
+      "seconds": 4.5,
+      "rechargeSeconds": 8,
+      "rechargeDelay": 0.8
+    }
+  },
+  "durability": {
+    "hull": 110,
+    "shield": 30,
+    "shieldRecharge": 0.3,
+    "shieldDelay": 10
+  },
+  "collision": {
+    "kind": "auto"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      5,
+      19
+    ],
+    "chaseLook": [
+      0,
+      0,
+      -12
+    ],
+    "chaseFov": 50,
+    "cockpitFov": 70
+  },
+  "signature": 1
+}

@@ -1,0 +1,23 @@
+{
+  "id": "turret-laser",
+  "name": "Turret laser",
+  "kind": "gun",
+  "sound": "laser-heavy",
+  "description": "",
+  "damage": 26,
+  "shieldFactor": 1,
+  "hullFactor": 1.1,
+  "speed": 700,
+  "range": 1700,
+  "shotsPerSecond": 1.3,
+  "energy": 0,
+  "spreadDeg": 0.25,
+  "gimbalDeg": 180,
+  "size": 1,
+  "rank": 0,
+  "bolt": {
+    "color": "#6fb8ff",
+    "radius": 0.7,
+    "length": 38
+  }
+}

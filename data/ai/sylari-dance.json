@@ -1,0 +1,41 @@
+{
+  "id": "sylari-dance",
+  "name": "Sylari pair doctrine",
+  "engageRange": 820,
+  "breakRange": 120,
+  "attackSeconds": 6,
+  "extendSeconds": [
+    1.0,
+    1.9
+  ],
+  "burstSeconds": 0.7,
+  "burstPause": 0.35,
+  "standoff": 700,
+  "formation": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      26,
+      8,
+      6
+    ],
+    [
+      -60,
+      14,
+      50
+    ],
+    [
+      -34,
+      22,
+      56
+    ]
+  ],
+  "withdrawHull": 0.45,
+  "evadeSeconds": [
+    1.8,
+    3.0
+  ]
+}

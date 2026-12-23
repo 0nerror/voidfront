@@ -1,0 +1,143 @@
+{
+  "id": "syl-seed",
+  "name": "Seed",
+  "faction": "sylari",
+  "class": "transport",
+  "role": "Seedship",
+  "lengthMeters": 85.5,
+  "description": "Carries one garden, asleep.",
+  "model": {
+    "kind": "kit",
+    "style": "sylari",
+    "shape": {
+      "kind": "capital",
+      "length": 88,
+      "beam": 12,
+      "height": 11,
+      "waist": 0.45,
+      "nose": 0.2,
+      "wings": [
+        {
+          "at": [
+            9,
+            2,
+            0
+          ],
+          "span": 16,
+          "chord": 18,
+          "tip": 0.1,
+          "sweep": 24,
+          "rise": 7,
+          "thick": 2
+        }
+      ],
+      "engines": [
+        {
+          "at": [
+            4,
+            0,
+            39
+          ],
+          "radius": 3
+        }
+      ],
+      "turrets": [
+        {
+          "id": "pd-0",
+          "z": -10,
+          "angle": 0,
+          "size": 1.0
+        }
+      ]
+    }
+  },
+  "render": {
+    "inkClass": "capital",
+    "panelScale": 3,
+    "panelLine": 0.07
+  },
+  "engine": {
+    "plumeLength": 17.6,
+    "plumeRadius": 2.8
+  },
+  "flight": {
+    "mass": 4089,
+    "maxSpeed": 52,
+    "mainThrust": 36801,
+    "retroThrust": 31281,
+    "lateralThrust": 49681,
+    "rotationalInertia": [
+      2636577,
+      4108950,
+      1506615
+    ],
+    "torque": [
+      289907,
+      502003,
+      165661
+    ],
+    "turnRateDeg": [
+      9,
+      10,
+      9
+    ],
+    "cornerSpeed": 0.42,
+    "boost": {
+      "speed": 1.25,
+      "thrust": 1.5,
+      "turn": 0.8,
+      "seconds": 20,
+      "rechargeSeconds": 60,
+      "rechargeDelay": 5
+    }
+  },
+  "durability": {
+    "hull": 700,
+    "shield": 700,
+    "shieldRecharge": 8,
+    "shieldDelay": 10
+  },
+  "collision": {
+    "kind": "mesh"
+  },
+  "camera": {
+    "chaseOffset": [
+      0,
+      21,
+      101
+    ],
+    "chaseLook": [
+      0,
+      4,
+      -70
+    ],
+    "chaseFov": 50,
+    "cockpitFov": 70
+  },
+  "capital": {
+    "subsystems": [
+      {
+        "kind": "engines",
+        "name": "Engines",
+        "at": [
+          0,
+          0,
+          36.96
+        ],
+        "radius": 17.6,
+        "hull": 240
+      }
+    ],
+    "turrets": [
+      {
+        "weapon": "point-defence",
+        "prefix": "pd",
+        "hull": 45,
+        "turnRateDeg": 120,
+        "prefers": "fighter"
+      }
+    ]
+  },
+  "signature": 1.2,
+  "radar": 3000
+}

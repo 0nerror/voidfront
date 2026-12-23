@@ -1,0 +1,41 @@
+{
+  "id": "kharad-ambush",
+  "name": "Kharad ambush doctrine",
+  "engageRange": 620,
+  "breakRange": 60,
+  "attackSeconds": 10,
+  "extendSeconds": [
+    2.6,
+    4.4
+  ],
+  "burstSeconds": 1.3,
+  "burstPause": 0.3,
+  "standoff": 480,
+  "formation": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      -40,
+      18,
+      14
+    ],
+    [
+      52,
+      -12,
+      22
+    ],
+    [
+      14,
+      -30,
+      48
+    ]
+  ],
+  "withdrawHull": 0.4,
+  "evadeSeconds": [
+    1.4,
+    2.4
+  ]
+}
