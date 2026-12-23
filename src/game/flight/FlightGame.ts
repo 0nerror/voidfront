@@ -55,7 +55,10 @@ export type FlightNotice =
   | { kind: 'finish'; time: number; medal: Medal | null; record: boolean }
   | { kind: 'wave'; wave: number; waves: number; count: number }
   | { kind: 'title'; title: string; place: string }
-  | { kind: 'destroyed' | 'recalled' | 'resupply' };
+  /** `from` is the carrier; none between the waves of a dogfight. */
+  | { kind: 'resupply'; from: string | null }
+  | { kind: 'deck'; ship: string }
+  | { kind: 'destroyed' | 'recalled' };
 
 export interface FlightHooks {
   onProgress: Progress;
@@ -440,7 +443,10 @@ export class FlightGame implements LoopClient, Disposable {
         hooks.onNotice({ kind: 'wave', wave: event.index + 1, waves: event.total, count: event.count });
         break;
       case 'resupply':
-        hooks.onNotice({ kind: 'resupply' });
+        hooks.onNotice({ kind: 'resupply', from: event.from?.name ?? null });
+        break;
+      case 'deck':
+        hooks.onNotice({ kind: 'deck', ship: event.ship.name });
         break;
       case 'say':
         if (this.phase === 'flying') hooks.onSay(event.who, event.text);

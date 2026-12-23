@@ -176,6 +176,7 @@
 .debrief .total { font-size: 23px; color: #ffc93c; }
 .debrief .total dt { color: inherit; }
 .debrief .note { margin: 0; }
+.debrief.mission > .primary { position: sticky; bottom: -17px; box-shadow: 0 0 0 8px var(--plate); }
 .ribbon { justify-self: start; padding: 2px 16px 3px; background: var(--medal, var(--signal)); color: var(--ink); border: 3px solid var(--ink); font-weight: 700; font-size: 19px; transform: skewX(-9deg); }
 .choice { display: grid; gap: 7px; padding: 14px 16px 16px; background: #2d2957; border: 3px solid var(--ink); }
 .choice p { font-size: 19px; font-weight: 700; line-height: 1.25; }

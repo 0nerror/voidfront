@@ -73,17 +73,18 @@ export function FlightScreen({ onLab }: { onLab(): void }) {
           )}
           {phase === 'hangar' && bay === 'career' && career && !options && !ended && <ReadyRoom game={game} onOptions={() => setOptions(true)} onTitle={toTitle} onEnding={() => setEnded(true)} />}
           {phase === 'hangar' && bay === 'database' && <Database game={game} onClose={toTitle} />}
-          {phase === 'hangar' && ended && <Ending onDone={() => { setEnded(false); toTitle(); }} />}
+          {(phase === 'hangar' || phase === 'debrief') && ended && <Ending onDone={() => { setEnded(false); toTitle(); }} />}
           {phase === 'paused' && !options && <Pause game={game} onOptions={() => setOptions(true)} onLeave={game.onMission ? toReadyRoom : toTitle} />}
           {phase === 'debrief' && result && <Debrief game={game} result={result} onTitle={toTitle} />}
-          {phase === 'debrief' && !result && report && (
+          {phase === 'debrief' && !result && report && !ended && (
             <MissionDebrief
               game={game}
               onDone={() => {
                 // The ending plays once, straight after the choice that brought it about
                 const { career: now, report: last } = useCareer.getState();
-                setEnded(Boolean(now?.ending && last && !last.replay && last.result.won && endsHere(last.result.mission)));
-                toReadyRoom();
+                const ends = Boolean(now?.ending && last && !last.replay && last.result.won && endsHere(last.result.mission));
+                if (ends) setEnded(true);
+                else toReadyRoom();
               }}
             />
           )}

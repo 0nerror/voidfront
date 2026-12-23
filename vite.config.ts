@@ -11,6 +11,21 @@ export default defineConfig({
       '@data': fileURLToPath(new URL('./data', import.meta.url)),
     },
   },
-  build: { target: 'es2022', chunkSizeWarningLimit: 1200 },
+  build: {
+    target: 'es2022',
+    // Libraries change far less often than the game, so returning players keep them cached
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'three', test: /node_modules[\\/]three/ },
+            { name: 'libraries', test: /node_modules/ },
+            { name: 'content', test: /[\\/]data[\\/].*\.json/ },
+          ],
+        },
+      },
+    },
+    chunkSizeWarningLimit: 800,
+  },
   test: { environment: 'node', include: ['tests/**/*.test.ts'] },
 });

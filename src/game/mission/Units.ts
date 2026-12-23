@@ -1,5 +1,5 @@
 import { Euler, Quaternion, Vector3 } from 'three';
-import { characters, doctrines, ships } from '@/data/registry';
+import { characters, difficulties, doctrines, ships } from '@/data/registry';
 import type { DifficultyDef } from '@/data/schemas';
 import type { MissionDef, OrderDef, UnitDef } from '@/data/story';
 import { Captain } from '../ai/Captain';
@@ -8,6 +8,8 @@ import type { Craft, Team } from '../combat/Craft';
 import type { Random } from '../core/random';
 import type { CollisionBody, CollisionWorld } from '../physics/CollisionWorld';
 
+/** Friends fly the same whatever the difficulty, so that raising it does not also raise them. */
+const FRIENDLY_SKILL = 'normal';
 /** Used when a unit names no doctrine of its own. */
 const HOUSE_DOCTRINE: Record<string, string> = { terran: 'terran-wing', veyr: 'veyr-line', sylari: 'sylari-dance', kharad: 'kharad-ambush', ancient: 'ancient-swarm' };
 
@@ -54,7 +56,7 @@ export class Units {
       const doctrine = doctrines.get(def.doctrine ?? HOUSE_DOCTRINE[crafts[0]!.def.faction] ?? 'veyr-line');
       const unit: Unit = {
         def, crafts, state: 'waiting', departed: 0,
-        squadron: fighters ? new Squadron(crafts, doctrine, difficulty, rng) : null,
+        squadron: fighters ? new Squadron(crafts, doctrine, def.team === 'friendly' ? difficulties.get(FRIENDLY_SKILL) : difficulty, rng) : null,
         captains: fighters ? [] : crafts.map((c) => new Captain(c)),
       };
       this.byId.set(def.id, unit);

@@ -6,6 +6,7 @@ import type { Craft, Team } from '../combat/Craft';
 import type { SimEvent } from '../combat/events';
 import type { Random } from '../core/random';
 import type { CollisionWorld } from '../physics/CollisionWorld';
+import { FlightDeck } from './FlightDeck';
 import { Objectives } from './Objectives';
 import { Latch, type Facts } from './triggers';
 import { exitFrom, Units, type Roster } from './Units';
@@ -48,6 +49,8 @@ export class Mission {
   private readonly arrivals: Array<{ id: string; latch: Latch }>;
   private readonly beats: Array<{ latch: Latch; def: MissionDef['beats'][number] }>;
   private readonly facts: Facts;
+  private readonly deck: FlightDeck;
+  private readonly carriers: Craft[];
   private readonly v = new Vector3();
   private timer = CURTAIN;
   private nextRemark = 12;
@@ -64,6 +67,8 @@ export class Mission {
   ) {
     this.units = new Units(def, player, enlist, difficulty, rng, bounds, roster);
     this.objectives = new Objectives(def, this.units, player);
+    this.deck = new FlightDeck(player);
+    this.carriers = this.units.all.filter((u) => u.def.team === 'friendly').flatMap((u) => u.crafts).filter((c) => c.parts.some((p) => p.kind === 'hangar'));
     this.arrivals = def.units.map((u) => ({ id: u.id, latch: new Latch(u.when) }));
     this.beats = def.beats.map((b) => ({ latch: new Latch(b.when), def: b }));
     const { units, objectives } = this;
@@ -121,6 +126,7 @@ export class Mission {
     for (const craft of this.units.dismiss()) events.push({ type: 'departed', craft, position: craft.flight.position.clone() });
     if (this.state === 'running') {
       this.objectives.update(dt, this.facts, events);
+      this.deck.update(dt, this.time, this.carriers, events);
       for (const { latch, def } of this.beats) {
         if (!latch.test(this.facts)) continue;
         for (const { who, text } of def.say) this.say(who, text, events);

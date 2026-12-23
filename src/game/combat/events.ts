@@ -32,7 +32,10 @@ export type SimEvent =
   | { type: 'objective'; id: string; text: string; state: 'new' | 'done' | 'failed'; optional: boolean }
   | { type: 'mission-over'; result: MissionResult }
   | { type: 'wave'; index: number; count: number; total: number }
-  | { type: 'resupply' }
+  /** The player was rearmed: between waves, or alongside a carrier. */
+  | { type: 'resupply'; from?: Craft }
+  /** The player is out of missiles, and this ship could rearm them. */
+  | { type: 'deck'; ship: Craft }
   | { type: 'over'; result: EncounterResult };
 
 export interface EncounterResult {

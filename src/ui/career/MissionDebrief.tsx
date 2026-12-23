@@ -20,6 +20,7 @@ export function MissionDebrief({ game, onDone }: { game: FlightGame; onDone(): v
       <h2>{result.won ? 'Mission won' : 'Mission lost'}</h2>
       {medal && <p className={`ribbon medal-${medal}`}>{medal} medal</p>}
       <Lines lines={result.won ? mission.won : mission.lost} career={career} />
+      {result.won && !report.replay && <Decision mission={mission} />}
       <ul className="goals">
         {result.objectives.map((o) => (
           <li key={o.id} className={`${o.state} ${o.optional ? 'optional' : ''}`}>
@@ -61,7 +62,6 @@ export function MissionDebrief({ game, onDone }: { game: FlightGame; onDone(): v
           {characters.get(who).name} {FATE[fate]}.
         </p>
       ))}
-      {result.won && !report.replay && <Decision mission={mission} />}
       {!waiting && (
         <button className="primary" autoFocus onClick={onDone}>
           {ends ? 'See what came of it' : 'Return to base'}
