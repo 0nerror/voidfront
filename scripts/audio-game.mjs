@@ -28,7 +28,7 @@ async function sortie(mission, view, closeTo) {
     g.stage.pipeline.render = () => {};
     window.__lines = [];
     const { onLine } = g.audio.comms;
-    g.audio.comms.onLine = (line) => (line && window.__lines.push({ at: g.sim.time, voiced: null, ...line }), onLine(line));
+    g.audio.comms.onLine = (line) => (line && window.__lines.push({ at: g.sim.time, ...line }), onLine(line));
     await g.launch(window.__kit.mission(id));
     g.apply({ ...g.settings, view });
     g.opening = 0;
@@ -75,7 +75,7 @@ async function sortie(mission, view, closeTo) {
   check(typical(engines) > typical(music) - 1, 'and is not under the music');
   check(master.peak <= 0.98, `no clipping (peak ${master.peak.toFixed(2)})`);
   check(db(Math.max(...weapons.steps)) > typical(engines) && explosions.peak > 0.2, 'gunfire and explosions stand out');
-  check(comms.peak > 0.1 && lines.length > 0, `people talk (${lines.length} lines)`);
+  check(comms.peak > 0.15 && lines.length > 0, `messages come in over the radio (${lines.length})`);
   const spoken = lines.map((l) => l.text);
   check(new Set(spoken).size >= spoken.length - 1, 'without repeating themselves');
 
@@ -94,10 +94,12 @@ async function sortie(mission, view, closeTo) {
   const end = await page.evaluate(() => ({ phase: window.__voidfront.phase, won: window.__voidfront.sim.mission.won, mood: window.__voidfront.audio.rig.music.mood }));
   check(end.phase === 'debrief' && end.mood === (end.won ? 'victory' : 'defeat'), `the debrief has its own music (${end.mood})`);
   await page.evaluate(() => window.__voidfront.enterHangar('terran', window.__kit.ship('tcn-halberd')));
+  // The worst case: a computer too busy to draw a single frame
+  await page.evaluate(() => window.__voidfront.loop.stop());
   await page.waitForTimeout(3500);
   const bay = analyse((await page.evaluate(() => window.__tape(['engines'], 0.6))).engines);
   const loops = await page.evaluate(() => window.__voidfront.audio.rig.traffic.count);
-  check(db(bay.rms) < -60 && loops === 0, 'in the hangar every engine has stopped');
+  check(db(bay.rms) < -60 && loops === 0, `in the hangar every engine has stopped, even with no frames drawn (${db(bay.rms).toFixed(0)} dB, ${loops} passing)`);
   const { missing, size, voices } = await page.evaluate(() => {
     const g = window.__voidfront;
     const state = { missing: g.audio.bank.missing, size: g.audio.bank.size, voices: 0 };

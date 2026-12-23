@@ -73,7 +73,7 @@ export function SoundRoom({ onExit }: { onExit(): void }) {
         </div>
       ) : (
         <div className="soundroom-gate">
-          <p>Hear any engine, weapon, explosion, score or voice through the same mixer the game uses.</p>
+          <p>Hear any engine, weapon, explosion, score or warning through the same mixer the game uses.</p>
           <button
             className="primary"
             autoFocus
@@ -301,13 +301,13 @@ function Radio({ bench, line }: Part & { line: Line | null }) {
   return (
     <Group title="Communications">
       <div className="pads">
-        <button onClick={() => void bench.radio('wing')}>Wingman</button>
-        <button onClick={() => void bench.radio('command')}>Commander</button>
-        <button onClick={() => void bench.radio('enemy')}>Enemy</button>
-        <button onClick={() => void bench.radio('cockpit')}>Ship's voice</button>
+        <button onClick={() => bench.radio('wing')}>Wingman</button>
+        <button onClick={() => bench.radio('command')}>Commander</button>
+        <button onClick={() => bench.radio('enemy')}>Enemy</button>
+        <button onClick={() => void bench.warning()}>Ship's voice</button>
       </div>
       <p className="note" role="log">
-        {line ? `${characters.has(line.who) ? characters.get(line.who).callsign : line.name}: ${line.text}` : 'Wing and ship speak for whoever built the engine above.'}
+        {line ? `${characters.has(line.who) ? characters.get(line.who).callsign : line.name}: ${line.text}` : 'Messages are read, not spoken. Only the ship itself has a voice, set by who built the engine above.'}
       </p>
     </Group>
   );

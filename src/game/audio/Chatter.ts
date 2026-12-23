@@ -43,6 +43,6 @@ export class Chatter {
     this.recent.push(text);
     if (this.recent.length > 4) this.recent.shift();
     this.next = time + QUIET;
-    this.say({ who: '', name: voice.callsign, voice: `enemy-${voice.id}`, text, weight: 'chatter', set: 'enemy', distress: kind === 'lost' || kind === 'hurt' });
+    this.say({ who: '', name: voice.callsign, text, weight: 'chatter', set: 'enemy', distress: kind === 'lost' || kind === 'hurt' });
   }
 }

@@ -182,21 +182,27 @@ const jobs = {
     }
   },
   async radio({ page, tape, wait }) {
-    for (const from of ['wing', 'command', 'enemy', 'cockpit']) {
-      await page.evaluate(async (f) => {
-        // Fetch first, so the tape has the whole line
-        await window.__bench.radio(f);
-        window.__bench.audio.comms.clear();
-      }, from);
-      await wait(1);
-      const r = await tape(`radio-${from}`, (b, f) => b.radio(f), 6, ['comms'], from);
-      check(loudest(r) > -24 && r.mid + r.high > 0.8, `${from} is heard, in the range where words are`);
+    await page.evaluate(() => window.__bench.audio.bank.warm('fx', ['radio-open', 'radio-close', 'radio-burst']));
+    for (const from of ['wing', 'command', 'enemy']) {
+      await wait(0.5);
+      const r = await tape(`radio-${from}`, (b, f) => b.radio(f), 3, ['comms'], from);
+      const level = loudest(r);
+      check(level > -30 && level < -14, `${from}: the set clicks open loudly enough to notice (${level.toFixed(1)} dB)`);
+      const third = Math.floor(r.steps.length / 3);
+      const between = db(Math.max(...r.steps.slice(third, 2 * third)));
+      check(between < -38, `${from}: then only static, and nobody speaks (${between.toFixed(1)} dB)`);
+      await page.evaluate(() => window.__bench.audio.comms.clear());
     }
+    // Fetch first, so the tape has the whole warning
+    await page.evaluate(() => window.__bench.warning());
+    await wait(4);
+    const ship = await tape('ship-voice', (b) => b.warning(), 4, ['comms']);
+    check(loudest(ship) > -24 && ship.mid + ship.high > 0.8, 'the ship is heard, in the range where words are');
     await page.evaluate(() => (window.__mix({}), window.__bench.throttle('boost'), window.__bench.music('terran', 'combat', 1)));
     await wait(5);
-    const both = await tape('radio-in-battle', (b) => (b.fire('pulse-laser', 3), b.radio('wing')), 4, ['master', 'comms', 'engines', 'weapons', 'music']);
+    const both = await tape('radio-in-battle', (b) => (b.fire('pulse-laser', 3), b.warning()), 4, ['master', 'comms', 'engines', 'weapons', 'music']);
     const voice = Math.max(...both.comms.steps);
-    check(db(voice) > db(both.music.rms) + 3 && db(voice) > db(both.engines.rms) - 5, 'a voice stands clear of the music, and beside the engine, in a fight');
+    check(db(voice) > db(both.music.rms) + 3 && db(voice) > db(both.engines.rms) - 5, 'a warning stands clear of the music, and beside the engine, in a fight');
     check(both.master.peak < 0.98, `the whole mix does not clip (${both.master.peak.toFixed(2)})`);
   },
   async independence({ page, tape, wait }) {
@@ -210,7 +216,7 @@ const jobs = {
         b.fire('pulse-laser', 0.4);
         b.explode('multirole-fighter');
         b.audio.ui('click');
-        if (!b.audio.comms.speaking) void b.radio('wing');
+        if (!b.audio.comms.speaking) b.radio('wing');
       }, 600);
     });
     await wait(6);

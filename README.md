@@ -37,4 +37,4 @@ in the game on demand.
 - [DEVELOPMENT.md](DEVELOPMENT.md): architecture, decisions, how to add content
 - [GAME_DESIGN.md](GAME_DESIGN.md): design notes. **Contains story spoilers.**
 - [CHANGELOG.md](CHANGELOG.md)
-- [Sound credits](tools/audio/SOURCES.md): recordings are public domain; voices are synthetic
+- [Sound credits](tools/audio/SOURCES.md): recordings are public domain; the ship's voice is synthetic

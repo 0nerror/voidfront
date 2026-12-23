@@ -224,7 +224,8 @@ SimEvents, state --> AudioManager
   |-- CockpitAudio      tones and warnings, most urgent first
   |-- EnvironmentAudio  the cockpit, and the place outside it
   |-- Traffic           the loudest four engines of other ships, with doppler
-  |-- Comms             the radio, and the clock for subtitles
+  |-- Comms             the radio: messages, static and clicks
+  |-- ShipVoice         spoken warnings from the ship's computer
   `-- MusicDirector     compose --> Sampler
         all through CuePlayer / LoopVoice --> Mixer (seven buses) --> glue, limiter, ceiling
 ```
@@ -238,7 +239,7 @@ work and not as a volume knob. Rumble never stops while the ship lives. A maker 
 their pitch, weight and lag, and a fitted drive adds to that. Under 45% hull the engine misfires; the rumble carries on, so
 it never seems to have been switched off.
 
-**The mixer** gives each category a bus with its own volume. Radio pushes music and engines down while someone
+**The mixer** gives each category a bus with its own volume. The ship's voice pushes music and engines down while it
 speaks, and large explosions push everything down for a moment. In the cockpit the canopy dulls guns and explosions and the
 engine is heard through the frame. A limiter and a soft ceiling at 0.97 follow; in play they are rarely reached.
 
@@ -253,7 +254,9 @@ battle that rises at once and falls slowly. Changes land on a beat.
 **Talk cannot change a battle.** `Dialogue` picks remarks with its own random numbers and never lets the
 story be talked over. `Chatter`, for the enemy, is not in the simulation at all.
 
-**Subtitles follow the voice**, and fall back to reading time with sound off, blocked, or not yet loaded.
+**Only the ship speaks.** Version 1.1 voiced every line with a speech model. It was clear but had no feeling, which people
+need and a computer does not. Do not voice characters again without recordings of actors: `Comms` shows each message for
+as long as it takes to read, and `ShipVoice` plays the warnings.
 
 **Everything degrades to silence.** Files load on demand; a missing one is reported once. Sound starts at the first
 click or key press, as browsers require. Loops free their source after half a second of silence.
@@ -276,8 +279,9 @@ every volume and a meter for each bus. `npm run audio` works the same bench.
 - **Sound effect:** a function in `tools/audio/effects.py`, then a line in `data/audio/cues.json` for how it is mixed.
   Weapons name theirs in `sound`, `blast` and `motor`.
 - **Engine:** loops in `tools/audio/engines.py`, combined in `data/audio/engines.json`.
-- **Dialogue:** write it in the mission or character, then run `tools/audio/voices.py`. The tests fail until every
-  line has a recording. Without one, the game shows the line in silence.
+- **Dialogue:** write it in the mission or character. It is not voiced.
+- **Ship warnings:** change `data/radio/cockpit.json`, then run `tools/audio/voices.py`. The tests fail until each has a
+  recording.
 - **Music:** tunes and orchestras in `data/music/themes.json`, what is played when in `score.json`.
 - **Default controls:** `data/input/default-bindings.json`.
 - **Procedural ship:** write a builder returning `ShipModel`, list it in `ModelLibrary`, add ship JSON.
@@ -298,9 +302,8 @@ every volume and a meter for each bus. `npm run audio` works the same bench.
   Listening" beat it almost every time in a stock ship; people who upgrade and give orders should do better.
 - Shadows cover fighters near the camera focus and one capital ship.
 - Fighters do not cast shadows on capital ships.
-- The mix was balanced by measurement: levels, spectra, recordings of real missions, and speech recognition on the
-  voices. The author could not listen to it, so taste is untested. `data/audio/mix.json` and `cues.json` hold every level.
-- The voices are synthetic. They are clear, but they do not act.
+- The mix was balanced by measurement: levels, spectra and recordings of real missions. The author could not listen to
+  it, so taste is untested. `data/audio/mix.json` and `cues.json` hold every level.
 - Decoded audio takes about 230 MB on a computer during a mission, and roughly a third less on phones.
 - Enemy pilots avoid rocks by bounding sphere, so they give long rocks more room than they need.
 - All sectors loaded together must share one environment.

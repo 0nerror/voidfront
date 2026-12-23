@@ -3,6 +3,7 @@ import type { Disposable } from '../core/Disposer';
 import { clamp, damp } from '../core/math';
 import type { CuePlayer } from './CuePlayer';
 import { LoopVoice } from './LoopVoice';
+import { OPEN } from './Voices';
 import type { Mixer } from './Mixer';
 import type { SampleBank } from './SampleBank';
 
@@ -98,6 +99,8 @@ export function levels(v: Voicing, revs: number, boost: number, load: number, in
 const LAYERS: readonly EngineLayer[] = ['rumble', 'drive', 'whine', 'burn'];
 /** Below this much hull an engine begins to suffer. */
 const HURT = 0.45;
+/** How fast an engine dies away once switched off, seconds. */
+const SHUTDOWN = 0.25;
 
 /**
  * The player's own engine. It is part of the ship the player is sitting in, so it has no position
@@ -177,6 +180,12 @@ export class EngineAudio implements Disposable {
     this.extras.get('damage')?.set((hurt * 0.75 + (s.disrupted ? 0.6 : 0)) * (0.5 + 0.5 * this.revs) * this.power, 0.85 + this.revs * 0.35 + this.wobble * 0.06, inside ? 5000 : 9000);
     const shake = clamp(s.boost * 0.5 + s.strain * 0.22 * s.speed + jolt, 0, 1);
     this.extras.get('rattle')?.set((inside ? 0.6 : 0.16) * shake * this.power, 0.9 + s.speed * 0.2, inside ? 9000 : 3000);
+  }
+
+  /** Switch off now. The fade runs on the sound card's clock, so slow frames or a loading screen cannot stretch it. */
+  shut(): void {
+    this.power = 0;
+    for (const l of [...Object.values(this.loops), ...this.extras.values()]) l.set(0, 1, OPEN, 0, SHUTDOWN);
   }
 
   dispose(): void {

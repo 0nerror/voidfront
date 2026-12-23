@@ -19,7 +19,7 @@ export function useFlightGame(canvasRef: RefObject<HTMLCanvasElement | null>): F
     const params = new URLSearchParams(location.search);
     const capture = params.has('capture');
     const preferences = usePreferences.getState();
-    useFlight.setState({ progress: 0, progressLabel: 'Starting', error: null, notice: null, result: null, line: null, reading: null, phase: 'loading', stats: null });
+    useFlight.setState({ progress: 0, progressLabel: 'Starting', error: null, notice: null, result: null, line: null, phase: 'loading', stats: null });
     const fail = (error: string) => useFlight.setState({ error });
     let engine: FlightGame;
     try {
@@ -46,7 +46,6 @@ export function useFlightGame(canvasRef: RefObject<HTMLCanvasElement | null>): F
             useFlight.setState({ result: null, line: null });
           },
           onLine: (line) => useFlight.setState({ line }),
-          onRecite: (reading) => useFlight.setState({ reading }),
           onTrouble: fail,
           onStats: (stats) => useFlight.setState({ stats }),
         },

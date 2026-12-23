@@ -1,7 +1,6 @@
 import type { Quaternion, Vector3 } from 'three';
-import { places, themes, voiceFiles, type Mood, type Volumes } from '@/data/sound';
+import { places, themes, type Mood, type Volumes } from '@/data/sound';
 import type { ShipDef } from '@/data/schemas';
-import type { MissionDef } from '@/data/story';
 import type { SimEvent } from '../combat/events';
 import type { Disposable } from '../core/Disposer';
 import type { SectorSim } from '../sector/SectorSim';
@@ -18,6 +17,7 @@ import { MoodKeeper } from './music/mood';
 import { MusicDirector } from './music/MusicDirector';
 import { engineState, instruments, situation, timeToImpact } from './readings';
 import { SampleBank } from './SampleBank';
+import { ShipVoice, shipVoice } from './ShipVoice';
 import { Spatial } from './Spatial';
 import { engineOf, Traffic, type Source } from './Traffic';
 import { Voices } from './Voices';
@@ -62,6 +62,7 @@ const COLLISION_CHECK = 0.12;
 export class AudioManager implements Disposable {
   readonly bank = new SampleBank();
   readonly comms = new Comms(this.bank);
+  readonly computer = new ShipVoice(this.bank);
   private desk: Desk | null = null;
   private volumes: Volumes = { ...DEFAULT_VOLUMES };
   private theme = 'gate';
@@ -115,7 +116,7 @@ export class AudioManager implements Disposable {
       return; // no sound card, or too many pages holding one: play on in silence
     }
     void context.resume().catch(() => {});
-    const { bank, comms, spatial } = this;
+    const { bank, comms, computer, spatial } = this;
     const mixer = new Mixer(context);
     const voices = new Voices(mixer);
     const cues = new CuePlayer(mixer, bank, voices, spatial);
@@ -124,12 +125,13 @@ export class AudioManager implements Disposable {
       engine: new EngineAudio(mixer, bank, cues),
       weapons: new WeaponAudio(mixer, bank, cues),
       damage: new DamageAudio(cues),
-      cockpit: new CockpitAudio(mixer, bank, cues, comms),
+      cockpit: new CockpitAudio(mixer, bank, cues, computer),
       environment: new EnvironmentAudio(mixer, bank),
       traffic: new Traffic(mixer, bank, spatial, 'engines', 4),
       music: new MusicDirector(mixer, bank),
     };
     comms.connect(mixer, cues);
+    computer.connect(mixer);
     mixer.setVolumes(this.volumes);
     mixer.inside = this.inside;
     this.desk.engine.fit(this.ship);
@@ -161,10 +163,10 @@ export class AudioManager implements Disposable {
   }
 
   /** Get ready to fly: fetch what this sortie will need while the scene is being built. */
-  async prepare(ship: ShipDef, sector: { ambience: string }, enemies: readonly string[], mission: MissionDef | null): Promise<void> {
+  async prepare(ship: ShipDef, sector: { ambience: string }, enemies: readonly string[]): Promise<void> {
     this.ship = { faction: ship.faction, class: ship.class, drive: ship.drive };
     this.setting = { place: sector.ambience, faction: ship.faction };
-    this.comms.faction = ship.faction;
+    this.computer.faction = ship.faction;
     this.desk?.engine.fit(this.ship);
     this.desk?.environment.enter(sector.ambience, ship.faction);
     const { bank } = this;
@@ -172,7 +174,7 @@ export class AudioManager implements Disposable {
       ...EngineAudio.loopsFor(this.ship), ...EnvironmentAudio.loopsFor(sector.ambience, ship.faction), ...COMMON_LOOPS,
       ...enemies.map((f) => engineOf(f, false).loop), engineOf(ship.faction, false).loop, 'capital', 'torpedo-motor', places.hangar!.loop,
     ]);
-    const speech = new Set([`cockpit-${ship.faction}`, ...enemies.map((f) => `enemy-${f}`), ...(mission ? [mission.id, ...speakers(mission)] : [])].filter((f) => voiceFiles.has(f)));
+    const speech = new Set([shipVoice(ship.faction)]);
     bank.keepOnly('loop', loops);
     bank.keepOnly('voice', speech);
     const score = orchestra(themes.get(ship.faction) ?? themes.get('gate')!);
@@ -184,6 +186,8 @@ export class AudioManager implements Disposable {
     this.phase = stage;
     if (stage === was) return;
     if (stage !== 'live' && stage !== 'paused') this.comms.clear();
+    if (stage !== 'live') this.computer.clear();
+    if (stage === 'hangar' || stage === 'title') this.shut();
     if (stage === 'hangar') {
       this.desk?.voices.silence(null, 0.4);
       this.desk?.environment.enter('hangar', this.setting.faction);
@@ -193,6 +197,12 @@ export class AudioManager implements Disposable {
     } else if (stage === 'title') this.desk?.voices.silence(null, 0.4);
     if (stage === 'paused') this.desk?.voices.silence(null, 0.12);
     this.score();
+  }
+
+  /** Stop every engine: the flight is over, or there is about to be a loading screen with nothing to drive them. */
+  shut(): void {
+    this.desk?.engine.shut();
+    this.desk?.traffic.update([]);
   }
 
   /** Start of a sortie: catapult, clean instruments, nothing owed from the last one. */
@@ -207,24 +217,13 @@ export class AudioManager implements Disposable {
     this.score();
   }
 
-  /** Read a conversation aloud. Returns a way to stop it. */
-  read(mission: string, lines: ReadonlyArray<{ who: string; text: string }>): () => void {
-    let wanted = true;
-    void this.bank.warm('voice', [mission]).then(() => {
-      if (wanted && !this.closed && this.phase !== 'live') this.comms.recite(lines);
-    });
-    return () => {
-      wanted = false;
-      this.comms.hush();
-    };
-  }
-
   // ---------------------------------------------------------------- every frame
 
   /** Where nothing is being simulated: the flight bay. */
   idle(dt: number): void {
     this.time += dt;
-    this.comms.update(dt, true);
+    this.comms.update(dt, false);
+    this.computer.update(dt, false);
     const { desk } = this;
     if (!desk) return;
     desk.engine.update(dt, { ...idling(), running: false }, false);
@@ -240,6 +239,7 @@ export class AudioManager implements Disposable {
     const live = this.phase === 'live';
     this.time += dt;
     this.comms.update(dt, live);
+    this.computer.update(dt, live);
     const { desk } = this;
     if (!desk) return;
     const { player } = sim;
@@ -326,7 +326,7 @@ export class AudioManager implements Disposable {
         break;
       case 'resupply':
         cues.play('rearm');
-        this.comms.warn('rearmed');
+        this.computer.warn('rearmed');
         break;
       case 'disrupted':
         if (e.craft === player) cues.play('disrupted', { side: 'own' });
@@ -360,6 +360,7 @@ export class AudioManager implements Disposable {
     for (const type of GESTURES) globalThis.removeEventListener?.(type, this.unlock, { capture: true });
     globalThis.document?.removeEventListener('visibilitychange', this.rest);
     this.comms.dispose();
+    this.computer.dispose();
     const { desk } = this;
     this.desk = null;
     if (desk) {
@@ -377,7 +378,7 @@ export class AudioManager implements Disposable {
     this.jolt = Math.min(1, this.jolt + (shielded ? 0.12 : 0.3) + damage / 160);
   }
 
-  /** Voices. These run whether or not there is sound, because the subtitles come from them. */
+  /** Messages. These run whether or not there is sound, because the subtitles come from them. */
   private speak(e: SimEvent, sim: SectorSim): void {
     if (this.phase !== 'live') return;
     if (e.type === 'say') {
@@ -422,6 +423,7 @@ export class AudioManager implements Disposable {
     this.mood.reset();
     this.chatter.reset();
     this.comms.clear();
+    this.computer.reset();
     this.wasLive = false;
     this.lostAt = -Infinity;
     this.impactIn = Infinity;
@@ -443,9 +445,3 @@ export class AudioManager implements Disposable {
 }
 
 const GESTURES = ['pointerdown', 'pointerup', 'keydown', 'touchend'] as const;
-
-/** Everyone who may speak in a mission, besides those with lines written for it. */
-function speakers(mission: MissionDef): string[] {
-  const written = [...mission.briefing, ...mission.beats.flatMap((b) => b.say), ...mission.won, ...mission.lost].map((l) => l.who);
-  return [...new Set([...mission.units.flatMap((u) => u.pilots), ...written])];
-}

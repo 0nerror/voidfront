@@ -30,11 +30,11 @@ by the scripts in this folder: layers of recordings and synthesis, retuned, filt
 | [Electronic device loop](https://opengameart.org/content/electronic-device-loop) | qubodup | CC0 | Cockpits |
 | [Machine shutting down](https://opengameart.org/content/machine-shutting-down) | Cough-E | CC0 | Failures |
 
-## Voices
+## The ship's voice
 
-Every line is spoken by [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), a text to speech model by hexgrad
-under Apache 2.0, run locally through [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) (MIT). They are
-synthetic voices, not recordings of actors. `cast.json` says which voice, or blend of two, each person has.
+Spoken warnings come from [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), a text to speech model by hexgrad
+under Apache 2.0, run locally through [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) (MIT). `cast.json` says
+which voice, or blend of two, each side's ships have. People in the game are not voiced.
 
 ## Music
 
@@ -50,4 +50,4 @@ for part in effects engines instruments voices; do .venv/bin/python $part.py; do
 
 `fetch.py` needs `git`, `unzip` and `7z`; the rest needs `ffmpeg`. Name sounds after a script to build only those,
 for example `effects.py laser plasma`, while trying things out; a full run also writes the index in `data/`.
-After changing a line of dialogue, run `voices.py`: it renders only what is new, and the tests fail until it has.
+After changing a warning in `data/radio/cockpit.json`, run `voices.py`: it renders only what is new, and the tests fail until it has.

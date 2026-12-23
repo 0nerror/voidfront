@@ -26,7 +26,7 @@ await text('Begin').click();
 check(await phase('hangar'), 'Begin opens the ready room');
 check((await page.locator('.board li').count()) === 1, 'only the first mission is open');
 await page.locator('.board button').first().click();
-check((await page.locator('.briefing .lines li').count()) > 1, 'the briefing is spoken by the squadron');
+check((await page.locator('.briefing .lines li').count()) > 1, 'the briefing is given by the squadron');
 check((await page.locator('.map g').count()) > 3, 'and drawn on a map');
 await text('Launch').click();
 check(await phase('flying'), 'Launch starts the mission');

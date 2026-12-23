@@ -15,8 +15,6 @@ interface FlightState {
   phase: FlightPhase;
   /** What is being said on the radio at this moment. */
   line: Line | null;
-  /** Which line of a briefing or debrief is being read aloud. */
-  reading: string | null;
   notice: FlightNotice | null;
   result: FightReport | null;
   progress: number;
@@ -29,7 +27,6 @@ interface FlightState {
 export const useFlight = create<FlightState>(() => ({
   phase: 'loading',
   line: null,
-  reading: null,
   notice: null,
   result: null,
   progress: 0,

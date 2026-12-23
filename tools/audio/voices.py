@@ -1,9 +1,9 @@
-"""Render every line of dialogue to speech, one file per mission and one per speaker.
+"""Render the warnings of each side's ship computer to speech, one file per ship maker.
 
-Voices are Kokoro-82M (Apache 2.0). Casting is in cast.json. Radio colour is added by the game,
-not here, so the same take serves a briefing and a dogfight.
+Voices are Kokoro-82M (Apache 2.0). Casting is in cast.json. People are not voiced: a flat reading
+suits a computer, and nobody else.
 """
-import glob, hashlib, json, os, subprocess, sys, tempfile
+import hashlib, json, os, subprocess, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
@@ -38,32 +38,10 @@ def load(path):
         return json.load(f)
 
 
-def spoken(node):
-    if isinstance(node, dict):
-        if 'who' in node and 'text' in node:
-            yield node['who'], node['text']
-        for v in node.values():
-            yield from spoken(v)
-    elif isinstance(node, list):
-        for v in node:
-            yield from spoken(v)
-
-
 def script():
-    """{file: [(speaker, text)]}, each line once."""
-    files = {}
-    for path in sorted(glob.glob(os.path.join(ROOT, 'data/missions/*/*.json'))):
-        files[os.path.basename(path)[:-5]] = list(dict.fromkeys(spoken(load(path))))
-    for path in sorted(glob.glob(os.path.join(ROOT, 'data/characters/*.json'))):
-        for c in load(path):
-            lines = [(c['id'], t) for kind in ('barks', 'orders') for ts in c.get(kind, {}).values() for t in ts]
-            if lines:
-                files[c['id']] = list(dict.fromkeys(lines))
-    for c in load(os.path.join(ROOT, 'data/radio/cockpit.json')):
-        files[f"cockpit-{c['id']}"] = [(f"cockpit-{c['id']}", t) for t in c['lines'].values()]
-    for c in load(os.path.join(ROOT, 'data/radio/enemies.json')):
-        files[f"enemy-{c['id']}"] = [(f"enemy-{c['id']}", t) for k in ('attack', 'hurt', 'lost', 'kill') for t in c[k]]
-    return files
+    """{file: [(speaker, text)]}"""
+    ships = load(os.path.join(ROOT, 'data/radio/cockpit.json'))
+    return {f"cockpit-{c['id']}": [(f"cockpit-{c['id']}", t) for t in c['lines'].values()] for c in ships}
 
 
 def style(name):
@@ -89,9 +67,7 @@ def take(job):
     name = hashlib.sha1(json.dumps([text, cast], sort_keys=True).encode()).hexdigest()[:20]
     path = os.path.join(CACHE, name + '.wav')
     if not os.path.exists(path):
-        # Several voices for one speaker (an enemy squadron) take turns, line by line
-        voices = cast['voice'] if isinstance(cast['voice'], list) else [cast['voice']]
-        voice = voices[int(name, 16) % len(voices)]
+        voice = cast['voice']
         semitones = cast.get('pitch', 0)
         speed = cast.get('speed', 1) / 2 ** (semitones / 12)
         said = text.replace('--', '-').replace('’', "'")

@@ -1,6 +1,7 @@
+import { readdirSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { characters, missions } from '@/data/registry';
-import { cues, loops, MOODS, scores, themes, type Mood } from '@/data/sound';
+import { cockpitVoices, cues, loops, MOODS, scores, takeOf, themes, type Mood } from '@/data/sound';
 import { Comms, readingTime, type Line } from '@/game/audio/Comms';
 import { DEATHS } from '@/game/audio/DamageAudio';
 import { levels, voicing } from '@/game/audio/EngineAudio';
@@ -8,6 +9,7 @@ import { taper } from '@/game/audio/Mixer';
 import { BARS, chordsFor, orchestra, writeBar, type Performance } from '@/game/audio/music/compose';
 import { MoodKeeper, moodOf, type Situation } from '@/game/audio/music/mood';
 import { measureShift, SampleBank } from '@/game/audio/SampleBank';
+import { shipVoice } from '@/game/audio/ShipVoice';
 import { Spatial } from '@/game/audio/Spatial';
 import { Random } from '@/game/core/random';
 import { Quaternion, Vector3 } from 'three';
@@ -164,18 +166,12 @@ describe('radio', () => {
     run(30, false);
     expect(shown.at(-1)?.text).toBe('Hold on.');
   });
-  it('reads a briefing line by line, and stops when told', () => {
-    const { comms, run } = radio();
-    const at: Array<string | null> = [];
-    comms.onRecite = (text) => at.push(text);
-    comms.recite([{ who: 'a', text: 'One.' }, { who: 'b', text: 'Two.' }]);
-    run(9);
-    expect(at).toEqual(['One.', 'Two.', null]);
-    comms.recite([{ who: 'a', text: 'One.' }, { who: 'b', text: 'Two.' }]);
-    run(1);
-    comms.hush();
-    run(9);
-    expect(at).toEqual(['One.', 'Two.', null, 'One.', null]);
+  it('gives a voice to ships and to nobody else', () => {
+    for (const { id, lines } of cockpitVoices.values()) for (const text of Object.values(lines)) expect(takeOf(`cockpit-${id}`, text)?.file).toBe(`cockpit-${id}`);
+    expect(readdirSync('public/audio/voice').sort()).toEqual([...cockpitVoices.keys()].map((id) => `cockpit-${id}.mp3`).sort());
+    const { briefing } = missions.get('t1-night-shift');
+    for (const { who, text } of briefing) expect(takeOf(who, text)).toBeNull();
+    expect(shipVoice('ancient')).toBe('cockpit-terran');
   });
   it('keeps the wing talking in a mission, in character and without repeating itself', () => {
     const said = flyMission('t4-corrigan-stands', 'hard', 'normal', 3).events.filter((e) => e.type === 'say');

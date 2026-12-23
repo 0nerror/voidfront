@@ -22,8 +22,8 @@ export function MissionDebrief({ game, onDone }: { game: FlightGame; onDone(): v
     <div className={`debrief mission ${result.won ? 'won' : 'lost'}`} role="dialog" aria-label="Debrief">
       <h2>{result.won ? 'Mission won' : 'Mission lost'}</h2>
       {medal && <p className={`ribbon medal-${medal}`}>{medal} medal</p>}
-      <Lines game={game} mission={mission.id} lines={result.won ? mission.won : mission.lost} career={career} />
-      {result.won && !report.replay && <Decision game={game} mission={mission} />}
+      <Lines lines={result.won ? mission.won : mission.lost} career={career} />
+      {result.won && !report.replay && <Decision mission={mission} />}
       <ul className="goals">
         {result.objectives.map((o) => (
           <li key={o.id} className={`${o.state} ${o.optional ? 'optional' : ''}`}>

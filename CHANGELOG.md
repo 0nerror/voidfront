@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0: Voices
+
+### Changed
+- People are read again, not heard. The synthetic voices of pilots, commanders, enemies and briefings had no feeling
+  in them. The radio clicks open and shut round a little static instead.
+- The ship's computer keeps its voice, and now speaks at once instead of waiting for the radio to clear.
+- Messages stay up for as long as they take to read.
+- The download is 9 MB smaller, and missions load sooner.
+
+### Fixed
+- On a slow computer the engine could carry on into the hangar, or through a loading screen.
+
 ## 1.1.1: Keeping hold of the controls
 
 ### Fixed

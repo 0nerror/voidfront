@@ -94,7 +94,7 @@ Difficulty changes the pilots, never their ships.
 ## Sound, as built
 
 The cockpit is the instrument. The engine is always there, because it is the ship: a pilot should know throttle, load and
-damage without looking. Everything else is heard against it, in this order: threats, voices, weapons, explosions,
+damage without looking. Everything else is heard against it, in this order: threats, the ship's voice, weapons, explosions,
 music, place.
 
 | Side | Engines | Music |

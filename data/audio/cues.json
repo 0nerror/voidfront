@@ -73,7 +73,7 @@
   "page": { "bus": "interface", "gain": 0.45, "reach": 1, "spacing": 0.05, "jitter": 0.03, "priority": 5 },
   "buy": { "bus": "interface", "gain": 0.8, "reach": 1, "spacing": 0.1, "jitter": 0, "priority": 6 },
   "medal": { "bus": "interface", "gain": 0.6, "reach": 1, "spacing": 0.5, "jitter": 0, "priority": 6 },
-  "radio-open": { "bus": "comms", "gain": 0.22, "reach": 1, "spacing": 0.05, "jitter": 0.05, "priority": 5 },
-  "radio-close": { "bus": "comms", "gain": 0.16, "reach": 1, "spacing": 0.05, "jitter": 0.05, "priority": 4 },
-  "radio-burst": { "bus": "comms", "gain": 0.2, "reach": 1, "spacing": 0.05, "jitter": 0.1, "priority": 4 }
+  "radio-open": { "bus": "comms", "gain": 0.95, "reach": 1, "spacing": 0.05, "jitter": 0.05, "priority": 5 },
+  "radio-close": { "bus": "comms", "gain": 0.55, "reach": 1, "spacing": 0.05, "jitter": 0.05, "priority": 4 },
+  "radio-burst": { "bus": "comms", "gain": 0.8, "reach": 1, "spacing": 0.05, "jitter": 0.1, "priority": 4 }
 }

@@ -1,11 +1,11 @@
 import type { Bus } from '@/data/sound';
 import type { Disposable } from '../core/Disposer';
 import { clamp } from '../core/math';
-import type { Comms } from './Comms';
 import type { CuePlayer } from './CuePlayer';
 import { LoopVoice } from './LoopVoice';
 import type { Mixer } from './Mixer';
 import type { SampleBank } from './SampleBank';
+import type { ShipVoice } from './ShipVoice';
 
 /** What the instruments can see. */
 export interface Instruments {
@@ -44,7 +44,7 @@ export class CockpitAudio implements Disposable {
   private regrown = 0;
   private sweep = 3;
 
-  constructor(mixer: Mixer, bank: SampleBank, private readonly cues: CuePlayer, private readonly comms: Comms) {
+  constructor(mixer: Mixer, bank: SampleBank, private readonly cues: CuePlayer, private readonly computer: ShipVoice) {
     this.strain = new LoopVoice(mixer, bank, 'alarm-bed', ALARMS);
   }
 
@@ -63,12 +63,12 @@ export class CockpitAudio implements Disposable {
     this.beep -= dt;
     this.alarm -= dt;
     this.sweep -= dt;
-    const { before, cues, comms } = this;
-    if (now.missile !== null && before.missile === null) comms.warn('missile');
-    if (now.disrupted && !before.disrupted) comms.warn('engine');
-    if (now.outOfBounds) comms.warn('boundary');
+    const { before, cues, computer } = this;
+    if (now.missile !== null && before.missile === null) computer.warn('missile');
+    if (now.disrupted && !before.disrupted) computer.warn('engine');
+    if (now.outOfBounds) computer.warn('boundary');
     if (now.hull < 0.3 && before.hull >= 0.3) {
-      comms.warn('hull');
+      computer.warn('hull');
       this.alarms = 5;
     }
     if (now.target !== before.target && now.target !== null) cues.play('target');
@@ -87,7 +87,7 @@ export class CockpitAudio implements Disposable {
     }
     if (now.impactIn < 1.35 && this.alarm <= 0) {
       cues.play('collision-warning');
-      comms.warn('collision');
+      computer.warn('collision');
       this.alarm = 1.1;
       return;
     }
@@ -114,21 +114,21 @@ export class CockpitAudio implements Disposable {
   }
 
   private shields(dt: number, now: Instruments): void {
-    const { before, cues, comms } = this;
+    const { before, cues, computer } = this;
     this.regrown -= dt;
     if (!now.shielded) return;
     if (now.shield <= 0 && before.shield > 0) {
       this.broken = true;
       cues.play('shield-break', { side: 'own' });
       cues.play('alarm-shield', { delay: 0.35 });
-      comms.warn('shields');
+      computer.warn('shields');
     } else if (now.shield > before.shield && now.shield - before.shield < 0.2 && now.sinceHit > 1 && this.regrown <= 0 && before.shield < 0.85) {
       cues.play('shield-up', { gain: this.broken ? 1 : 0.55, rate: this.broken ? 1 : 1.12 });
       this.regrown = 9;
     }
     if (this.broken && now.shield > 0.55) {
       this.broken = false;
-      comms.warn('restored');
+      computer.warn('restored');
     }
   }
 }

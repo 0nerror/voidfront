@@ -64,7 +64,7 @@ export function ReadyRoom({ game, onOptions, onTitle, onEnding }: { game: Flight
         </div>
       </header>
       {trouble && <p className="warning roomwarn">{trouble}</p>}
-      {tab === 'Missions' && (mission ? <Briefing game={game} mission={missions.get(mission)} onBack={() => setMission(null)} /> : <Board game={game} career={career} onPick={setMission} onEnding={onEnding} />)}
+      {tab === 'Missions' && (mission ? <Briefing game={game} mission={missions.get(mission)} onBack={() => setMission(null)} /> : <Board career={career} onPick={setMission} onEnding={onEnding} />)}
       {tab === 'Hangar' && <HangarTab game={game} />}
       {tab === 'Squadron' && <Squad career={career} />}
       {tab === 'Database' && <Database game={game} />}
@@ -73,7 +73,7 @@ export function ReadyRoom({ game, onOptions, onTitle, onEnding }: { game: Flight
 }
 
 /** Every mission of the campaign, act by act. */
-function Board({ game, career, onPick, onEnding }: { game: FlightGame; career: Career; onPick(id: string): void; onEnding(): void }) {
+function Board({ career, onPick, onEnding }: { career: Career; onPick(id: string): void; onEnding(): void }) {
   // A question left unanswered when the page was closed is asked again here
   const [asked] = useState(career.undecided);
   const [ending] = useState(career.ending);
@@ -82,7 +82,7 @@ function Board({ game, career, onPick, onEnding }: { game: FlightGame; career: C
   const list = campaign.missions.map((id) => missions.get(id));
   return (
     <section className="slab board">
-      {asked && <Decision game={game} mission={missions.get(asked)} />}
+      {asked && <Decision mission={missions.get(asked)} />}
       {asked && career.ending && !ending && (
         <button className="primary" onClick={onEnding}>
           See what came of it

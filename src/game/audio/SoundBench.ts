@@ -1,7 +1,7 @@
 import { Vector3 } from 'three';
 import { characters, missions, weapons } from '@/data/registry';
 import type { GunDef, MissileDef, ShipClass } from '@/data/schemas';
-import { cockpitVoices, enemyVoices, type Bus, type Mood, type Volumes } from '@/data/sound';
+import { COCKPIT_LINES, enemyVoices, type Bus, type Mood, type Volumes } from '@/data/sound';
 import type { Disposable } from '../core/Disposer';
 import { clamp, damp } from '../core/math';
 import { AudioManager, type Desk } from './AudioManager';
@@ -9,6 +9,7 @@ import { quiet, type Instruments } from './CockpitAudio';
 import type { Line } from './Comms';
 import { EngineAudio, idling, type EngineKind, type EngineState } from './EngineAudio';
 import type { Reading } from './Mixer';
+import { shipVoice } from './ShipVoice';
 import type { Flying } from './WeaponAudio';
 
 export type Throttle = 'off' | 'idle' | 'low' | 'max' | 'accelerate' | 'boost';
@@ -59,7 +60,7 @@ export class SoundBench implements Disposable {
 
   async fit(kind: EngineKind): Promise<void> {
     this.kind = kind;
-    this.audio.comms.faction = kind.faction;
+    this.audio.computer.faction = kind.faction;
     await this.audio.bank.warm('loop', EngineAudio.loopsFor(kind));
     this.audio.rig?.engine.fit(kind);
   }
@@ -153,31 +154,30 @@ export class SoundBench implements Disposable {
 
   // --------------------------------------------------------------------- radio
 
-  /** A few lines from someone in this faction, the commander, or the enemy; or the ship itself. */
-  async radio(from: 'wing' | 'command' | 'enemy' | 'cockpit'): Promise<void> {
-    const { comms, bank } = this.audio;
+  /** A message from someone in this faction, the commander, or the enemy. */
+  radio(from: 'wing' | 'command' | 'enemy'): void {
+    const { comms } = this.audio;
     const n = this.turn++;
-    if (from === 'cockpit') {
-      const id = `cockpit-${cockpitVoices.has(this.kind.faction) ? this.kind.faction : 'terran'}`;
-      await bank.warm('voice', [id]);
-      comms.warn((['missile', 'shields', 'hull', 'restored', 'collision'] as const)[n % 5]!);
-    } else if (from === 'enemy') {
-      const voice = [...enemyVoices.values()][n % enemyVoices.size]!;
-      await bank.warm('voice', [`enemy-${voice.id}`]);
-      comms.say({ who: '', name: voice.callsign, voice: `enemy-${voice.id}`, text: voice.attack[n % voice.attack.length]!, set: 'enemy' });
+    if (from === 'enemy') {
+      const { callsign, attack } = [...enemyVoices.values()][n % enemyVoices.size]!;
+      comms.say({ who: '', name: callsign, text: attack[n % attack.length]!, set: 'enemy' });
     } else if (from === 'command') {
       const mission = missions.all().filter((m) => m.briefing.some((l) => characters.get(l.who).faction === this.kind.faction))[n % 4]!;
-      await bank.warm('voice', [mission.id]);
-      const line = mission.beats.flatMap((b) => b.say)[0] ?? mission.briefing[0]!;
-      comms.say({ ...line, set: 'command' });
+      comms.say({ ...(mission.beats.flatMap((b) => b.say)[0] ?? mission.briefing[0]!), set: 'command' });
     } else {
       const pilots = characters.all().filter((c) => c.barks && c.faction === this.kind.faction);
       const who = pilots[n % pilots.length]!;
-      await bank.warm('voice', [who.id]);
       const kinds = ['contact', 'missile', 'kill', 'cover', 'regroup', 'worn'] as const;
       const lines = who.barks![kinds[n % kinds.length]!];
       comms.say({ who: who.id, text: lines[n % lines.length]! });
     }
+  }
+
+  /** The next of the ship's spoken warnings. */
+  async warning(): Promise<void> {
+    const { bank, computer } = this.audio;
+    await bank.warm('voice', [shipVoice(this.kind.faction)]);
+    computer.warn(COCKPIT_LINES[this.turn++ % COCKPIT_LINES.length]!);
   }
 
   // ---------------------------------------------------------------- every frame
@@ -187,6 +187,7 @@ export class SoundBench implements Disposable {
     this.clock += dt;
     this.elapsed += dt;
     audio.comms.update(dt, true);
+    audio.computer.update(dt, true);
     const desk = audio.rig;
     if (!desk) return;
     for (let i = this.later.length - 1; i >= 0; i--) {

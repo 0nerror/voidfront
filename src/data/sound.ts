@@ -157,7 +157,7 @@ export type CockpitLine = (typeof COCKPIT_LINES)[number];
 const cockpitSchema = z.array(z.object({ id: z.string(), lines: z.record(z.enum(COCKPIT_LINES), z.string().min(1)) }));
 const enemySchema = z.array(z.object({ id: z.string(), callsign: z.string().min(1), attack: spoken, hurt: spoken, lost: spoken, kill: spoken }));
 export type EnemyVoice = z.infer<typeof enemySchema>[number];
-/** By file: who says what, where it starts and how long it lasts. */
+/** The ship's computers, by file: who says what, where it starts and how long it lasts. */
 const takesSchema = z.record(z.string(), z.array(z.tuple([z.string(), z.string(), seconds, seconds])));
 
 export interface Take {
@@ -193,6 +193,3 @@ for (const [file, lines] of Object.entries(parse('takes', takesSchema, takesJson
 
 /** The recording of a line, if there is one. */
 export const takeOf = (who: string, text: string): Take | null => takeIndex.get(`${who}|${text}`) ?? null;
-
-/** Files of speech that exist. */
-export const voiceFiles: ReadonlySet<string> = new Set(Object.keys(takesJson));

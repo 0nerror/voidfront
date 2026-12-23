@@ -2,7 +2,7 @@ import { characters } from '@/data/registry';
 import { useFlight } from '@/stores/flightStore';
 import { Portrait } from '@/ui/common/Portrait';
 
-/** The radio: whoever is speaking, and what they are saying. The voice decides how long it stays. */
+/** The radio: who is calling, and what they say. `Comms` in the engine decides how long it stays. */
 export function Comms() {
   const line = useFlight((s) => s.line);
   if (!line) return null;

@@ -33,7 +33,7 @@ export function Briefing({ game, mission, onBack }: { game: FlightGame; mission:
       </header>
       <TacticalMap mission={mission} />
       <p>{mission.description}</p>
-      <Lines game={game} mission={mission.id} lines={mission.briefing} career={career} />
+      <Lines lines={mission.briefing} career={career} />
       <h3>Objectives</h3>
       <ul className="goals">
         {mission.objectives

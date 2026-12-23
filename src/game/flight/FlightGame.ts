@@ -70,10 +70,8 @@ export interface FlightHooks {
   /** A dogfight ended. */
   onResult(sector: string, difficulty: string, result: EncounterResult): void;
   onMission(result: MissionResult): void;
-  /** Someone is speaking on the radio, or with null nobody is. Lasts as long as the voice does. */
+  /** Someone is calling on the radio, or with null nobody is. */
   onLine(line: Line | null): void;
-  /** Which line of a briefing or debrief is being read aloud. */
-  onRecite(text: string | null): void;
   onStats(stats: StageStats): void;
   /** Something the player has to know, that only reloading the page will mend. */
   onTrouble(message: string): void;
@@ -139,7 +137,6 @@ export class FlightGame implements LoopClient, Disposable {
       { signal: this.abort.signal },
     );
     this.audio.comms.onLine = (line) => hooks.onLine(line);
-    this.audio.comms.onRecite = (text) => hooks.onRecite(text);
   }
 
   get sim(): SectorScene['sim'] {
@@ -347,7 +344,8 @@ export class FlightGame implements LoopClient, Disposable {
 
   private setPhase(phase: FlightPhase): void {
     this.phase = phase;
-    if (phase !== 'loading') this.audio.stage = phase === 'flying' ? 'live' : phase;
+    if (phase === 'loading') this.audio.shut();
+    else this.audio.stage = phase === 'flying' ? 'live' : phase;
     if (phase === 'title') this.audio.host = 'gate';
     else if (phase === 'flying') this.audio.host = this.sortie.ship.faction;
     if (!this.scripted) this.input.setFlying(phase === 'flying');
@@ -404,7 +402,7 @@ export class FlightGame implements LoopClient, Disposable {
       hooks.onProgress(0.88, 'Tuning the radio');
       const enemies = [...new Set(scene.sim.crafts.filter((c) => c.team === 'hostile').map((c) => c.def.faction).concat(enemy))];
       // Sound that is late is only missing for a moment, so never keep a pilot waiting long for it
-      await Promise.race([this.audio.prepare(ship, sector, enemies, assignment?.mission ?? null), new Promise((go) => setTimeout(go, SOUND_PATIENCE))]);
+      await Promise.race([this.audio.prepare(ship, sector, enemies), new Promise((go) => setTimeout(go, SOUND_PATIENCE))]);
       if (stale()) return false;
     }
     hooks.onProgress(0.94, 'Warming the shaders');
