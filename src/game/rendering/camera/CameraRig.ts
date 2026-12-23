@@ -27,11 +27,23 @@ export interface ChaseShot {
   /** Aim point in subject space. */
   look: Vector3;
   fov: number;
+  /** How quickly the camera turns with the subject. Higher is tighter. */
+  follow?: number;
+  /** Most the camera may trail the subject's heading, radians. Keeps hard turns in frame. */
+  maxLag?: number;
 }
 
-export type Shot = OrbitShot | ChaseShot;
+export interface CockpitShot {
+  kind: 'cockpit';
+  /** Pilot's eye in subject space. */
+  eye: Vector3;
+  fov: number;
+}
+
+export type Shot = OrbitShot | ChaseShot | CockpitShot;
 
 const UP = new Vector3(0, 1, 0);
+const BOOST_FOV = { chase: 13, cockpit: 9, orbit: 4 } as const;
 
 /**
  * Owns the camera. Shots describe intent; the rig handles smoothing, boost response and
@@ -52,6 +64,8 @@ export class CameraRig {
   private boost = 0;
   private reach = 1;
   private snap = true;
+  /** 0..1 user preference. */
+  shakeScale = 1;
   private readonly orientation = new Quaternion();
   private readonly lastSubject = new Vector3();
   private readonly offset = new Vector3();
@@ -101,10 +115,11 @@ export class CameraRig {
     const narrow = smoothstep(1.5, 0.55, camera.aspect);
     this.reach = 1 + narrow * 0.4;
     if (shot.kind === 'orbit') this.updateOrbit(shot, dt, subject, dragging);
-    else this.updateChase(shot, dt, subject, dragging);
+    else if (shot.kind === 'chase') this.updateChase(shot, dt, subject, dragging);
+    else this.updateCockpit(shot, dt, subject);
 
-    camera.fov = shot.fov + narrow * 18 + (shot.kind === 'chase' ? this.boost * 13 : this.boost * 4);
-    const shake = this.trauma ** 2 + (shot.kind === 'chase' ? this.boost * 0.018 : 0);
+    camera.fov = shot.fov + narrow * 18 + this.boost * BOOST_FOV[shot.kind];
+    const shake = (this.trauma ** 2 + (shot.kind === 'orbit' ? 0 : this.boost * 0.018)) * this.shakeScale;
     if (shake > 1e-4) {
       const t = this.time * 24;
       camera.rotateX(Math.sin(t * 1.13 + 1.7) * Math.sin(t * 0.71) * shake * 0.034);
@@ -142,7 +157,10 @@ export class CameraRig {
     this.yaw = damp(this.yaw, this.goalYaw, 10, dt);
     this.pitch = damp(this.pitch, this.goalPitch, 10, dt);
     if (this.snap) this.orientation.copy(subject.quaternion);
-    else dampQuat(this.orientation, subject.quaternion, 3.4, dt);
+    else dampQuat(this.orientation, subject.quaternion, shot.follow ?? 3.4, dt);
+
+    const lag = this.orientation.angleTo(subject.quaternion);
+    if (shot.maxLag && lag > shot.maxLag) this.orientation.rotateTowards(subject.quaternion, lag - shot.maxLag);
 
     this.goal.copy(shot.offset).multiplyScalar(this.reach);
     this.goal.z += this.boost * 3.6;
@@ -153,11 +171,21 @@ export class CameraRig {
     else {
       // Carry the camera with the subject first, then smooth only the residual
       this.camera.position.add(this.aim.copy(subject.position).sub(this.lastSubject));
-      dampVec(this.camera.position, this.goal, 7, dt);
+      dampVec(this.camera.position, this.goal, (shot.follow ?? 3.4) * 2, dt);
     }
     this.aim.copy(shot.look).applyAxisAngle(UP, this.yaw * 0.85).applyQuaternion(this.orientation).add(subject.position);
     this.up.copy(UP).applyQuaternion(this.orientation);
     this.camera.up.copy(this.up);
     this.camera.lookAt(this.aim);
+  }
+
+  /** Bolted to the airframe, with the pilot's head trailing hard turns by a few degrees. */
+  private updateCockpit(shot: CockpitShot, dt: number, subject: CameraSubject): void {
+    if (this.snap) this.orientation.copy(subject.quaternion);
+    else dampQuat(this.orientation, subject.quaternion, 26, dt);
+    this.camera.position.copy(shot.eye);
+    this.camera.position.z += this.boost * 0.06;
+    this.camera.position.applyQuaternion(subject.quaternion).add(subject.position);
+    this.camera.quaternion.copy(this.orientation);
   }
 }

@@ -1,22 +1,25 @@
-/** Dispose the lab and confirm Three.js reports no geometries or textures left on the GPU. */
+/** Dispose each engine and confirm Three.js reports no geometries or textures left on the GPU. */
 import { createRequire } from 'node:module';
 import { preview } from 'vite';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const server = await preview({ preview: { port: 4195, strictPort: false }, logLevel: 'error' });
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-const page = await browser.newPage({ viewport: { width: 480, height: 270 } });
-await page.goto(`${server.resolvedUrls.local[0]}?capture&nebula=128`);
-await page.waitForFunction(() => window.__voidfrontLab, null, { timeout: 45000 });
-const result = await page.evaluate(() => {
-  const lab = window.__voidfrontLab;
-  lab.still(1);
-  const memory = lab.pipeline.renderer.info.memory;
-  const before = { ...memory };
-  lab.dispose();
-  return new Promise((r) => setTimeout(() => r({ before, after: { ...memory } }), 100));
-});
+const check = async (query, handle) => {
+  const page = await browser.newPage({ viewport: { width: 480, height: 270 } });
+  await page.goto(`${server.resolvedUrls.local[0]}?${query}capture&nebula=128`);
+  await page.waitForFunction((h) => window[h], handle, { timeout: 60000 });
+  return page.evaluate((h) => {
+    const engine = window[h];
+    engine.still(1, 'cockpit');
+    const memory = engine.stage.pipeline.renderer.info.memory;
+    const before = { ...memory };
+    engine.dispose();
+    return new Promise((r) => setTimeout(() => r({ engine: h, before, after: { ...memory } }), 100));
+  }, handle);
+};
+const results = await Promise.all([check('lab&', '__voidfrontLab'), check('', '__voidfront')]);
 await browser.close();
 await server.close();
-console.log(JSON.stringify(result));
-process.exit(result.after.geometries + result.after.textures === 0 ? 0 : 1);
+for (const r of results) console.log(JSON.stringify(r));
+process.exit(results.every((r) => r.after.geometries + r.after.textures === 0) ? 0 : 1);

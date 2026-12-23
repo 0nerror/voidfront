@@ -1,14 +1,17 @@
 import { z } from 'zod';
 import {
+  bindingSetSchema,
   environmentSchema,
   factionSchema,
   labShotSchema,
   lightingSchema,
+  sectorSchema,
   shipSchema,
   type EnvironmentDef,
   type FactionDef,
   type LabShotDef,
   type LightingDef,
+  type SectorDef,
   type ShipDef,
 } from './schemas';
 
@@ -21,6 +24,8 @@ const environmentFiles = import.meta.glob('@data/environments/*.json', { eager: 
 const lightingFiles = import.meta.glob('@data/lighting/*.json', { eager: true, import: 'default' });
 
 const labShotFiles = import.meta.glob('@data/lab/*.json', { eager: true, import: 'default' });
+const sectorFiles = import.meta.glob('@data/sectors/*.json', { eager: true, import: 'default' });
+const bindingFiles = import.meta.glob('@data/input/*.json', { eager: true, import: 'default' });
 
 export class Registry<T extends { id: string }> {
   private readonly items = new Map<string, T>();
@@ -76,5 +81,18 @@ export const labShots: Registry<LabShotDef> = new Registry(
   'lab shot',
   parseModules('lab shot', labShotSchema, labShotFiles),
 );
+export const sectors: Registry<SectorDef> = new Registry('sector', parseModules('sector', sectorSchema, sectorFiles));
+export const bindingSets = new Registry('binding set', parseModules('binding set', bindingSetSchema, bindingFiles));
 
+// Cross-references are checked at boot, for the same reason shapes are.
 for (const ship of ships.all()) factions.get(ship.faction);
+for (const sector of sectors.all()) {
+  environments.get(sector.environment);
+  lightingPresets.get(sector.lighting);
+  for (const placed of sector.ships) ships.get(placed.ship);
+  for (const gate of sector.course.gates) {
+    if (gate.anchor && !sector.ships.some((s) => s.id === gate.anchor)) {
+      throw new Error(`Sector "${sector.id}" anchors a gate to unknown ship "${gate.anchor}"`);
+    }
+  }
+}

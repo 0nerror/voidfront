@@ -1,14 +1,15 @@
-import { useEffect, type ReactNode, type RefObject } from 'react';
+import { useEffect, type RefObject } from 'react';
 import { factions, labShots, lightingPresets } from '@/data/registry';
 import type { GraphicsLab } from '@/game/lab/GraphicsLab';
 import { useLab } from '@/stores/labStore';
+import { Group, Slider, Toggle } from '@/ui/controls';
 
 type LabRef = RefObject<GraphicsLab | null>;
 const shots = labShots.all();
 const lights = lightingPresets.all();
 const liveries = factions.all().filter((f) => f.id !== 'ancient');
 
-export function LabInterface({ labRef }: { labRef: LabRef }) {
+export function LabInterface({ labRef, onExit }: { labRef: LabRef; onExit(): void }) {
   const { settings, chrome, panelOpen, togglePanel } = useLab();
   useLabKeys(labRef);
   const shot = labShots.get(settings.shot);
@@ -17,7 +18,10 @@ export function LabInterface({ labRef }: { labRef: LabRef }) {
     <div className={chrome ? 'ui' : 'ui ui-hidden'}>
       <header className="masthead">
         <h1>Voidfront</h1>
-        <p>The Shattered Gate</p>
+        <p>Graphics lab</p>
+        <button className="back" onClick={onExit}>
+          Back to flight
+        </button>
       </header>
 
       <button className="tab" onClick={togglePanel} aria-expanded={panelOpen} aria-controls="ink-panel">
@@ -101,34 +105,6 @@ function StylePanel() {
         </p>
       )}
     </section>
-  );
-}
-
-function Group({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div className="group">
-      <h2>{title}</h2>
-      {children}
-    </div>
-  );
-}
-
-function Slider(p: { label: string; value: number; min: number; max: number; onChange(v: number): void }) {
-  return (
-    <label className="slider">
-      <span>{p.label}</span>
-      <input type="range" min={p.min} max={p.max} step={0.01} value={p.value} onChange={(e) => p.onChange(Number(e.target.value))} />
-      <output>{p.value.toFixed(2)}</output>
-    </label>
-  );
-}
-
-function Toggle({ label, value, onChange }: { label: string; value: boolean; onChange(v: boolean): void }) {
-  return (
-    <label className="toggle">
-      <span>{label}</span>
-      <input type="checkbox" checked={value} onChange={(e) => onChange(e.target.checked)} />
-    </label>
   );
 }
 

@@ -61,9 +61,23 @@ Each campaign holds one piece it understands and one it misreads:
 
 The Gate model already shows it: wreckage is thrown outward from the lower left.
 
-## Next: Phase 2, flight
+## Flight, as built
 
-- Arcade-leaning six-axis flight: the nose leads, velocity follows, and drift grows with mass.
-- Boost trades turn rate for speed, so it is a commitment and not a default.
-- Handling comes entirely from ship data. Tuning should never need a code change.
-- Done when crossing the debris belt at speed is fun with nothing to shoot.
+- **The nose leads, velocity follows.** The green marker shows where the ship is really going. Good flying
+  is keeping it near the crosshair, or knowing when not to.
+- **Corner speed.** Ships turn hardest at about 40% throttle. Slowing down for a turn is a real choice.
+- **Boost** more than doubles speed and nearly halves turn rate. The tank lasts 4.5 seconds and needs a
+  breath before it refills.
+- **Glide** cuts the engines and frees the nose. The ship keeps its course while it looks elsewhere, which
+  is what strafing a capital ship will be built on.
+- **Rocks and hulls are solid.** Brushes are free, hits cost shield then hull, a ram kills. A lost ship
+  comes back at the last gate with the clock still running.
+- **The Halberd run:** thirteen gates, through the belt, along the Basilarch and home. Gold 0:43, silver
+  0:54, bronze 1:15. The autopilot manages 0:37 to 0:46. The times are a first guess and need human runs.
+
+## Next: Phase 3, combat
+
+- Guns with travel time and a lead marker, so the drift model matters to aiming.
+- Missiles worth evading: glide, boost and rocks should all be answers.
+- Veyr interceptors that fly through the same `FlightControls` as the player, with no cheating physics.
+- Done when a one-on-three dogfight in the belt is worth replaying.

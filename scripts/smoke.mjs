@@ -16,7 +16,7 @@ const check = (ok, label) => {
   console.log(ok ? 'ok  ' : 'FAIL', label);
   if (!ok) problems.push(label);
 };
-await page.goto(server.resolvedUrls.local[0]);
+await page.goto(`${server.resolvedUrls.local[0]}?lab`);
 await page.waitForSelector('.strip', { timeout: 60000 });
 check(true, 'loads into the live loop');
 await page.keyboard.press('p'); // software GL is slow; frozen time keeps input responsive

@@ -1,18 +1,19 @@
 import { create } from 'zustand';
-import type { LabSettings, LabStats } from '@/game/lab/GraphicsLab';
+import type { LabSettings } from '@/game/lab/GraphicsLab';
+import { DEFAULT_STYLE, type StageStats } from '@/game/world/SpaceStage';
 
 interface LabState {
   settings: LabSettings;
   progress: number;
   progressLabel: string;
   error: string | null;
-  stats: LabStats | null;
+  stats: StageStats | null;
   panelOpen: boolean;
   chrome: boolean;
   set(patch: Partial<LabSettings>): void;
   setProgress(progress: number, label: string): void;
   setError(message: string): void;
-  setStats(stats: LabStats): void;
+  setStats(stats: StageStats): void;
   togglePanel(): void;
   toggleChrome(): void;
 }
@@ -21,11 +22,7 @@ export const DEFAULT_SETTINGS: LabSettings = {
   shot: 'gate-approach',
   lighting: 'gatefire',
   livery: 'terran',
-  outline: 1,
-  halftone: 0.3,
-  bloom: 0.75,
-  paper: true,
-  inkOnly: false,
+  ...DEFAULT_STYLE,
   paused: false,
   supersample: false,
 };

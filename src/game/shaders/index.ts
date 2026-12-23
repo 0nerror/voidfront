@@ -29,6 +29,8 @@ export { default as fullscreenVert } from './fullscreen.vert.glsl?raw';
 export { default as gradeFrag } from './grade.frag.glsl?raw';
 export { default as inkFrag } from './ink.frag.glsl?raw';
 export { default as membraneFrag } from './membrane.frag.glsl?raw';
+export { default as navGateFrag } from './navGate.frag.glsl?raw';
+export { default as navGateVert } from './navGate.vert.glsl?raw';
 export { default as nebulaBakeFrag } from './nebulaBake.frag.glsl?raw';
 export { default as planetFrag } from './planet.frag.glsl?raw';
 export { default as plumeFrag } from './plume.frag.glsl?raw';

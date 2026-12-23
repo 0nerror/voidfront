@@ -1,7 +1,7 @@
 {
   "name": "voidfront",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,8 +9,10 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "smoke": "node scripts/smoke.mjs",
-    "capture": "node scripts/capture.mjs"
+    "smoke": "node scripts/smoke-flight.mjs",
+    "smoke:lab": "node scripts/smoke.mjs",
+    "capture": "node scripts/capture.mjs",
+    "capture:flight": "node scripts/capture-flight.mjs"
   },
   "dependencies": {
     "@fontsource/saira-condensed": "^5.3.1",

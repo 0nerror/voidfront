@@ -37,7 +37,7 @@ page.on('pageerror', (e) => {
   failed = true;
   console.log('[pageerror]', e.message);
 });
-await page.goto(`${server.resolvedUrls.local[0]}?capture&nebula=${arg('nebula', '768')}`);
+await page.goto(`${server.resolvedUrls.local[0]}?lab&capture&nebula=${arg('nebula', '768')}`);
 await page.waitForFunction(() => window.__voidfrontLab, null, { timeout: 240000 });
 if (!ui) await page.addStyleTag({ content: '.ui{display:none}' });
 for (const shot of shots) {

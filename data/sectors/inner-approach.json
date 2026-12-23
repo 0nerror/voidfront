@@ -1,0 +1,109 @@
+{
+  "id": "inner-approach",
+  "name": "Inner approach",
+  "environment": "shattered-gate",
+  "lighting": "gatefire",
+  "spawn": {
+    "position": [0, 0, 940],
+    "yawDeg": 0
+  },
+  "boundary": 3600,
+  "ships": [
+    {
+      "id": "basilarch",
+      "ship": "vdm-basilarch",
+      "position": [-330, 92, -1080],
+      "rotationDeg": [3, 144, 4],
+      "throttle": 0.5
+    }
+  ],
+  "belts": [
+    {
+      "center": [0, 0, 0],
+      "count": 330,
+      "seed": 77,
+      "inner": 60,
+      "outer": 1500,
+      "minSize": 1.5,
+      "maxSize": 56,
+      "thickness": 210
+    },
+    {
+      "center": [620, 20, 60],
+      "count": 170,
+      "seed": 912,
+      "inner": 0,
+      "outer": 420,
+      "minSize": 4,
+      "maxSize": 68,
+      "thickness": 150
+    }
+  ],
+  "course": {
+    "name": "The Halberd run",
+    "clearance": 17,
+    "medals": {
+      "gold": 43,
+      "silver": 54,
+      "bronze": 75
+    },
+    "gates": [
+      {
+        "position": [0, 0, 620],
+        "radius": 26
+      },
+      {
+        "position": [-60, 26, 250],
+        "radius": 24
+      },
+      {
+        "position": [30, -20, -130],
+        "radius": 24
+      },
+      {
+        "anchor": "basilarch",
+        "position": [0, 4, -470],
+        "radius": 26
+      },
+      {
+        "anchor": "basilarch",
+        "position": [0, 86, -215],
+        "radius": 22
+      },
+      {
+        "anchor": "basilarch",
+        "position": [-88, 112, 150],
+        "radius": 22
+      },
+      {
+        "anchor": "basilarch",
+        "position": [-40, 40, 430],
+        "radius": 26
+      },
+      {
+        "position": [60, 40, -1330],
+        "radius": 26
+      },
+      {
+        "position": [420, 10, -900],
+        "radius": 26
+      },
+      {
+        "position": [640, 30, -380],
+        "radius": 24
+      },
+      {
+        "position": [600, 60, 60],
+        "radius": 22
+      },
+      {
+        "position": [450, 10, 480],
+        "radius": 24
+      },
+      {
+        "position": [90, 0, 760],
+        "radius": 28
+      }
+    ]
+  }
+}

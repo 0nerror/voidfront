@@ -16,6 +16,7 @@ export class ShipVisual implements Disposable {
   readonly velocity = new Vector3();
   private readonly material: ToonMaterial;
   private readonly plumes: EnginePlumes;
+  private readonly hull: Mesh;
 
   constructor(
     shared: SharedUniforms,
@@ -34,7 +35,7 @@ export class ShipVisual implements Disposable {
       shadowCascade: capital ? 1 : 0,
       toneAmount: capital ? 0.8 : 1,
     });
-    const hull = new Mesh(model.geometry, this.material);
+    const hull = (this.hull = new Mesh(model.geometry, this.material));
     if (options.castShadow ?? true) hull.layers.enable(capital ? RenderLayer.CastFar : RenderLayer.CastNear);
     this.plumes = new EnginePlumes(shared, model.nozzles, def.engine, faction.engine);
     this.root.add(hull, this.plumes.group);
@@ -43,6 +44,12 @@ export class ShipVisual implements Disposable {
   setFaction(faction: FactionDef): void {
     this.material.setLivery(faction.livery);
     this.plumes.setPalette(faction.engine);
+  }
+
+  /** Hide the exterior while the camera sits inside it. */
+  set exteriorVisible(v: boolean) {
+    this.hull.visible = v;
+    this.plumes.group.visible = v;
   }
 
   setEngines(throttle: number, boost: number): void {

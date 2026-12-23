@@ -5,7 +5,51 @@
   "class": "battleship",
   "role": "Dominion siege battleship",
   "lengthMeters": 720,
-  "model": { "kind": "procedural", "id": "veyr-basilarch" },
-  "render": { "inkClass": "capital", "panelScale": 15, "panelLine": 0.24 },
-  "engine": { "plumeLength": 150, "plumeRadius": 17 }
+  "model": {
+    "kind": "procedural",
+    "id": "veyr-basilarch"
+  },
+  "render": {
+    "inkClass": "capital",
+    "panelScale": 15,
+    "panelLine": 0.24
+  },
+  "engine": {
+    "plumeLength": 150,
+    "plumeRadius": 17
+  },
+  "flight": {
+    "mass": 2400000,
+    "maxSpeed": 34,
+    "mainThrust": 4800000,
+    "retroThrust": 2400000,
+    "lateralThrust": 2400000,
+    "rotationalInertia": [104000000000, 112000000000, 14000000000],
+    "torque": [900000000, 900000000, 180000000],
+    "turnRateDeg": [1.6, 2.2, 1.2],
+    "cornerSpeed": 0.5,
+    "boost": {
+      "speed": 1.25,
+      "thrust": 1.5,
+      "turn": 0.8,
+      "seconds": 20,
+      "rechargeSeconds": 60,
+      "rechargeDelay": 5
+    }
+  },
+  "durability": {
+    "hull": 24000,
+    "shield": 16000,
+    "shieldRecharge": 120,
+    "shieldDelay": 12
+  },
+  "collision": {
+    "kind": "mesh"
+  },
+  "camera": {
+    "chaseOffset": [0, 170, 820],
+    "chaseLook": [0, 40, -600],
+    "chaseFov": 50,
+    "cockpitFov": 70
+  }
 }

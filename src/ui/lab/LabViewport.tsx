@@ -18,6 +18,8 @@ export function LabViewport({ labRef }: { labRef: RefObject<GraphicsLab | null> 
     const params = new URLSearchParams(location.search);
     const capture = params.has('capture');
     const store = useLab.getState();
+    store.setProgress(0, 'Starting');
+    let live = true;
     let lab: GraphicsLab;
     try {
       lab = new GraphicsLab(
@@ -40,6 +42,7 @@ export function LabViewport({ labRef }: { labRef: RefObject<GraphicsLab | null> 
     });
     lab.load().then(
       () => {
+        if (!live) return;
         if (capture) window.__voidfrontLab = lab;
         else lab.loop.start();
       },
@@ -87,6 +90,7 @@ export function LabViewport({ labRef }: { labRef: RefObject<GraphicsLab | null> 
     canvas.addEventListener('wheel', wheel, { passive: false });
 
     return () => {
+      live = false;
       canvas.removeEventListener('pointerdown', down);
       canvas.removeEventListener('pointermove', move);
       canvas.removeEventListener('pointerup', up);

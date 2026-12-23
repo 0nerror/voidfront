@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.2.0: Phase 2, flight
+
+### Added
+- Six-axis flight model with momentum, drift, corner speed, boost and glide, driven by ship data.
+- Mouse, keyboard, gamepad and touch controls: rebinding, sensitivity, pitch inversion, optional
+  auto-level and self-centring stick.
+- Chase and cockpit cameras, with a modelled Halberd cockpit.
+- Solid asteroids and capital ships, with shields, hull damage, destruction and respawn.
+- The Halberd run: a timed thirteen-gate course with medals, splits and a saved best time.
+- HUD: crosshair, drift marker, gate marker, speed, throttle, boost, shield, hull and clock.
+- Title, pause and options screens. The autopilot flies behind the title.
+- Sector data format, autopilot, headless simulation tests and a browser playthrough test.
+
+### Changed
+- The game opens on the title. The graphics lab moved to its own screen (`?lab`).
+- Lab and game share one `SpaceStage`, so art changes always reach both.
+
 ## 0.1.0: Phase 1, rendering and visual foundation
 
 ### Added

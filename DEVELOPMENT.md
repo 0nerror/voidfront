@@ -7,29 +7,30 @@
 | `npm run dev` | Dev server |
 | `npm run build` | Strict typecheck, then production build to `dist/` |
 | `npm test` | Unit tests (Vitest) |
-| `npm run smoke` | Drives the built app in a browser: live loop, every control, clean console |
-| `npm run capture -- --shots skirmish --time 2` | Deterministic stills into `captures/` for art review |
-| `node scripts/leakcheck.mjs` | Disposes the lab and confirms the GPU holds no geometry or textures |
+| `npm run smoke` | Plays the built game in a browser: menus, keys, mouse, gamepad, touch, rebinding, both views |
+| `npm run smoke:lab` | Drives every control of the graphics lab |
+| `npm run capture:flight -- --at chase@4,cockpit@18` | Stills of the game, flown by the autopilot (`view@seconds`) |
+| `npm run capture -- --shots skirmish --time 2` | Deterministic lab stills into `captures/` for art review |
+| `node scripts/leakcheck.mjs` | Disposes each engine and confirms the GPU holds no geometry or textures |
 
-The last three run against `dist/`, so build first. They need a `playwright` package that Node
-can resolve; it is not a project dependency. `capture` also takes `--size 1600x900`, `--boost`,
-`--ui`, `--tag name` and `--settings '{"lighting":"eclipse","livery":"sylari"}'`.
+Everything below `npm test` runs against `dist/`, so build first, and needs a `playwright` package that
+Node can resolve; it is not a project dependency. Open `?lab` to go straight to the graphics lab.
 
 ## Status
 
-Phase 1 (rendering and visual foundation) is done. Nothing from Phase 2 onward exists yet: no player
-flight, combat, missions, economy, saves or audio. The lab's scripted flight (`DemoFlight`) and
-staged gunfire (`Skirmish`) are art-review tools with no gameplay logic, to be replaced, not extended.
+Phases 1 (rendering) and 2 (flight) are done. There is no combat, mission framework, economy, campaign,
+or audio yet. In the lab, `DemoFlight` (scripted path) and `Skirmish` (staged gunfire) are art-review
+tools with no gameplay logic; the game itself uses neither.
 
 ## Architecture
 
 ```
 data/*.json --Zod--> registries
                          |
-React UI <-> Zustand <-> GraphicsLab --owns--> GameLoop (fixed 60 Hz sim, interpolated render)
-                         |-- DemoFlight, Skirmish, EffectsSystem, AsteroidField   (simulation)
-                         |-- ShipVisual, Backdrop, SpaceDust                      (scene content)
-                         `-- CameraRig, RenderPipeline                            (presentation)
+React UI <-> Zustand <-> FlightGame (or GraphicsLab) --owns--> GameLoop (fixed 60 Hz, interpolated render)
+                         |-- InputManager or Autopilot --> FlightControls
+                         |-- FlightSim: FlightModel, CollisionWorld, NavCourse, RockField   (no renderer)
+                         `-- SpaceStage: RenderPipeline, CameraRig, Backdrop, effects       (no rules)
 ```
 
 | Folder | Responsibility |
@@ -39,12 +40,16 @@ React UI <-> Zustand <-> GraphicsLab --owns--> GameLoop (fixed 60 Hz sim, interp
 | `src/game/core/` | Loop, math, seeded random, disposal |
 | `src/game/rendering/` | Pipeline, passes, materials, shadows, camera |
 | `src/game/shaders/` | GLSL. `chunk_*.glsl` files are includable as `#include <vf_*>` |
+| `src/game/physics/` | Flight model, triangle tree, collision queries |
+| `src/game/flight/` | The flyable game: simulation, course, autopilot, HUD data, composition root |
+| `src/game/input/` | Keyboard, mouse, gamepad and touch to `FlightControls` |
+| `src/game/world/` | `SpaceStage` (shared by game and lab), asteroid placement, sector building |
 | `src/game/models/` | Modelling kit, procedural ships, GLB importer |
 | `src/game/environment/`, `effects/`, `entities/` | Scene content |
 | `src/game/lab/` | The graphics test scene |
 | `src/stores/`, `src/ui/` | Zustand and React. The engine never imports either. |
 
-Folders for later systems (physics, combat, AI, missions, campaign, persistence, audio) are
+Folders for later systems (combat, AI, missions, campaign, persistence, audio) are
 created when their code is, so the tree never advertises things that do not exist.
 
 ### Frame graph
@@ -90,10 +95,44 @@ option renders at 1.5x for a cleaner line.
 
 **Adaptive resolution** lowers render scale when frames run long. Disabled in capture mode.
 
+### Flight
+
+**Forces, not curves.** Handling is thrust and torque divided by mass and inertia, all from ship JSON, so
+heavier equipment in Phase 5 will slow a ship down with no special cases. The one stylised part is grip:
+manoeuvring thrust works off sideways momentum and hands 55% of it back as forward speed. It never adds
+energy, and engines stop pushing at the speed limit even in a slide, so weaving is not faster.
+
+**`FlightSim` has no renderer.** Tests fly the whole course with the autopilot using only the controls a
+player has. If a sector edit makes the course impossible, a test fails.
+
+**Exact collision for things you fly around, spheres for things that move.** Ships and rocks are triangle
+trees built from the drawn mesh, so a gap that looks open is open. The player is six spheres, walked along
+each step in hops shorter than the smallest sphere, so nothing is skipped at boost speed. A step costs
+about 0.01 ms.
+
+**Rocks belong to the simulation.** `RockField` places and tumbles them; `AsteroidField` only draws them.
+Belts keep clear of the course line automatically.
+
+**The mouse is a stick, not a look control.** Deflection sets turn rate. Where the browser refuses to
+capture the pointer (embedded pages do), the cursor's offset from centre is the stick instead.
+
+**The HUD bypasses React.** React mounts it once; a painter writes to the elements each frame from
+`HudFrame`. Everything slower than a frame (phase, notices, options) goes through Zustand.
+
+**Preferences and best times live in localStorage**, validated on load and replaced by defaults if
+unreadable. Campaign saves are a separate system on IndexedDB in Phase 5.
+
+**The lean into a yaw is visual only.** The simulation never sees it.
+
 ## Adding content
 
 - **Livery, lighting rig, lab shot, environment:** add JSON under `data/`. No code.
+- **Handling:** `flight` in ship JSON. Tonnes, kilonewtons, metres, seconds; axis triples are pitch, yaw, roll.
+- **Sector:** add JSON to `data/sectors`: spawn, placed ships, belts, nav course. A gate can be anchored to
+  a ship, in that ship's own coordinates.
+- **Default controls:** `data/input/default-bindings.json`.
 - **Procedural ship:** write a builder returning `ShipModel`, list it in `ModelLibrary`, add ship JSON.
+  A cockpit interior is optional and listed the same way.
 - **GLB ship:** set `"model": { "kind": "glb", "url": "...", "scale": 1 }`. Contract:
   - Axes: -Z forward, +Y up, metres.
   - Materials named `<slot>` or `<slot>_<pattern>`. Slots: `primary secondary accent trim metal glass
@@ -105,6 +144,8 @@ option renders at 1.5x for a cleaner line.
 
 - Frame rate has only been observed under software rendering, which says nothing about real
   hardware. Profile on a mid-range GPU before Phase 3 adds load.
+- Pointer capture, gamepads and touch were tested with simulated events, not real devices.
+- Placed ships are stationary; collision supports moving bodies but nothing drives them yet.
 - Shadows cover fighters near the camera focus and one capital ship. Fleet battles need a policy.
 - Fighters do not cast shadows on capital ships.
 - The production bundle is one chunk; split it once the menu exists.

@@ -36,7 +36,7 @@ const GLASS = paint('glass');
 const GLOW = paint('glow');
 const MARK = paint('marking');
 
-interface Station {
+export interface Station {
   z: number;
   y: number;
   topH: number;
@@ -47,7 +47,7 @@ interface Station {
   botH: number;
 }
 
-const fuselageStations: Station[] = [
+export const fuselageStations: Station[] = [
   { z: -8.6, y: -0.34, topH: 0.05, topW: 0.03, chineW: 0.1, chineY: 0, botW: 0.04, botH: 0.05 },
   { z: -7.6, y: -0.31, topH: 0.17, topW: 0.1, chineW: 0.36, chineY: 0, botW: 0.16, botH: 0.13 },
   { z: -5.6, y: -0.2, topH: 0.36, topW: 0.2, chineW: 0.7, chineY: -0.02, botW: 0.32, botH: 0.28 },
@@ -59,7 +59,7 @@ const fuselageStations: Station[] = [
   { z: 5.6, y: 0.08, topH: 0.36, topW: 0.22, chineW: 0.38, chineY: 0, botW: 0.26, botH: 0.26 },
 ];
 
-const halfProfile = (s: Station): Array<[number, number]> => [
+export const halfProfile = (s: Station): Array<[number, number]> => [
   [0, s.y + s.topH],
   [s.topW, s.y + s.topH * 0.97],
   [s.topW + (s.chineW - s.topW) * 0.62, s.y + s.topH * 0.5],

@@ -1,0 +1,69 @@
+{
+  "id": "default",
+  "bindings": {
+    "pitchUp": [
+      "ArrowUp",
+      "Pad:a1-"
+    ],
+    "pitchDown": [
+      "ArrowDown",
+      "Pad:a1+"
+    ],
+    "yawLeft": [
+      "KeyA",
+      "ArrowLeft",
+      "Pad:a0-"
+    ],
+    "yawRight": [
+      "KeyD",
+      "ArrowRight",
+      "Pad:a0+"
+    ],
+    "rollLeft": [
+      "KeyQ",
+      "Pad:a2-"
+    ],
+    "rollRight": [
+      "KeyE",
+      "Pad:a2+"
+    ],
+    "throttleUp": [
+      "KeyW",
+      "Pad:b7"
+    ],
+    "throttleDown": [
+      "KeyS",
+      "Pad:b6"
+    ],
+    "fullThrottle": [
+      "KeyR",
+      "Pad:b12"
+    ],
+    "fullStop": [
+      "KeyX",
+      "Pad:b13"
+    ],
+    "boost": [
+      "ShiftLeft",
+      "Mouse2",
+      "Pad:b0"
+    ],
+    "glide": [
+      "KeyC",
+      "Pad:b1"
+    ],
+    "toggleView": [
+      "KeyV",
+      "Pad:b3"
+    ],
+    "restart": [
+      "Backspace",
+      "Pad:b8"
+    ],
+    "pause": [
+      "Escape",
+      "KeyP",
+      "Pad:b9"
+    ]
+  }
+}
