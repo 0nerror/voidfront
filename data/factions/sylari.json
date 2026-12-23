@@ -1,0 +1,21 @@
+{
+  "id": "sylari",
+  "name": "Sylari Collective",
+  "short": "SYL",
+  "creed": "Preservation and harmony",
+  "livery": {
+    "shadowTint": "#07324f",
+    "lightTint": "#f0ffe6",
+    "slots": {
+      "primary": { "base": "#c4dcd9", "spec": 0.9, "reflect": 0.3 },
+      "secondary": { "base": "#0fa37c", "spec": 0.7, "reflect": 0.15 },
+      "accent": { "base": "#2fe0d0", "spec": 0.8 },
+      "trim": { "base": "#1d5560", "spec": 0.5 },
+      "metal": { "base": "#93b5b8", "spec": 1.0, "reflect": 0.6 },
+      "glass": { "base": "#23e6a8", "spec": 1.0, "reflect": 0.8 },
+      "glow": { "base": "#39ffc0", "emissive": 3.2 },
+      "marking": { "base": "#0a5a52", "spec": 0.2 }
+    }
+  },
+  "engine": { "core": "#f4fff8", "mid": "#4dffc3", "outer": "#079c9c", "boost": "#d3ff5a" }
+}

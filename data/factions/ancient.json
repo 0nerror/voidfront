@@ -1,0 +1,21 @@
+{
+  "id": "ancient",
+  "name": "The Gate Builders",
+  "short": "???",
+  "creed": "Unknown",
+  "livery": {
+    "shadowTint": "#1b0f4a",
+    "lightTint": "#ffe9c8",
+    "slots": {
+      "primary": { "base": "#5d6a86", "spec": 0.3 },
+      "secondary": { "base": "#39406b", "spec": 0.4 },
+      "accent": { "base": "#d9b36a", "spec": 0.9, "reflect": 0.3 },
+      "trim": { "base": "#262a4c", "spec": 0.3 },
+      "metal": { "base": "#7f8fb0", "spec": 0.8, "reflect": 0.3 },
+      "glass": { "base": "#58ffe6", "spec": 1.0 },
+      "glow": { "base": "#6dffe0", "emissive": 3.0 },
+      "marking": { "base": "#c9a659", "spec": 0.6 }
+    }
+  },
+  "engine": { "core": "#ffffff", "mid": "#8affea", "outer": "#1fb4d9", "boost": "#ffffff" }
+}

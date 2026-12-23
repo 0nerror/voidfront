@@ -1,0 +1,44 @@
+[
+  {
+    "id": "gate-approach", "name": "Gate approach",
+    "caption": "Forty-one days out from Ceres Yard, and nobody aboard has stopped looking at it.",
+    "subject": "fighter", "start": 0.0, "speed": 95, "skirmish": false,
+    "camera": { "kind": "orbit", "distance": 19, "yawDeg": 32, "pitchDeg": 15, "fov": 46, "minDistance": 8, "maxDistance": 90, "drift": 0.012 }
+  },
+  {
+    "id": "chase", "name": "Chase view",
+    "caption": "Halberd Seven, weapons cold. Hold formation until the Dominion ship blinks first.",
+    "subject": "fighter", "start": 0.03, "speed": 130, "skirmish": false,
+    "camera": { "kind": "chase", "offset": [0, 4.6, 19.5], "look": [0, 1.6, -40], "fov": 56 }
+  },
+  {
+    "id": "portrait", "name": "CF-7 Halberd",
+    "caption": "Commonwealth multirole fighter. Two engines, four guns, one very tired crew chief.",
+    "subject": "fighter", "start": 0.0, "speed": 60, "skirmish": false,
+    "camera": { "kind": "orbit", "distance": 17, "yawDeg": 146, "pitchDeg": 20, "fov": 42, "minDistance": 7, "maxDistance": 60, "drift": 0.1 }
+  },
+  {
+    "id": "leviathan", "name": "Leviathan",
+    "caption": "VDS Basilarch. Seven hundred and twenty metres. She has not answered a hail.",
+    "subject": "fighter", "start": 0.19, "speed": 70, "skirmish": false,
+    "camera": { "kind": "orbit", "distance": 27, "yawDeg": -14, "pitchDeg": -7, "fov": 58, "minDistance": 10, "maxDistance": 120, "drift": 0.0 }
+  },
+  {
+    "id": "basilarch", "name": "VDS Basilarch",
+    "caption": "The Dominion calls it a peacekeeper. Count the guns.",
+    "subject": "capital", "start": 0.55, "speed": 90, "skirmish": false,
+    "camera": { "kind": "orbit", "distance": 800, "yawDeg": 148, "pitchDeg": 17, "fov": 44, "minDistance": 330, "maxDistance": 2200, "drift": 0.03 }
+  },
+  {
+    "id": "skirmish", "name": "First shots",
+    "caption": "Later, both sides would swear the other fired first. Both would have footage.",
+    "subject": "fighter", "start": 0.14, "speed": 110, "skirmish": true,
+    "camera": { "kind": "orbit", "distance": 30, "yawDeg": 24, "pitchDeg": 10, "fov": 56, "minDistance": 10, "maxDistance": 140, "drift": 0.0 }
+  },
+  {
+    "id": "debris-belt", "name": "Debris belt",
+    "caption": "Rock everywhere, and warm to the scanners. Something in it hums at eleven hertz.",
+    "subject": "fighter", "start": 0.5, "speed": 100, "skirmish": false,
+    "camera": { "kind": "orbit", "distance": 26, "yawDeg": -38, "pitchDeg": 12, "fov": 52, "minDistance": 8, "maxDistance": 140, "drift": 0.015 }
+  }
+]

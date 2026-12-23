@@ -1,0 +1,11 @@
+{
+  "id": "tcn-halberd",
+  "name": "CF-7 Halberd",
+  "faction": "terran",
+  "class": "multirole-fighter",
+  "role": "Multirole fighter",
+  "lengthMeters": 15.6,
+  "model": { "kind": "procedural", "id": "terran-halberd" },
+  "render": { "inkClass": "fighter", "panelScale": 0.95, "panelLine": 0.016 },
+  "engine": { "plumeLength": 7.5, "plumeRadius": 0.62 }
+}

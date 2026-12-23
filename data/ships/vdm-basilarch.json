@@ -1,0 +1,11 @@
+{
+  "id": "vdm-basilarch",
+  "name": "VDS Basilarch",
+  "faction": "veyr",
+  "class": "battleship",
+  "role": "Dominion siege battleship",
+  "lengthMeters": 720,
+  "model": { "kind": "procedural", "id": "veyr-basilarch" },
+  "render": { "inkClass": "capital", "panelScale": 15, "panelLine": 0.24 },
+  "engine": { "plumeLength": 150, "plumeRadius": 17 }
+}

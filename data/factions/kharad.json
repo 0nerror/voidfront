@@ -1,0 +1,21 @@
+{
+  "id": "kharad",
+  "name": "Kharad Expanse",
+  "short": "KHX",
+  "creed": "Survival and independence",
+  "livery": {
+    "shadowTint": "#35103f",
+    "lightTint": "#ffe6a8",
+    "slots": {
+      "primary": { "base": "#b5562a", "spec": 0.2 },
+      "secondary": { "base": "#e39a24", "spec": 0.25 },
+      "accent": { "base": "#f0d043", "spec": 0.25 },
+      "trim": { "base": "#4c3330", "spec": 0.2 },
+      "metal": { "base": "#8a7464", "spec": 0.5, "reflect": 0.15 },
+      "glass": { "base": "#e8c23c", "spec": 1.0, "reflect": 0.4 },
+      "glow": { "base": "#ffb52e", "emissive": 3.0 },
+      "marking": { "base": "#2b1a1c", "spec": 0.05 }
+    }
+  },
+  "engine": { "core": "#fffbe0", "mid": "#ffd23c", "outer": "#ff6a14", "boost": "#7dff6a" }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "veyr",
+  "name": "Veyr Dominion",
+  "short": "VDM",
+  "creed": "Order through strength",
+  "livery": {
+    "shadowTint": "#1d0a3a",
+    "lightTint": "#ffd9b0",
+    "slots": {
+      "primary": { "base": "#3b3547", "spec": 0.5 },
+      "secondary": { "base": "#c3142f", "spec": 0.5 },
+      "accent": { "base": "#e8ad3a", "spec": 1.0, "reflect": 0.35 },
+      "trim": { "base": "#241f30", "spec": 0.4 },
+      "metal": { "base": "#6b5f70", "spec": 0.8, "reflect": 0.35 },
+      "glass": { "base": "#ff7a2e", "spec": 1.0, "reflect": 0.5 },
+      "glow": { "base": "#ff5a24", "emissive": 3.4 },
+      "marking": { "base": "#e8ad3a", "spec": 0.2 }
+    }
+  },
+  "engine": { "core": "#fff4d8", "mid": "#ff9a3c", "outer": "#e0182c", "boost": "#ff4fa0" }
+}

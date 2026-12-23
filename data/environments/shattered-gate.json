@@ -1,0 +1,73 @@
+{
+  "id": "shattered-gate",
+  "name": "The Shattered Gate, inner approach",
+  "nebula": {
+    "seed": 11.7,
+    "void": "#070a26",
+    "deep": "#1b1a5e",
+    "body": "#7a1f8f",
+    "warm": "#f0503c",
+    "bright": "#ffc46b",
+    "cool": "#12a5b5",
+    "coreDirection": [-0.35, 0.1, -1.0],
+    "density": 1.0
+  },
+  "stars": {
+    "count": 5200,
+    "heroCount": 46,
+    "seed": 404
+  },
+  "sun": {
+    "color": "#fff0c4",
+    "halo": "#ff9a4a",
+    "size": 5.5
+  },
+  "planets": [
+    {
+      "kind": "gas",
+      "position": [470, -215, -690],
+      "radius": 205,
+      "seed": 3.1,
+      "colors": ["#0c2f6b", "#1a86a3", "#f0cf9a", "#d9603a"],
+      "atmosphere": "#58d4ff",
+      "ring": {
+        "inner": 1.32,
+        "outer": 2.05,
+        "colors": ["#d8b48c", "#7a5a9c"],
+        "tilt": [-0.1, 0.0, -0.36]
+      }
+    },
+    {
+      "kind": "rock",
+      "position": [-640, 250, -520],
+      "radius": 44,
+      "seed": 8.4,
+      "colors": ["#4a3f7c", "#8d7bb5", "#d8c3d8", "#f0e2d8"],
+      "atmosphere": "#a48cff"
+    }
+  ],
+  "gate": {
+    "position": [-175, 70, -600],
+    "radius": 118,
+    "rotation": [0.1, 0.42, 0.2]
+  },
+  "asteroids": {
+    "count": 300,
+    "seed": 77,
+    "inner": 70,
+    "outer": 1500,
+    "minSize": 1.5,
+    "maxSize": 52,
+    "thickness": 200,
+    "rock": {
+      "base": "#8a7fa6",
+      "vein": "#5ef2da",
+      "shadowTint": "#1b1650",
+      "lightTint": "#ffe2bd"
+    }
+  },
+  "dust": {
+    "count": 420,
+    "radius": 110
+  }
+}

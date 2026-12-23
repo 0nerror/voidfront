@@ -1,0 +1,52 @@
+{
+  "id": "terran",
+  "name": "Terran Commonwealth",
+  "short": "TCN",
+  "creed": "Unity through cooperation",
+  "livery": {
+    "shadowTint": "#1a1f63",
+    "lightTint": "#ffffff",
+    "slots": {
+      "primary": {
+        "base": "#e3eaf4",
+        "spec": 0.35
+      },
+      "secondary": {
+        "base": "#1f5fd6",
+        "spec": 0.45
+      },
+      "accent": {
+        "base": "#f2a51d",
+        "spec": 0.3
+      },
+      "trim": {
+        "base": "#3d4a66",
+        "spec": 0.4
+      },
+      "metal": {
+        "base": "#8593aa",
+        "spec": 0.9,
+        "reflect": 0.45
+      },
+      "glass": {
+        "base": "#1c86c9",
+        "spec": 1.0,
+        "reflect": 0.9
+      },
+      "glow": {
+        "base": "#49c8ff",
+        "emissive": 3.2
+      },
+      "marking": {
+        "base": "#12305f",
+        "spec": 0.1
+      }
+    }
+  },
+  "engine": {
+    "core": "#f2fbff",
+    "mid": "#4fc3ff",
+    "outer": "#1c4dff",
+    "boost": "#b48cff"
+  }
+}
