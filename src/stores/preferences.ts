@@ -1,12 +1,12 @@
 import { z } from 'zod';
 import { create } from 'zustand';
-import { bindingSets } from '@/data/registry';
-import { bindingsSchema, type Action } from '@/data/schemas';
+import { bindingSets, difficulties, sectors } from '@/data/registry';
+import { ACTIONS, bindingsSchema, type Action, type Bindings } from '@/data/schemas';
 
 const KEY = 'voidfront.preferences';
 
 const preferencesSchema = z.object({
-  version: z.literal(1),
+  version: z.literal(2),
   bindings: bindingsSchema,
   /** 0.3..2.5 */
   sensitivity: z.number().min(0.3).max(2.5),
@@ -20,13 +20,19 @@ const preferencesSchema = z.object({
   supersample: z.boolean(),
   /** Best split times by sector id. */
   best: z.record(z.string(), z.array(z.number().nonnegative())),
+  /** Fastest victories in seconds, by sector id then difficulty id. */
+  clears: z.record(z.string(), z.record(z.string(), z.number().positive())),
+  /** Sector shown on the title screen. */
+  sector: z.string(),
+  difficulty: z.string(),
+  volume: z.number().min(0).max(1),
 });
 export type Preferences = z.infer<typeof preferencesSchema>;
 
 const media = (query: string): boolean => typeof matchMedia === 'function' && matchMedia(query).matches;
 
 export const defaultPreferences = (): Preferences => ({
-  version: 1,
+  version: 2,
   bindings: structuredClone(bindingSets.get('default').bindings),
   sensitivity: 1,
   invertPitch: false,
@@ -36,15 +42,48 @@ export const defaultPreferences = (): Preferences => ({
   shake: media('(prefers-reduced-motion: reduce)') ? 0 : 1,
   supersample: false,
   best: {},
+  clears: {},
+  sector: 'ambush-belt',
+  difficulty: 'normal',
+  volume: 0.7,
 });
+
+/** Version 1 defaults that version 2 moved to make room for weapons. */
+const V1_MOVED: Partial<Bindings> = {
+  throttleUp: ['KeyW', 'Pad:b7'],
+  throttleDown: ['KeyS', 'Pad:b6'],
+  boost: ['ShiftLeft', 'Mouse2', 'Pad:b0'],
+};
+
+/**
+ * Bring stored preferences up to date. Controls the player chose are kept; ones they never
+ * touched follow the new defaults; new actions get whichever of their defaults are still free.
+ */
+function migrate(raw: unknown): unknown {
+  if (typeof raw !== 'object' || raw === null || !('version' in raw) || raw.version !== 1) return raw;
+  const fallback = defaultPreferences();
+  const old = ('bindings' in raw ? raw.bindings : {}) as Partial<Bindings>;
+  const untouched = (a: Action) => V1_MOVED[a] !== undefined && JSON.stringify(old[a]) === JSON.stringify(V1_MOVED[a]);
+  const chosen = ACTIONS.filter((a) => Array.isArray(old[a]) && !untouched(a));
+  const taken = new Set(chosen.flatMap((a) => old[a]!));
+  const bindings = Object.fromEntries(
+    ACTIONS.map((a) => [a, chosen.includes(a) ? old[a] : fallback.bindings[a].filter((code) => !taken.has(code))]),
+  );
+  return { ...fallback, ...raw, version: 2, bindings };
+}
 
 /** Anything unreadable falls back to defaults: a bad preference must never stop the game. */
 export function parsePreferences(text: string | null): Preferences {
   const fallback = defaultPreferences();
   if (!text) return fallback;
   try {
-    const parsed = preferencesSchema.safeParse(JSON.parse(text));
-    return parsed.success ? parsed.data : fallback;
+    const parsed = preferencesSchema.safeParse(migrate(JSON.parse(text)));
+    if (!parsed.success) return fallback;
+    const prefs = parsed.data;
+    // Content can be renamed or removed between versions
+    if (!sectors.has(prefs.sector)) prefs.sector = fallback.sector;
+    if (!difficulties.has(prefs.difficulty)) prefs.difficulty = fallback.difficulty;
+    return prefs;
   } catch {
     return fallback;
   }

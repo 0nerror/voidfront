@@ -10,11 +10,12 @@ declare global {
   }
 }
 
-export const SECTOR = 'inner-approach';
+/** Everything the title offers, in order. */
+export const SECTORS = ['ambush-belt', 'inner-approach'] as const;
 export const SHIP = 'tcn-halberd';
 
-const toSettings = ({ bindings, sensitivity, invertPitch, recentre, autoLevel, view, shake, supersample }: Preferences): FlightSettings => ({
-  bindings, sensitivity, invertPitch, recentre, autoLevel, view, shake, supersample,
+const toSettings = ({ bindings, sensitivity, invertPitch, recentre, autoLevel, view, shake, supersample, volume, difficulty }: Preferences): FlightSettings => ({
+  bindings, sensitivity, invertPitch, recentre, autoLevel, view, shake, supersample, volume, difficulty,
 });
 
 /** Creates the engine for a canvas, wires it to the stores, and tears it down again. */
@@ -26,22 +27,30 @@ export function useFlightGame(canvasRef: RefObject<HTMLCanvasElement | null>): F
     const params = new URLSearchParams(location.search);
     const capture = params.has('capture');
     const preferences = usePreferences.getState();
-    useFlight.setState({ progress: 0, progressLabel: 'Starting', error: null, notice: null, phase: 'title', stats: null });
+    useFlight.setState({ progress: 0, progressLabel: 'Starting', error: null, notice: null, result: null, phase: 'title', stats: null });
     const fail = (error: string) => useFlight.setState({ error });
     let engine: FlightGame;
     try {
       engine = new FlightGame(
         canvas,
-        SECTOR,
+        SECTORS,
+        capture ? (params.get('sector') ?? SECTORS[0]) : preferences.prefs.sector,
         SHIP,
         toSettings(preferences.prefs),
-        preferences.prefs.best[SECTOR] ?? null,
+        preferences.prefs.best,
         {
           onProgress: (progress, progressLabel) => useFlight.setState({ progress, progressLabel }),
           onPhase: (phase) => useFlight.setState({ phase }),
           onView: (view) => preferences.set({ view }),
           onNotice: (notice) => useFlight.setState({ notice }),
-          onBest: (splits) => preferences.set({ best: { ...usePreferences.getState().prefs.best, [SECTOR]: splits } }),
+          onBest: (sector, splits) => preferences.set({ best: { ...usePreferences.getState().prefs.best, [sector]: splits } }),
+          onResult: (sector, difficulty, result) => {
+            const { clears } = usePreferences.getState().prefs;
+            const previous = clears[sector]?.[difficulty];
+            const record = result.won && (previous === undefined || result.time < previous);
+            if (record) preferences.set({ clears: { ...clears, [sector]: { ...clears[sector], [difficulty]: result.time } } });
+            useFlight.setState({ result: { ...result, sector, difficulty, record } });
+          },
           onStats: (stats) => useFlight.setState({ stats }),
         },
         capture ? { adaptive: false, nebulaSize: Number(params.get('nebula') ?? 768) } : {},

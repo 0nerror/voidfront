@@ -17,7 +17,8 @@ export interface CourseEvents {
 
 /** Place a sector's gates in world space, facing along the line that joins them. */
 export function layoutGates(sector: SectorDef): NavGate[] {
-  const positions = sector.course.gates.map((g) => {
+  const gates = sector.course?.gates ?? [];
+  const positions = gates.map((g) => {
     const p = new Vector3().fromArray(g.position);
     if (!g.anchor) return p;
     const ship = sector.ships.find((s) => s.id === g.anchor)!;
@@ -28,7 +29,7 @@ export function layoutGates(sector: SectorDef): NavGate[] {
     const after = positions[Math.min(positions.length - 1, i + 1)]!;
     const into = position.clone().sub(before).normalize();
     const out = after.clone().sub(position).normalize();
-    return { position, normal: into.add(out).normalize(), radius: sector.course.gates[i]!.radius };
+    return { position, normal: into.add(out).normalize(), radius: gates[i]!.radius };
   });
 }
 
@@ -37,8 +38,8 @@ export function poseOf(rotationDeg: readonly [number, number, number]): Quaterni
   return new Quaternion().setFromEuler(new Euler(x, y, z));
 }
 
-export const courseLine = (gates: readonly NavGate[], spawn: Vector3): CatmullRomCurve3 =>
-  new CatmullRomCurve3([spawn.clone(), ...gates.map((g) => g.position)], false, 'centripetal');
+export const courseLine = (points: readonly Vector3[], spawn: Vector3): CatmullRomCurve3 =>
+  new CatmullRomCurve3([spawn.clone(), ...points], false, 'centripetal');
 
 /**
  * Timed run. There is no mode to enter: crossing gate one starts the clock, whenever the
@@ -58,7 +59,7 @@ export class NavCourse {
 
   constructor(
     readonly gates: NavGate[],
-    private readonly medals: SectorDef['course']['medals'],
+    private readonly medals: NonNullable<SectorDef['course']>['medals'],
     private readonly events: CourseEvents,
   ) {}
 

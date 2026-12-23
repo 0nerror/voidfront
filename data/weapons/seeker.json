@@ -1,0 +1,20 @@
+{
+  "id": "seeker",
+  "name": "Seeker",
+  "kind": "missile",
+  "sound": "missile",
+  "guidance": "seeking",
+  "damage": 75,
+  "shieldFactor": 1.0,
+  "hullFactor": 1.0,
+  "blastRadius": 16,
+  "fuse": 7,
+  "speed": 330,
+  "acceleration": 260,
+  "turnRateDeg": 78,
+  "life": 7,
+  "lockSeconds": 1.3,
+  "lockConeDeg": 16,
+  "lockRange": 1500,
+  "reloadSeconds": 0.7
+}

@@ -1,7 +1,7 @@
 {
   "name": "voidfront",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,7 +9,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "smoke": "node scripts/smoke-flight.mjs",
+    "balance": "for p in normal hard elite; do BALANCE=$p vitest run tests/ai.test.ts -t balance & done; wait",
+    "smoke": "node scripts/smoke-flight.mjs && node scripts/smoke-fight.mjs",
     "smoke:lab": "node scripts/smoke.mjs",
     "capture": "node scripts/capture.mjs",
     "capture:flight": "node scripts/capture-flight.mjs"

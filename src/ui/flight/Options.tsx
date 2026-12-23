@@ -19,8 +19,14 @@ const LABELS: Record<Action, string> = {
   fullStop: 'Full stop',
   boost: 'Boost (hold)',
   glide: 'Glide (hold)',
+  firePrimary: 'Fire guns',
+  fireSecondary: 'Fire missile',
+  decoy: 'Drop flare',
+  cycleSecondary: 'Change missile type',
+  targetAhead: 'Target ahead',
+  targetNext: 'Next target',
   toggleView: 'Switch view',
-  restart: 'Restart the run',
+  restart: 'Restart',
   pause: 'Pause',
 };
 
@@ -62,6 +68,9 @@ export function Options({ game, onClose }: { game: FlightGame; onClose(): void }
               {stats.fps.toFixed(0)} fps, {stats.drawCalls} draws, {stats.width}×{stats.height}
             </p>
           )}
+        </Group>
+        <Group title="Sound">
+          <Slider label="Volume" value={prefs.volume} min={0} max={1} onChange={(volume) => set({ volume })} />
         </Group>
         <Group title="Controls">
           <p className="note">Pick a row, then press a key, mouse button or gamepad control. Esc cancels.</p>

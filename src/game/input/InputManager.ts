@@ -1,7 +1,7 @@
 import { ACTIONS, inputCode, type Action, type Bindings } from '@/data/schemas';
 import type { Disposable } from '../core/Disposer';
 import { clamp, damp } from '../core/math';
-import type { FlightControls } from '../physics/FlightModel';
+import type { PilotControls } from '../combat/Craft';
 import { actionsFor, actionValue, readPad, shapeStick, type PadSnapshot } from './bindings';
 
 export interface InputSettings {
@@ -27,7 +27,7 @@ const MOUSE_SPIKE = 160;
 const TOUCH_THROW = 74;
 
 /**
- * Turns keyboard, mouse, gamepad and touch into FlightControls. The mouse is a virtual
+ * Turns keyboard, mouse, gamepad and touch into PilotControls. The mouse is a virtual
  * stick: captured, movement pushes it; uncaptured (an embedded page may refuse capture),
  * the cursor's offset from the centre of the view is the stick, so flying always works.
  */
@@ -127,7 +127,7 @@ export class InputManager implements Disposable {
   }
 
   /** Fill in this step's controls and move the throttle lever. */
-  sample(out: FlightControls, dt: number): FlightControls {
+  sample(out: PilotControls, dt: number): PilotControls {
     const v = (a: Action) => (this.virtual.has(a) ? 1 : actionValue(this.settings.bindings, a, this.read));
     if (this.settings.recentre && !this.touch) {
       this.stick.x = damp(this.stick.x, 0, 2.2, dt);
@@ -142,6 +142,9 @@ export class InputManager implements Disposable {
     out.throttle = this.lever;
     out.boost = v('boost') > 0.5;
     out.glide = v('glide') > 0.5;
+    out.firePrimary = v('firePrimary') > 0.4;
+    out.fireSecondary = v('fireSecondary') > 0.4;
+    out.decoy = v('decoy') > 0.5;
     return out;
   }
 

@@ -10,6 +10,18 @@ export interface HudMark {
   angle: number;
 }
 
+export type ContactKind = 'hostile' | 'target' | 'missile' | 'gate';
+
+/** A blip on the scope: the centre is dead ahead, the rim directly behind. Each -1..1. */
+export interface HudContact {
+  x: number;
+  y: number;
+  kind: ContactKind;
+}
+
+export const MAX_CONTACTS = 12;
+export const MAX_BRACKETS = 6;
+
 /** Everything the HUD shows, rewritten in place every frame so the HUD never allocates. */
 export interface HudFrame {
   speed: number;
@@ -26,7 +38,23 @@ export interface HudFrame {
   gate: HudMark;
   gateDistance: number;
   stick: { x: number; y: number; shown: boolean };
-  course: { state: CourseState; elapsed: number; next: number; total: number; delta: number | null };
+  course: { shown: boolean; state: CourseState; elapsed: number; next: number; total: number; delta: number | null };
+  target: { shown: boolean; mark: HudMark; distance: number; shield: number; hull: number; name: string; /** 0..1 */ lock: number };
+  /** Where to aim. `hot` once the guns can swing onto it. */
+  lead: { shown: boolean; mark: HudMark; hot: boolean };
+  /** Hostiles other than the target. Only the first `brackets` are live. */
+  others: HudMark[];
+  brackets: number;
+  /** Only the first `blips` are live. */
+  contacts: HudContact[];
+  blips: number;
+  missiles: { incoming: number; nearest: number };
+  arms: { energy: number; name: string; ammo: number; seeking: boolean; decoys: number };
+  fight: { shown: boolean; wave: number; waves: number; left: number; time: number; kills: number; total: number };
+  /** Count up on every hit landed, kill scored and hit taken, for the HUD to notice. */
+  hits: number;
+  kills: number;
+  wounds: number;
 }
 
 const mark = (): HudMark => ({ x: 0.5, y: 0.5, onScreen: true, angle: 0 });
@@ -35,12 +63,20 @@ export const createHudFrame = (): HudFrame => ({
   speed: 0, throttle: 0, boost: 1, boosting: false, gliding: false, shield: 1, hull: 1, alive: true, outOfBounds: false,
   nose: mark(), drift: mark(), gate: mark(), gateDistance: 0,
   stick: { x: 0, y: 0, shown: false },
-  course: { state: 'waiting', elapsed: 0, next: 0, total: 0, delta: null },
+  course: { shown: false, state: 'waiting', elapsed: 0, next: 0, total: 0, delta: null },
+  target: { shown: false, mark: mark(), distance: 0, shield: 0, hull: 0, name: '', lock: 0 },
+  lead: { shown: false, mark: mark(), hot: false },
+  others: Array.from({ length: MAX_BRACKETS }, mark), brackets: 0,
+  contacts: Array.from({ length: MAX_CONTACTS }, () => ({ x: 0, y: 0, kind: 'hostile' as ContactKind })), blips: 0,
+  missiles: { incoming: 0, nearest: 0 },
+  arms: { energy: 1, name: '', ammo: 0, seeking: false, decoys: 0 },
+  fight: { shown: false, wave: 0, waves: 0, left: 0, time: 0, kills: 0, total: 0 },
+  hits: 0, kills: 0, wounds: 0,
 });
 
 /** Off-screen marks stop short of the clock and gauges. */
 const EDGE_X = 0.86;
-const EDGE_Y = 0.62;
+const EDGE_Y = 0.48;
 const view = new Vector3();
 
 export function projectMark(world: Vector3, camera: PerspectiveCamera, out: HudMark): HudMark {

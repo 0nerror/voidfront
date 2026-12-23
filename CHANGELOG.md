@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.3.0: Phase 3, combat
+
+### Added
+- Dogfight in the outer belt: three waves of Dominion interceptors, five difficulties, debrief, best times.
+- VI-9 Falx interceptor.
+- Pulse and heavy lasers with travel time, a gun capacitor, seeking missiles, rockets and flares.
+- Target selection, missile lock, lead ring, target health, contact markers, scope, missile warning, hit marks.
+- Enemy pilots that form up, take turns attacking, evade, dodge missiles, drop flares, withdraw and use the
+  same flight model, energy and ammunition as the player.
+- Synthesised, positional sound with a volume control.
+- Shield rings, hit sparks, muzzle flashes, damage smoke, missile trails and two-stage ship explosions.
+- Weapon controls for mouse, keyboard, gamepad and touch.
+- Headless combat and AI tests, `npm run balance`, and a browser playthrough of the dogfight.
+
+### Changed
+- The title offers the dogfight and the time trial, each with its own scene behind the menu.
+- Boost is no longer on the right mouse button, and the gamepad throttle moved to the right stick, to make
+  room for weapons. Saved controls and best times carry over; controls you had changed are kept.
+- `FlightSim` became `SectorSim`, which holds any number of ships.
+
 ## 0.2.0: Phase 2, flight
 
 ### Added

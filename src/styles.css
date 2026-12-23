@@ -187,6 +187,72 @@ kbd { font: 700 14px/1 'Saira Condensed', sans-serif; opacity: 0.6; }
 .notice h2 { font-size: 92px; color: var(--medal, var(--paper)); text-shadow: none; }
 .notice-bad h2 { color: var(--signal); }
 
+/* ---------------------------------------------------------------- combat */
+.tabs, .levels { display: flex; gap: 6px; }
+.menu .tabs button, .menu .levels button, .debrief .levels button { flex: 1; padding: 0 6px; text-align: center; }
+.menu .tabs button { font-size: 20px; }
+.menu .levels button, .debrief .levels button { min-height: 44px; font-size: 16px; }
+.ui .tabs button[aria-pressed='true'], .ui .levels button[aria-pressed='true'] { background: var(--paper); color: var(--ink); }
+.best { justify-self: start; padding: 4px 12px; background: var(--plate); border: 3px solid var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.mark-target { color: #ff5a3c; }
+.mark-target .line { stroke: #ff5a3c; }
+.mark-target .lock { stroke-dasharray: var(--lock, 0) 1; transform: rotate(-90deg); }
+.mark-target .ink .lock { opacity: min(1, calc(var(--lock, 0) * 20)); }
+.mark-target .line .lock { stroke: #ffe14a; opacity: min(1, calc(var(--lock, 0) * 20)); }
+.mark-target.locked .line .lock { stroke: #ff3d2a; }
+.mark-other { color: #ff9a7c; }
+.mark-other .line { stroke: #ff9a7c; }
+.mark-other .ink { stroke-width: 5; }
+.mark-other .line { stroke-width: 2; }
+.mark-target .arrow, .mark-other .arrow { display: none; transform: rotate(var(--turn, 0)); }
+.mark-target.off .arrow, .mark-other.off .arrow { display: block; }
+.mark-target.off .box, .mark-target.off .lock, .mark-other.off .box { display: none; }
+.mark-lead { color: #ffe14a; }
+.mark-lead .line { stroke: #ffe14a; }
+.mark-lead.hot { color: #ff3d2a; }
+.mark-lead.hot .line { stroke: #ff3d2a; stroke-width: 3.6; }
+.mark-hit { color: var(--paper); }
+.mark-hit.kill .line { stroke: #ff5a3c; stroke-width: 4; }
+.target-tag { position: absolute; left: -60px; top: 34px; width: 120px; display: grid; justify-items: center; font-weight: 700; font-size: 15px; line-height: 1.15; color: #ffb39e; text-shadow: 0 0 3px var(--ink), 0 0 3px var(--ink), 0 0 3px var(--ink); }
+.target-tag > i { display: block; width: 58px; height: 7px; margin-top: 2px; background: rgb(20 18 43 / 0.82); border: 1.5px solid var(--ink); }
+.target-tag > i i { display: block; height: 100%; transform-origin: left; background: var(--sky); }
+.target-tag .bar-hull i { background: #ff7a5c; }
+.wound { position: absolute; inset: 0; opacity: 0; box-shadow: inset 0 0 120px 24px rgb(255 40 20 / 0.75); }
+.scope { position: absolute; left: 24px; bottom: 172px; width: 124px; height: 124px; }
+.target-tag.off b, .target-tag.off > i { display: none; }
+.ui .notice-brief { top: 96px; font-size: 18px; }
+.ui .notice-brief h2 { font-size: 46px; margin-bottom: 2px; }
+.arms { display: flex; justify-content: space-between; gap: 10px; font-size: 17px; }
+.arms b { font-weight: 700; }
+.meter-energy i { background: #ff8b3d; }
+.phase-paused .target-tag, .phase-paused .scope, .phase-paused .alert, .phase-paused .wound { visibility: hidden; }
+
+.debrief { position: absolute; left: 24px; top: 50%; translate: 0 -50%; width: min(400px, calc(100% - 48px)); max-height: calc(100% - 28px); overflow-y: auto; display: grid; gap: 8px; pointer-events: auto !important; }
+.debrief h2 { font: 900 76px/0.85 'Saira Extra Condensed', Impact, sans-serif; text-transform: uppercase; -webkit-text-stroke: 7px var(--ink); paint-order: stroke fill; transform: skewX(-9deg); margin: 8px 0 6px 8px; color: #ffc93c; }
+.debrief.lost h2 { color: var(--signal); }
+.debrief dl { margin: 0; padding: 8px 16px; background: var(--plate); border: 3px solid var(--ink); }
+.debrief dl div { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+.debrief dt { color: #b9b2d3; }
+.debrief dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.debrief button { min-height: 48px; padding: 0 18px; border: 3px solid var(--ink); background: var(--plate); font-weight: 700; font-size: 18px; text-align: left; }
+.debrief button:hover { background: #2d2957; }
+
+@media (pointer: coarse) {
+  .touch-top { position: absolute; left: 10px; top: 10px; display: flex; gap: 6px; }
+  .touch-top button { min-width: 56px; min-height: 46px; padding: 0 8px; border: 3px solid var(--ink); background: rgb(20 18 43 / 0.82); font-weight: 700; }
+}
+@media (max-width: 860px) {
+  .scope { left: auto; right: 12px; bottom: auto; top: 12px; width: 84px; height: 84px; }
+  .debrief { left: 14px; width: calc(100% - 28px); }
+  .debrief h2 { font-size: 60px; }
+}
+@media (max-height: 560px) {
+  .debrief h2 { font-size: 44px; }
+  .debrief dl div { padding: 0; }
+  .debrief button { min-height: 44px; }
+}
+
 .touch { display: none; }
 @media (pointer: coarse) {
   .touch { display: block; position: absolute; inset: 0; }
@@ -234,3 +300,17 @@ kbd { font: 700 14px/1 'Saira Condensed', sans-serif; opacity: 0.6; }
   .touch-buttons { bottom: 14px; right: 50%; translate: 50% 0; grid-auto-flow: column; grid-template-columns: none; }
 }
 @media (prefers-reduced-motion: reduce) { .notice { animation: none; } }
+@media (pointer: coarse) and (max-width: 600px) {
+  .clock { top: 66px; }
+  .scope { top: 66px; }
+  .ui .notice-brief { top: 150px; }
+  .gauge-hull { width: 47%; }
+  .arms { gap: 6px; font-size: 15px; white-space: nowrap; }
+  .touch-buttons { bottom: 172px; }
+  .touch-top { right: 10px; }
+  .touch-top button { flex: 1; min-width: 0; padding: 0 2px; }
+}
+@media (max-height: 560px) {
+  .debrief { width: 400px; gap: 5px; }
+  .debrief dl { padding: 4px 14px; line-height: 1.25; }
+}

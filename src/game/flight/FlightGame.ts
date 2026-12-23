@@ -1,27 +1,26 @@
-import { Color, Mesh, Quaternion, Vector3 } from 'three';
-import { environments, factions, sectors, ships } from '@/data/registry';
-import type { Action, SectorDef, ShipDef } from '@/data/schemas';
+import { Mesh, Vector3 } from 'three';
+import { difficulties, doctrines, environments, factions, sectors, ships } from '@/data/registry';
+import type { Action, ShipDef } from '@/data/schemas';
+import { FighterBrain } from '../ai/FighterBrain';
+import { AudioDirector } from '../audio/AudioDirector';
+import { neutralPilot } from '../combat/Craft';
+import type { EncounterResult, SimEvent } from '../combat/events';
 import type { Disposable } from '../core/Disposer';
 import { GameLoop, type LoopClient } from '../core/GameLoop';
-import { clamp, damp } from '../core/math';
-import { PUFF_FIRE } from '../effects/EffectsSystem';
-import { ShipVisual } from '../entities/ShipVisual';
-import { AsteroidField } from '../environment/AsteroidField';
-import { GATE_NEXT, NavGateVisuals } from '../environment/NavGateVisuals';
+import { Random } from '../core/random';
 import { InputManager, type InputSettings } from '../input/InputManager';
-import { neutralControls } from '../physics/FlightModel';
+import type { ShipModel } from '../models/ShipModel';
 import type { Shot } from '../rendering/camera/CameraRig';
 import { ToonMaterial } from '../rendering/materials/ToonMaterial';
-import { buildSectorWorld } from '../world/buildSectorWorld';
-import type { RockField } from '../world/RockField';
+import { SectorScene, shipsIn } from '../sector/SectorScene';
 import { breathe, DEFAULT_STYLE, SpaceStage, type Progress, type StageOptions, type StageStats } from '../world/SpaceStage';
 import { autoLevel } from './assists';
 import { Autopilot } from './Autopilot';
-import { FlightSim, type SimEvent } from './FlightSim';
-import { createHudFrame, projectMark, type HudFrame } from './HudFrame';
-import { poseOf, type Medal } from './NavCourse';
+import type { HudFrame } from './HudFrame';
+import { HudWriter } from './HudWriter';
+import type { Medal } from './NavCourse';
 
-export type FlightPhase = 'title' | 'flying' | 'paused';
+export type FlightPhase = 'title' | 'flying' | 'paused' | 'debrief';
 export type FlightView = 'chase' | 'cockpit';
 
 export interface FlightSettings extends InputSettings {
@@ -29,119 +28,115 @@ export interface FlightSettings extends InputSettings {
   view: FlightView;
   shake: number;
   supersample: boolean;
+  /** 0..1 */
+  volume: number;
+  /** Difficulty id. Takes effect at the next launch. */
+  difficulty: string;
 }
 
-export interface FlightNotice {
-  kind: 'finish' | 'destroyed' | 'recalled';
-  time?: number;
-  medal?: Medal | null;
-  record?: boolean;
-}
+export type FlightNotice =
+  | { kind: 'finish'; time: number; medal: Medal | null; record: boolean }
+  | { kind: 'wave'; wave: number; waves: number; count: number }
+  | { kind: 'destroyed' | 'recalled' | 'resupply' };
 
 export interface FlightHooks {
   onProgress: Progress;
   onPhase(phase: FlightPhase): void;
   onView(view: FlightView): void;
   onNotice(notice: FlightNotice | null): void;
-  onBest(splits: number[]): void;
+  /** A new best course run in this sector, as split times. */
+  onBest(sector: string, splits: number[]): void;
+  /** A fight ended. */
+  onResult(sector: string, difficulty: string, result: EncounterResult): void;
   onStats(stats: StageStats): void;
 }
 
-const SHIELD_TINT = new Color('#6fd8ff');
-const SPARK_TINT = new Color('#ffb45a');
-const NOSE_RANGE = 900;
+const DEMO_DOCTRINE = 'terran-wing';
 
 /** Composition root of the flyable game. Owns the loop; React only calls its methods. */
 export class FlightGame implements LoopClient, Disposable {
   readonly loop: GameLoop;
   readonly input: InputManager;
-  readonly hud: HudFrame = createHudFrame();
   /** Called after each rendered frame, for a HUD that writes to the page directly. */
   onFrame: ((hud: HudFrame) => void) | null = null;
-  readonly sim: FlightSim;
+  readonly audio = new AudioDirector();
+  private readonly writer = new HudWriter();
   private readonly stage: SpaceStage;
   private readonly ship: ShipDef;
-  private readonly sector: SectorDef;
-  private readonly controls = neutralControls();
-  private readonly demo = new Autopilot(0.62);
+  private readonly controls = neutralPilot();
+  private readonly scenes = new Map<string, SectorScene>();
+  private scene!: SectorScene;
   private phase: FlightPhase = 'title';
   private ready = false;
-  private player!: ShipVisual;
   private cockpit: Mesh | null = null;
-  private rocks!: RockField;
-  private asteroids!: AsteroidField;
-  private gates!: NavGateVisuals;
-  private lean = 0;
   private scripted = false;
-  private pilot: Autopilot | null = null;
-  private readonly capital = new Vector3();
-  private readonly position = new Vector3();
-  private readonly attitude = new Quaternion();
-  private readonly roll = new Quaternion();
-  private readonly v = new Vector3();
+  private racer: Autopilot | null = new Autopilot(0.62);
+  private fighter: FighterBrain | null = null;
 
   constructor(
     canvas: HTMLCanvasElement,
-    sectorId: string,
+    /** Sectors to load. They share one environment, so changing between them is instant. */
+    private readonly sectorIds: readonly string[],
+    private selected: string,
     shipId: string,
     private settings: FlightSettings,
-    best: number[] | null,
+    private readonly best: Readonly<Record<string, number[]>>,
     private readonly hooks: FlightHooks,
     options: StageOptions = {},
   ) {
-    this.sector = sectors.get(sectorId);
     this.ship = ships.get(shipId);
-    this.sim = new FlightSim(this.ship, this.sector);
-    if (best?.length === this.sim.gates.length) this.sim.course.best = best;
-    this.stage = new SpaceStage(canvas, environments.get(this.sector.environment), options);
+    this.stage = new SpaceStage(canvas, environments.get(sectors.get(selected).environment), options);
     this.input = new InputManager(canvas, settings, { onAction: (a) => this.act(a), onInterrupted: () => this.pause() });
     this.loop = new GameLoop(this);
   }
 
+  get sim(): SectorScene['sim'] {
+    return this.scene.sim;
+  }
+
+  get hud(): HudFrame {
+    return this.writer.frame;
+  }
+
   async load(): Promise<void> {
-    const { stage, sector, ship, hooks } = this;
-    const { shared, world } = stage.pipeline;
-    const hostile = sector.ships[0] ? ships.get(sector.ships[0].ship).faction : ship.faction;
+    const { stage, ship, hooks } = this;
+    const defs = this.sectorIds.map((id) => sectors.get(id));
+    const others = [...new Set(defs.flatMap(shipsIn))];
+    const hostile = others[0]?.faction ?? ship.faction;
     if (!(await stage.load({ debris: hostile, missile: ship.faction }, (f, label) => hooks.onProgress(f * 0.5, label)))) return;
 
     hooks.onProgress(0.55, 'Laying down hulls');
     await breathe();
-    const faction = factions.get(ship.faction);
-    const model = await stage.models.load(ship);
-    const placed = await Promise.all(sector.ships.map((s) => stage.models.load(ships.get(s.ship))));
+    const models = new Map<string, ShipModel>();
+    for (const def of [ship, ...others]) models.set(def.id, await stage.models.load(def));
     if (stage.disposed) return;
-    this.player = stage.disposer.add(new ShipVisual(shared, ship, model, faction, { objectId: 1 }));
-    world.add(this.player.root);
     this.addCockpit();
-    sector.ships.forEach((s, i) => {
-      const def = ships.get(s.ship);
-      const visual = stage.disposer.add(new ShipVisual(shared, def, placed[i]!, factions.get(def.faction), { objectId: 16 + i }));
-      visual.root.position.fromArray(s.position);
-      visual.root.quaternion.copy(poseOf(s.rotationDeg));
-      visual.setEngines(s.throttle, 0);
-      world.add(visual.root);
-      if (i === 0) this.capital.copy(visual.root.position);
-    });
-
-    hooks.onProgress(0.75, 'Charting the belt');
-    await breathe();
-    if (stage.disposed) return;
-    this.rocks = stage.disposer.add(buildSectorWorld(this.sim, (s) => placed[sector.ships.indexOf(s)]!));
-    this.asteroids = stage.disposer.add(new AsteroidField(shared, environments.get(sector.environment).asteroids.rock, this.rocks));
-    this.gates = stage.disposer.add(new NavGateVisuals(shared, this.sim.gates));
-    world.add(this.asteroids.group, this.gates.group);
+    for (const [i, def] of defs.entries()) {
+      hooks.onProgress(0.65 + (0.25 * i) / defs.length, `Charting the ${def.name.toLowerCase()}`);
+      await breathe();
+      if (stage.disposed) return;
+      const scene = stage.disposer.add(new SectorScene(stage, def, ship, models, difficulties.get(this.settings.difficulty)));
+      const best = this.best[def.id];
+      if (scene.sim.course && best?.length === scene.sim.gates.length) scene.sim.course.best = best;
+      this.scenes.set(def.id, scene);
+      stage.pipeline.world.add(scene.group);
+    }
 
     hooks.onProgress(0.92, 'Warming the shaders');
     await breathe();
     if (stage.disposed) return;
-    stage.applyLighting(sector.lighting);
     stage.applyStyle(DEFAULT_STYLE);
     this.ready = true;
     this.apply(this.settings);
-    stage.primeEffects(this.sim.flight.position);
-    if (this.cockpit) this.cockpit.visible = true;
-    this.render(1, 0);
-    stage.effects.clear();
+    // Draw every scene once with everything showing, so nothing compiles mid-fight
+    for (const id of [...this.sectorIds.filter((s) => s !== this.selected), this.selected]) {
+      this.show(id);
+      const { position, quaternion } = this.sim.player.flight;
+      for (const c of this.sim.crafts) c.place(position.clone().setY(position.y + c.id * 8), quaternion.clone(), 0);
+      stage.primeEffects(position);
+      if (this.cockpit) this.cockpit.visible = true;
+      this.draw(1, 0);
+    }
     this.enterTitle();
     hooks.onProgress(1, 'Ready');
   }
@@ -152,22 +147,30 @@ export class FlightGame implements LoopClient, Disposable {
     const view = this.settings.view;
     this.settings = settings;
     this.input.configure(settings);
+    this.audio.volume = settings.volume;
     this.stage.rig.shakeScale = settings.shake;
     this.stage.setQuality(settings.supersample ? 1.5 : 1);
-    if (this.ready && settings.view !== view && this.phase !== 'title') this.frame();
+    if (this.ready && settings.view !== view && this.playing) this.frame();
   }
 
   resize(width: number, height: number, dpr: number): void {
     this.stage.resize(width, height, dpr);
   }
 
+  /** Choose which sector the title shows and Fly starts. */
+  select(sectorId: string): void {
+    if (!this.ready || this.phase !== 'title' || sectorId === this.selected) return;
+    this.show(sectorId);
+    this.enterTitle();
+  }
+
   /** Take the controls at the start line. */
   fly(): void {
     if (!this.ready) return;
-    this.sim.restart();
-    this.stage.effects.clear();
+    this.audio.unlock();
+    this.begin(this.settings.difficulty);
+    this.racer = this.fighter = null;
     this.input.lever = 0.6;
-    this.hooks.onNotice(null);
     this.setPhase('flying');
     this.frame();
   }
@@ -180,97 +183,177 @@ export class FlightGame implements LoopClient, Disposable {
     if (this.phase === 'paused') this.setPhase('flying');
   }
 
-  /** Back to the title, where the autopilot flies the course behind the menu. */
+  /** Back to the title, where the computer flies behind the menu. */
   enterTitle(): void {
-    this.sim.restart();
-    this.stage.effects.clear();
-    this.hooks.onNotice(null);
+    this.begin('normal');
+    this.engagePilot(0.62, 'elite');
     this.setPhase('title');
     this.frame();
   }
 
-  /** Deterministic still for art review and tests: the autopilot flies for `seconds`. */
-  still(seconds: number, view: FlightView, nerve = 0.8): void {
+  /** Deterministic still for art review and tests: the computer flies for `seconds`. */
+  still(seconds: number, view: FlightView, nerve = 0.8, sectorId = this.selected): void {
     this.scripted = true;
     this.settings = { ...this.settings, view };
+    if (sectorId !== this.selected) this.show(sectorId);
     this.fly();
-    this.pilot = new Autopilot(nerve);
+    this.engagePilot(nerve, 'elite');
     for (let t = 0; t < seconds; t += this.loop.step) {
       this.fixedUpdate(this.loop.step);
       this.present(1, this.loop.step);
     }
-    this.render(1, 0);
-    this.pilot = null;
+    this.render(1, this.loop.step);
   }
 
   // ---------------------------------------------------------------- loop client
 
   fixedUpdate(dt: number): void {
     if (!this.ready || this.phase === 'paused') return;
-    const { sim, controls } = this;
-    this.stage.pipeline.shared.frame.uTime.value += dt;
-    const auto = this.phase === 'title' ? this.demo : this.pilot;
-    if (auto) auto.steer(sim.flight, sim.gates[sim.course.next]!.position, controls);
-    else {
+    const { sim, controls, stage } = this;
+    stage.pipeline.shared.frame.uTime.value += dt;
+    if (this.fighter) {
+      this.fighter.think(dt, sim.world, sim.sector.boundary);
+      Object.assign(controls, sim.player.controls);
+    } else if (this.racer && sim.course) {
+      Object.assign(controls, neutralPilot());
+      this.racer.steer(sim.player.flight, sim.gates[sim.course.next]!.position, controls);
+    } else {
       this.input.sample(controls, dt);
-      if (this.settings.autoLevel) autoLevel(controls, sim.flight.quaternion);
+      if (this.settings.autoLevel) autoLevel(controls, sim.player.flight.quaternion);
     }
-    sim.step(controls, dt);
-    for (const event of sim.drain()) this.react(event);
-    this.rocks.update(dt, sim.flight.position);
-    this.stage.effects.update(dt);
-    this.stage.backdrop.update(dt);
+    for (const event of this.scene.step(controls, dt)) this.react(event);
+    stage.effects.update(dt);
+    stage.backdrop.update(dt);
   }
 
   render(alpha: number, frameDt: number): void {
     if (!this.ready) return;
     if (!this.scripted) this.input.poll();
-    const { stage, phase } = this;
-    const { pipeline } = stage;
-    this.present(alpha, phase === 'paused' ? 0 : frameDt);
-    this.asteroids.sync();
-    stage.effects.sync(phase === 'paused' ? 0 : (alpha - 1) * this.loop.step);
-    pipeline.shadows.setFocus(0, this.position);
-    pipeline.shadows.setFocus(1, this.capital);
-    pipeline.speedLines = phase === 'title' ? 0 : Math.max(0, this.sim.flight.boostBlend - 0.25) * 0.9;
-    pipeline.render(stage.rig.camera);
-    if (phase !== 'title') this.updateHud(alpha);
-    const stats = stage.track(frameDt);
+    this.draw(alpha, frameDt);
+    const { rig } = this.stage;
+    this.audio.update(frameDt, this.sim, rig.camera.position, rig.camera.quaternion, this.phase === 'flying');
+    if (this.playing) {
+      this.writer.write(this.scene, this.input, rig.camera, frameDt, this.phase === 'flying' ? alpha * this.loop.step : 0);
+      this.onFrame?.(this.hud);
+    }
+    const stats = this.stage.track(frameDt);
     if (stats) this.hooks.onStats(stats);
   }
 
   dispose(): void {
     this.loop.stop();
     this.input.dispose();
+    this.audio.dispose();
     this.stage.dispose();
   }
 
   // -------------------------------------------------------------------- private
 
+  /** In the pilot's seat, whether or not time is moving. */
+  private get playing(): boolean {
+    return this.phase === 'flying' || this.phase === 'paused';
+  }
+
   private setPhase(phase: FlightPhase): void {
     this.phase = phase;
+    this.audio.silent = phase === 'title' || phase === 'paused';
     if (!this.scripted) this.input.setFlying(phase === 'flying');
     this.hooks.onPhase(phase);
   }
 
+  /** Make one sector the visible, running one. */
+  private show(sectorId: string): void {
+    this.selected = sectorId;
+    for (const [id, scene] of this.scenes) scene.group.visible = id === sectorId;
+    this.scene = this.scenes.get(sectorId)!;
+    this.stage.applyLighting(this.scene.sector.lighting);
+    if (this.cockpit) this.scene.player.root.add(this.cockpit);
+  }
+
+  private begin(difficulty: string): void {
+    this.sim.restart(difficulties.get(difficulty));
+    this.stage.effects.clear();
+    this.hooks.onNotice(null);
+  }
+
+  /** Hand the player's ship to the computer. */
+  private engagePilot(nerve: number, skill: string): void {
+    this.racer = this.fighter = null;
+    if (this.sim.course) this.racer = new Autopilot(nerve);
+    else {
+      this.fighter = new FighterBrain(this.sim.player, doctrines.get(DEMO_DOCTRINE), difficulties.get(skill), new Random(9));
+      this.fighter.cleared = true;
+    }
+  }
+
   private act(action: Action): void {
+    const { sim } = this;
     if (this.phase === 'title') return;
     if (action === 'pause') {
       if (this.phase === 'paused') this.resume();
       else this.pause();
-    } else if (this.phase !== 'flying') return;
+    } else if (action === 'restart' && this.phase === 'debrief') this.fly();
+    else if (this.phase !== 'flying') return;
     else if (action === 'toggleView') this.hooks.onView(this.settings.view === 'chase' ? 'cockpit' : 'chase');
     else if (action === 'restart') this.fly();
+    else if (action === 'cycleSecondary') sim.player.arms.cycle();
+    else if (action === 'targetAhead') sim.targetAhead();
+    else if (action === 'targetNext') sim.targetNext();
+  }
+
+  private react(event: SimEvent): void {
+    const { sim, hooks } = this;
+    if (this.phase === 'title') {
+      if (event.type === 'finish') sim.course?.reset();
+      if (event.type === 'respawned') this.frame();
+      if (event.type === 'over') this.enterTitle();
+      return;
+    }
+    this.audio.react(event, sim);
+    this.writer.note(event, this.scene);
+    switch (event.type) {
+      case 'finish':
+        if (event.record && sim.course?.best && !this.scripted) hooks.onBest(this.selected, sim.course.best);
+        hooks.onNotice({ kind: 'finish', time: event.time, medal: event.medal, record: event.record });
+        break;
+      case 'wave':
+        hooks.onNotice({ kind: 'wave', wave: event.index + 1, waves: event.total, count: event.count });
+        break;
+      case 'resupply':
+        hooks.onNotice({ kind: 'resupply' });
+        break;
+      case 'destroyed':
+        if (event.craft === sim.player && this.phase === 'flying') hooks.onNotice({ kind: 'destroyed' });
+        break;
+      case 'respawned':
+        hooks.onNotice(null);
+        this.frame();
+        break;
+      case 'recalled':
+        hooks.onNotice({ kind: 'recalled' });
+        this.frame();
+        break;
+      case 'over':
+        if (this.phase !== 'flying') break;
+        hooks.onNotice(null);
+        if (this.scripted) break;
+        hooks.onResult(this.selected, this.settings.difficulty, event.result);
+        this.engagePilot(0.62, 'normal');
+        this.setPhase('debrief');
+        this.frame();
+        break;
+      default:
+    }
   }
 
   /** Cut the camera to wherever this phase and view put it. */
   private frame(): void {
-    this.stage.rig.setShot(this.phase === 'title' ? TITLE_SHOT : this.viewShot());
+    this.stage.rig.setShot(this.playing ? this.viewShot() : ORBIT);
   }
 
   private viewShot(): Shot {
     const c = this.ship.camera;
-    if (this.settings.view === 'cockpit') return { kind: 'cockpit', eye: this.player.model.cockpit, fov: c.cockpitFov };
+    if (this.settings.view === 'cockpit') return { kind: 'cockpit', eye: this.scene.player.model.cockpit, fov: c.cockpitFov };
     return {
       kind: 'chase',
       offset: new Vector3().fromArray(c.chaseOffset),
@@ -296,103 +379,34 @@ export class FlightGame implements LoopClient, Disposable {
     stage.disposer.add(material);
     this.cockpit = new Mesh(geometry, material);
     this.cockpit.frustumCulled = false;
-    this.player.root.add(this.cockpit);
-  }
-
-  private react(event: SimEvent): void {
-    const { effects, rig } = this.stage;
-    const { flight, course, gates } = this.sim;
-    if (this.phase === 'title') {
-      if (event.type === 'finish') this.sim.course.reset();
-      if (event.type === 'respawned') this.frame();
-      return;
-    }
-    switch (event.type) {
-      case 'gate': {
-        const gate = gates[event.index]!;
-        effects.burst(gate.position, 1, gate.radius * 0.95, gate.radius * 1.5, 0.45, GATE_NEXT, 0.8, gate.normal);
-        break;
-      }
-      case 'finish':
-        if (event.record && course.best && !this.scripted) this.hooks.onBest(course.best);
-        this.hooks.onNotice({ kind: 'finish', time: event.time, medal: event.medal, record: event.record });
-        break;
-      case 'impact': {
-        const force = clamp(event.speed / 90, 0, 1);
-        rig.addTrauma(0.2 + force * 0.6);
-        effects.burst(event.point, 0, 1 + force * 2, 3 + force * 6, 0.18, SPARK_TINT, 1);
-        if (event.shielded) effects.burst(flight.position, 1, 5, 12, 0.35, SHIELD_TINT, 0.8, event.normal);
-        for (let i = 0; i < 3 + force * 8; i++) {
-          this.v.randomDirection().multiplyScalar(4 + force * 14).addScaledVector(event.normal, 6);
-          effects.puff(PUFF_FIRE, event.point, this.v, 0.3, 0.6 + force, 0.5 + force * 0.4, 0.8);
-        }
-        break;
-      }
-      case 'destroyed':
-        effects.explosion(event.position, 9, undefined, event.velocity.multiplyScalar(0.12));
-        rig.addTrauma(1);
-        this.hooks.onNotice({ kind: 'destroyed' });
-        break;
-      case 'respawned':
-        this.hooks.onNotice(null);
-        this.frame();
-        break;
-      case 'recalled':
-        this.hooks.onNotice({ kind: 'recalled' });
-        this.frame();
-        break;
-    }
   }
 
   /** Pose everything the camera sees, without drawing it. */
   private present(alpha: number, dt: number): void {
-    const { sim, stage, player } = this;
-    const { flight } = sim;
-    const inside = this.phase !== 'title' && this.settings.view === 'cockpit' && sim.alive;
-    this.position.lerpVectors(sim.previous.position, flight.position, alpha);
-    this.attitude.slerpQuaternions(sim.previous.quaternion, flight.quaternion, alpha);
-    // Show the airframe leaning into yaw. Looks only: the simulation never sees it.
-    this.lean = inside ? 0 : damp(this.lean, clamp(flight.angularVelocity.y * 0.42, -0.4, 0.4), 6, dt);
-    player.root.position.copy(this.position);
-    player.root.quaternion.copy(this.attitude).multiply(this.roll.setFromAxisAngle(this.v.set(0, 0, 1), this.lean));
-    player.root.visible = sim.alive;
+    const { stage, scene } = this;
+    const { player } = scene;
+    const { flight } = player.craft;
+    const inside = this.playing && this.settings.view === 'cockpit' && player.craft.alive;
+    scene.present(alpha, dt, inside, this.phase !== 'title');
     player.exteriorVisible = !inside;
-    player.setEngines(flight.thrust, flight.boostBlend);
     if (this.cockpit) this.cockpit.visible = inside;
-    stage.rig.update(dt, { position: this.position, quaternion: this.attitude, boost: flight.boostBlend }, false);
+    stage.rig.update(dt, { position: player.position, quaternion: player.attitude, boost: flight.boostBlend }, false);
     stage.dust.setVelocity(flight.velocity, flight.boostBlend);
-    this.gates.group.visible = this.phase !== 'title';
-    this.gates.update(sim.course.next, dt);
   }
 
-  private updateHud(alpha: number): void {
-    const { hud, sim, input, controls } = this;
-    const { flight, course } = sim;
-    const { camera } = this.stage.rig;
-    hud.speed = flight.speed;
-    hud.throttle = controls.throttle;
-    hud.boost = flight.boostCharge;
-    hud.boosting = flight.boosting;
-    hud.gliding = controls.glide;
-    hud.shield = sim.shield / this.ship.durability.shield;
-    hud.hull = sim.hull / this.ship.durability.hull;
-    hud.alive = sim.alive;
-    hud.outOfBounds = sim.outOfBounds;
-    projectMark(flight.getForward(this.v).multiplyScalar(NOSE_RANGE).add(this.position), camera, hud.nose);
-    projectMark(this.v.copy(flight.velocity).setLength(NOSE_RANGE).add(this.position), camera, hud.drift);
-    const gate = sim.gates[course.next]!;
-    projectMark(gate.position, camera, hud.gate);
-    hud.gateDistance = gate.position.distanceTo(this.position);
-    hud.stick.x = input.stick.x;
-    hud.stick.y = input.stick.y;
-    hud.stick.shown = input.showsStick;
-    hud.course.state = course.state;
-    hud.course.elapsed = course.elapsed + (course.state === 'running' && this.phase === 'flying' ? alpha * this.loop.step : 0);
-    hud.course.next = course.next;
-    hud.course.total = sim.gates.length;
-    hud.course.delta = course.delta;
-    this.onFrame?.(hud);
+  private draw(alpha: number, frameDt: number): void {
+    const { stage, scene } = this;
+    const { pipeline } = stage;
+    const still = this.phase === 'paused';
+    const lag = still ? 0 : (alpha - 1) * this.loop.step;
+    this.present(alpha, still ? 0 : frameDt);
+    scene.sync(lag, stage.rig.camera.position);
+    stage.effects.sync(lag);
+    pipeline.shadows.setFocus(0, scene.player.position);
+    pipeline.shadows.setFocus(1, scene.landmark);
+    pipeline.speedLines = this.phase === 'title' ? 0 : Math.max(0, this.sim.player.flight.boostBlend - 0.25) * 0.9;
+    pipeline.render(stage.rig.camera);
   }
 }
 
-const TITLE_SHOT: Shot = { kind: 'orbit', distance: 27, yaw: 2.6, pitch: 0.16, fov: 46, minDistance: 20, maxDistance: 40, drift: 0.09 };
+const ORBIT: Shot = { kind: 'orbit', distance: 27, yaw: 2.6, pitch: 0.16, fov: 46, minDistance: 20, maxDistance: 40, drift: 0.09 };

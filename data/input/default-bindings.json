@@ -1,69 +1,26 @@
 {
   "id": "default",
   "bindings": {
-    "pitchUp": [
-      "ArrowUp",
-      "Pad:a1-"
-    ],
-    "pitchDown": [
-      "ArrowDown",
-      "Pad:a1+"
-    ],
-    "yawLeft": [
-      "KeyA",
-      "ArrowLeft",
-      "Pad:a0-"
-    ],
-    "yawRight": [
-      "KeyD",
-      "ArrowRight",
-      "Pad:a0+"
-    ],
-    "rollLeft": [
-      "KeyQ",
-      "Pad:a2-"
-    ],
-    "rollRight": [
-      "KeyE",
-      "Pad:a2+"
-    ],
-    "throttleUp": [
-      "KeyW",
-      "Pad:b7"
-    ],
-    "throttleDown": [
-      "KeyS",
-      "Pad:b6"
-    ],
-    "fullThrottle": [
-      "KeyR",
-      "Pad:b12"
-    ],
-    "fullStop": [
-      "KeyX",
-      "Pad:b13"
-    ],
-    "boost": [
-      "ShiftLeft",
-      "Mouse2",
-      "Pad:b0"
-    ],
-    "glide": [
-      "KeyC",
-      "Pad:b1"
-    ],
-    "toggleView": [
-      "KeyV",
-      "Pad:b3"
-    ],
-    "restart": [
-      "Backspace",
-      "Pad:b8"
-    ],
-    "pause": [
-      "Escape",
-      "KeyP",
-      "Pad:b9"
-    ]
+    "pitchUp": ["ArrowUp", "Pad:a1-"],
+    "pitchDown": ["ArrowDown", "Pad:a1+"],
+    "yawLeft": ["KeyA", "ArrowLeft", "Pad:a0-"],
+    "yawRight": ["KeyD", "ArrowRight", "Pad:a0+"],
+    "rollLeft": ["KeyQ", "Pad:a2-"],
+    "rollRight": ["KeyE", "Pad:a2+"],
+    "throttleUp": ["KeyW", "Pad:a3-"],
+    "throttleDown": ["KeyS", "Pad:a3+"],
+    "fullThrottle": ["KeyR", "Pad:b12"],
+    "fullStop": ["KeyX", "Pad:b13"],
+    "boost": ["ShiftLeft", "Pad:b0"],
+    "glide": ["KeyC", "Pad:b1"],
+    "firePrimary": ["Mouse0", "Space", "Pad:b7"],
+    "fireSecondary": ["Mouse2", "KeyF", "Pad:b6"],
+    "decoy": ["Mouse1", "KeyG", "Pad:b5"],
+    "cycleSecondary": ["KeyZ", "Pad:b2"],
+    "targetAhead": ["KeyT", "Pad:b4"],
+    "targetNext": ["Tab", "Pad:b11"],
+    "toggleView": ["KeyV", "Pad:b3"],
+    "restart": ["Backspace", "Pad:b8"],
+    "pause": ["Escape", "KeyP", "Pad:b9"]
   }
 }

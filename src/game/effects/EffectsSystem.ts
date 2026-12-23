@@ -24,6 +24,7 @@ import { RenderLayer } from '../rendering/RenderLayers';
 import type { SharedUniforms } from '../rendering/SharedUniforms';
 import { boltFrag, boltVert, burstFrag, burstVert, puffFrag, puffVert } from '../shaders';
 import { InstancePool } from './InstancePool';
+import { buildMissile } from './missileMesh';
 
 interface Bolt { p: Vector3; v: Vector3; dir: Vector3; radius: number; length: number; color: Color; age: number; life: number; drag: number }
 interface Puff { p: Vector3; v: Vector3; r0: number; r1: number; age: number; life: number; seed: number; heat: number; cool: number; kind: number; drag: number }
@@ -116,17 +117,10 @@ export class EffectsSystem implements Disposable {
       .add(block(0.16, 0.16, 2.0, 0.03), paint('metal'), { at: new Matrix4().makeTranslation(-0.3, -0.12, 0.2) })
       .build();
     this.shardMesh = this.disposer.add(new InstancedMesh(this.disposer.add(chunk), debris, MAX_SHARDS));
-    const torpedo = new MeshBuilder()
-      .add(block(0.36, 0.36, 2.4, 0.12), paint('primary'))
-      .add(block(0.3, 0.3, 0.8, 0.12, 1.15), paint('accent'), { at: new Matrix4().makeTranslation(0, 0, -1.5) })
-      .add(block(1.2, 0.05, 0.6, 0.02), paint('metal'), { at: new Matrix4().makeTranslation(0, 0, 0.9) })
-      .add(block(0.05, 1.2, 0.6, 0.02), paint('metal'), { at: new Matrix4().makeTranslation(0, 0, 0.9) })
-      .add(block(0.24, 0.24, 0.1, 0.05), paint('glow'), { at: new Matrix4().makeTranslation(0, 0, 1.24) })
-      .build();
     const missileMaterial = this.disposer.add(
       new ToonMaterial(shared, { livery: missileLivery, inkClass: 'fighter', panelScale: 0.5, panelLine: 0.01, objectId: 10 }),
     );
-    this.missileMesh = this.disposer.add(new InstancedMesh(this.disposer.add(torpedo), missileMaterial, MAX_MISSILES));
+    this.missileMesh = this.disposer.add(new InstancedMesh(this.disposer.add(buildMissile()), missileMaterial, MAX_MISSILES));
     for (const mesh of [this.shardMesh, this.missileMesh]) {
       mesh.count = 0;
       mesh.frustumCulled = false;

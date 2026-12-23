@@ -1,0 +1,75 @@
+{
+  "id": "ambush-belt",
+  "name": "Outer belt",
+  "environment": "shattered-gate",
+  "lighting": "gatefire",
+  "spawn": {
+    "position": [0, 0, 900],
+    "yawDeg": 0
+  },
+  "boundary": 3200,
+  "ships": [],
+  "belts": [
+    {
+      "center": [0, 0, 0],
+      "count": 260,
+      "seed": 4021,
+      "inner": 0,
+      "outer": 1700,
+      "minSize": 4,
+      "maxSize": 95,
+      "thickness": 520
+    },
+    {
+      "center": [-260, -40, -200],
+      "count": 70,
+      "seed": 88,
+      "inner": 0,
+      "outer": 420,
+      "minSize": 10,
+      "maxSize": 80,
+      "thickness": 300
+    }
+  ],
+  "encounter": {
+    "name": "Ambush in the belt",
+    "waves": [
+      {
+        "delay": 2.5,
+        "groups": [
+          {
+            "ship": "vdm-falx",
+            "count": 1,
+            "doctrine": "veyr-line",
+            "distance": 1500,
+            "bearingDeg": [8, 4]
+          }
+        ]
+      },
+      {
+        "delay": 4,
+        "groups": [
+          {
+            "ship": "vdm-falx",
+            "count": 2,
+            "doctrine": "veyr-line",
+            "distance": 1500,
+            "bearingDeg": [-35, 10]
+          }
+        ]
+      },
+      {
+        "delay": 4.5,
+        "groups": [
+          {
+            "ship": "vdm-falx",
+            "count": 3,
+            "doctrine": "veyr-line",
+            "distance": 1600,
+            "bearingDeg": [30, -8]
+          }
+        ]
+      }
+    ]
+  }
+}

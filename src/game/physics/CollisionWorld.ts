@@ -1,5 +1,5 @@
-import { Quaternion, Vector3 } from 'three';
-import type { BvhHit, TriangleBvh } from './TriangleBvh';
+import { Quaternion, Ray, Vector3 } from 'three';
+import type { BvhHit, BvhRayHit, TriangleBvh } from './TriangleBvh';
 
 /** Pose objects are held by reference, so a tumbling rock collides where it is drawn. */
 export interface CollisionBody {
@@ -23,6 +23,8 @@ export class CollisionWorld {
   private readonly local = new Vector3();
   private readonly inverse = new Quaternion();
   private readonly hit: BvhHit = { point: new Vector3(), distance: 0 };
+  private readonly ray = new Ray();
+  private readonly rayHit: BvhRayHit = { normal: new Vector3(), distance: 0 };
 
   add(body: CollisionBody): void {
     this.bodies.push(body);
@@ -55,5 +57,29 @@ export class CollisionWorld {
       out.normal.normalize();
     }
     return deepest > 0;
+  }
+
+  /**
+   * Distance to the first surface along a unit direction, or Infinity. Writes the surface
+   * normal into `normal` when there is a hit.
+   */
+  raycast(origin: Vector3, direction: Vector3, range: number, normal?: Vector3): number {
+    let best = range;
+    let found = false;
+    for (const body of this.bodies) {
+      const radius = body.shape.radius * body.scale;
+      this.local.copy(body.position).sub(origin);
+      const along = this.local.dot(direction);
+      if (along < -radius || along > best + radius) continue;
+      if (this.local.lengthSq() - along * along > radius * radius) continue;
+      this.inverse.copy(body.quaternion).invert();
+      this.ray.origin.copy(this.local).negate().applyQuaternion(this.inverse).divideScalar(body.scale);
+      this.ray.direction.copy(direction).applyQuaternion(this.inverse);
+      if (!body.shape.raycast(this.ray, best / body.scale, this.rayHit)) continue;
+      best = this.rayHit.distance * body.scale;
+      found = true;
+      normal?.copy(this.rayHit.normal).applyQuaternion(body.quaternion);
+    }
+    return found ? best : Infinity;
   }
 }

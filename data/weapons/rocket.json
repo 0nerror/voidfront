@@ -1,0 +1,20 @@
+{
+  "id": "rocket",
+  "name": "Rocket",
+  "kind": "missile",
+  "sound": "missile",
+  "guidance": "none",
+  "damage": 48,
+  "shieldFactor": 0.7,
+  "hullFactor": 1.4,
+  "blastRadius": 18,
+  "fuse": 9,
+  "speed": 520,
+  "acceleration": 900,
+  "turnRateDeg": 0,
+  "life": 2.2,
+  "lockSeconds": 0,
+  "lockConeDeg": 0,
+  "lockRange": 0,
+  "reloadSeconds": 0.28
+}

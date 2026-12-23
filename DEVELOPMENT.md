@@ -7,9 +7,10 @@
 | `npm run dev` | Dev server |
 | `npm run build` | Strict typecheck, then production build to `dist/` |
 | `npm test` | Unit tests (Vitest) |
-| `npm run smoke` | Plays the built game in a browser: menus, keys, mouse, gamepad, touch, rebinding, both views |
+| `npm run balance` | Win rates of three grades of computer pilot against every difficulty |
+| `npm run smoke` | Plays the built game in a browser: the course, then the dogfight, on every input device |
 | `npm run smoke:lab` | Drives every control of the graphics lab |
-| `npm run capture:flight -- --at chase@4,cockpit@18` | Stills of the game, flown by the autopilot (`view@seconds`) |
+| `npm run capture:flight -- --at chase@4,cockpit@18` | Stills of the game, flown by the computer (`view@seconds`; `--sector` picks the scene) |
 | `npm run capture -- --shots skirmish --time 2` | Deterministic lab stills into `captures/` for art review |
 | `node scripts/leakcheck.mjs` | Disposes each engine and confirms the GPU holds no geometry or textures |
 
@@ -18,9 +19,10 @@ Node can resolve; it is not a project dependency. Open `?lab` to go straight to 
 
 ## Status
 
-Phases 1 (rendering) and 2 (flight) are done. There is no combat, mission framework, economy, campaign,
-or audio yet. In the lab, `DemoFlight` (scripted path) and `Skirmish` (staged gunfire) are art-review
-tools with no gameplay logic; the game itself uses neither.
+Phases 1 (rendering), 2 (flight) and 3 (combat) are done. There is no mission framework, economy, hangar,
+campaign, wingmen or capital-ship combat yet: the Basilarch is scenery, and only four weapons exist (pulse
+laser, heavy laser, seeker, rocket). In the lab, `DemoFlight` and `Skirmish` are staged art-review tools
+with no gameplay logic; the game uses neither.
 
 ## Architecture
 
@@ -28,9 +30,12 @@ tools with no gameplay logic; the game itself uses neither.
 data/*.json --Zod--> registries
                          |
 React UI <-> Zustand <-> FlightGame (or GraphicsLab) --owns--> GameLoop (fixed 60 Hz, interpolated render)
-                         |-- InputManager or Autopilot --> FlightControls
-                         |-- FlightSim: FlightModel, CollisionWorld, NavCourse, RockField   (no renderer)
-                         `-- SpaceStage: RenderPipeline, CameraRig, Backdrop, effects       (no rules)
+                         |-- InputManager, FighterBrain or Autopilot --> PilotControls
+                         |-- SectorScene, one per sector
+                         |     |-- SectorSim: Craft, Ordnance, Encounter, NavCourse, CollisionWorld  (no renderer)
+                         |     `-- visuals that read the sim: CraftVisual, OrdnanceVisuals, AsteroidField
+                         |-- SimEvents --> CombatFeedback, AudioDirector, HudWriter, notices
+                         `-- SpaceStage: RenderPipeline, CameraRig, Backdrop, effects                (no rules)
 ```
 
 | Folder | Responsibility |
@@ -41,15 +46,19 @@ React UI <-> Zustand <-> FlightGame (or GraphicsLab) --owns--> GameLoop (fixed 6
 | `src/game/rendering/` | Pipeline, passes, materials, shadows, camera |
 | `src/game/shaders/` | GLSL. `chunk_*.glsl` files are includable as `#include <vf_*>` |
 | `src/game/physics/` | Flight model, triangle tree, collision queries |
-| `src/game/flight/` | The flyable game: simulation, course, autopilot, HUD data, composition root |
-| `src/game/input/` | Keyboard, mouse, gamepad and touch to `FlightControls` |
+| `src/game/sector/` | One sector: `SectorSim` (rules) and `SectorScene` (what it looks like) |
+| `src/game/combat/` | Craft, weapons, bolts, missiles, targeting, waves, events |
+| `src/game/ai/` | Steering, fighter pilots, squadrons |
+| `src/game/audio/` | Synthesiser, and what is heard when |
+| `src/game/flight/` | Composition root, course, autopilot, HUD data |
+| `src/game/input/` | Keyboard, mouse, gamepad and touch to `PilotControls` |
 | `src/game/world/` | `SpaceStage` (shared by game and lab), asteroid placement, sector building |
 | `src/game/models/` | Modelling kit, procedural ships, GLB importer |
 | `src/game/environment/`, `effects/`, `entities/` | Scene content |
 | `src/game/lab/` | The graphics test scene |
 | `src/stores/`, `src/ui/` | Zustand and React. The engine never imports either. |
 
-Folders for later systems (combat, AI, missions, campaign, persistence, audio) are
+Folders for later systems (missions, economy, campaign, persistence) are
 created when their code is, so the tree never advertises things that do not exist.
 
 ### Frame graph
@@ -102,7 +111,7 @@ heavier equipment in Phase 5 will slow a ship down with no special cases. The on
 manoeuvring thrust works off sideways momentum and hands 55% of it back as forward speed. It never adds
 energy, and engines stop pushing at the speed limit even in a slide, so weaving is not faster.
 
-**`FlightSim` has no renderer.** Tests fly the whole course with the autopilot using only the controls a
+**`SectorSim` has no renderer.** Tests fly the whole course with the autopilot using only the controls a
 player has. If a sector edit makes the course impossible, a test fails.
 
 **Exact collision for things you fly around, spheres for things that move.** Ships and rocks are triangle
@@ -124,12 +133,56 @@ unreadable. Campaign saves are a separate system on IndexedDB in Phase 5.
 
 **The lean into a yaw is visual only.** The simulation never sees it.
 
+### Combat
+
+**One `Craft`, one set of controls.** Player and enemy ships are the same class, step the same flight model
+and spend the same energy and ammunition. AI writes `PilotControls`, exactly what the input manager writes.
+Difficulty changes reaction, aim, nerve, how many attack at once and how often missiles fly. It never
+touches hull, shields or engines.
+
+**The simulation reports, others react.** `SectorSim` emits `SimEvent`s. Effects, sound, HUD counters and
+notices each listen; none of them can change an outcome.
+
+**What you see is what can hit you.** `OrdnanceVisuals` draws the simulated bolts and missiles. Bolts are
+swept against ships in the ship's moving frame, so nothing slips between steps, and are ray-cast against
+rock once, when fired. Rocks barely move, so one cast is enough.
+
+**Guns swing a little.** Mounts turn up to `gimbalDeg` to meet the lead point. It rewards getting the nose
+close, without making a mouse do sub-degree tracking.
+
+**Missiles are beatable by design.** They out-run a ship but cannot out-turn one: put them on the beam, break
+late, drop flares, or put a rock in the way. A seeker will not leave the rail without a lock, so a held
+trigger fires at the moment of locking and never wastes one.
+
+**Squadrons take turns.** `Squadron` lets a limited number attack while the rest hold at stand-off range.
+Doctrine (`data/ai`) says how a faction fights; `FighterBrain` runs it as a small state machine: form,
+attack, hold, extend, evade, dodge, withdraw.
+
+**Pilots aim ahead of the lead.** Steering is proportional, so it trails a moving target by about 0.28 s.
+Pilots correct for that, better ones more fully. Without it they circle forever with no shot.
+
+**Balance is measured.** `npm run balance` flies hundreds of headless fights in seconds. Tests hold the order
+Easy > Hard > Elite. Computer pilots are not people, so treat the numbers as relative.
+
+**Far ships burn brighter.** Engine flames and bolts are drawn larger with distance, or anything past 400 m
+would be a few dark pixels.
+
+**Sound is synthesised** from recipes in `data/audio`: nothing to license or download. Recorded audio can
+replace a recipe later without touching the director.
+
+**Preferences are versioned.** Version 2 made room for weapons. Migration keeps any control the player chose
+and moves only untouched defaults.
+
 ## Adding content
 
 - **Livery, lighting rig, lab shot, environment:** add JSON under `data/`. No code.
 - **Handling:** `flight` in ship JSON. Tonnes, kilonewtons, metres, seconds; axis triples are pitch, yaw, roll.
 - **Sector:** add JSON to `data/sectors`: spawn, placed ships, belts, nav course. A gate can be anchored to
   a ship, in that ship's own coordinates.
+  Add an `encounter` for waves of enemies. List the sector in `SECTORS` (`useFlightGame.ts`) to offer it.
+- **Weapon:** add JSON to `data/weapons`, then mount it in a ship's `weapons` by hardpoint id.
+- **Difficulty or doctrine:** JSON in `data/difficulty`, `data/ai`. Run `npm run balance` after.
+- **Sound:** a recipe in `data/audio/default.json`; weapons name theirs.
 - **Default controls:** `data/input/default-bindings.json`.
 - **Procedural ship:** write a builder returning `ShipModel`, list it in `ModelLibrary`, add ship JSON.
   A cockpit interior is optional and listed the same way.
@@ -143,9 +196,12 @@ unreadable. Campaign saves are a separate system on IndexedDB in Phase 5.
 ## Known limits
 
 - Frame rate has only been observed under software rendering, which says nothing about real
-  hardware. Profile on a mid-range GPU before Phase 3 adds load.
+  hardware. Profile on a mid-range GPU before fleet battles add load.
 - Pointer capture, gamepads and touch were tested with simulated events, not real devices.
 - Placed ships are stationary; collision supports moving bodies but nothing drives them yet.
 - Shadows cover fighters near the camera focus and one capital ship. Fleet battles need a policy.
 - Fighters do not cast shadows on capital ships.
-- The production bundle is one chunk; split it once the menu exists.
+- The production bundle is one chunk; split it when load time matters.
+- Sound levels were measured by rendering each recipe offline; nobody has listened to the mix yet.
+- Enemy pilots avoid rocks by bounding sphere, so they give long rocks more room than they need.
+- All sectors loaded together must share one environment.

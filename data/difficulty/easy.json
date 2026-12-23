@@ -1,0 +1,12 @@
+{
+  "id": "easy",
+  "name": "Easy",
+  "order": 1,
+  "reaction": 0.9,
+  "aimErrorDeg": 3.2,
+  "nerve": 0.45,
+  "attackers": 1,
+  "missileSeconds": 22,
+  "evade": 0.25,
+  "decoy": 0.25
+}

@@ -15,7 +15,7 @@ export class ShipVisual implements Disposable {
   readonly root = new Group();
   readonly velocity = new Vector3();
   private readonly material: ToonMaterial;
-  private readonly plumes: EnginePlumes;
+  protected readonly plumes: EnginePlumes;
   private readonly hull: Mesh;
 
   constructor(

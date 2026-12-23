@@ -1,0 +1,12 @@
+{
+  "id": "elite",
+  "name": "Elite",
+  "order": 5,
+  "reaction": 0.24,
+  "aimErrorDeg": 0.85,
+  "nerve": 0.94,
+  "attackers": 3,
+  "missileSeconds": 8.5,
+  "evade": 0.92,
+  "decoy": 0.88
+}

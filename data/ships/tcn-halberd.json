@@ -78,5 +78,28 @@
     "chaseFov": 58,
     "cockpitFov": 70,
     "cockpit": "halberd-cockpit"
+  },
+  "weapons": {
+    "capacitor": 100,
+    "recharge": 17,
+    "decoys": 6,
+    "primary": [
+      {
+        "weapon": "pulse-laser",
+        "hardpoints": ["chin-l", "boom-r", "chin-r", "boom-l"]
+      }
+    ],
+    "secondary": [
+      {
+        "weapon": "seeker",
+        "ammo": 6,
+        "hardpoints": ["pylon-l0", "pylon-r0"]
+      },
+      {
+        "weapon": "rocket",
+        "ammo": 14,
+        "hardpoints": ["pylon-l1", "pylon-r1"]
+      }
+    ]
   }
 }

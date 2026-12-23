@@ -97,6 +97,61 @@ export const collisionSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('mesh') }),
 ]);
 
+const factor = z.number().min(0);
+const weaponBase = {
+  id: z.string().min(1),
+  name: z.string().min(1),
+  damage: z.number().positive(),
+  /** Multipliers against shield and hull. */
+  shieldFactor: factor,
+  hullFactor: factor,
+  /** Sound played on firing. */
+  sound: z.string(),
+  /** Metres per second, on top of the firing ship's own velocity. */
+  speed: z.number().positive(),
+};
+
+export const gunSchema = z.object({
+  ...weaponBase,
+  kind: z.literal('gun'),
+  range: z.number().positive(),
+  /** For the whole mount group, which fires its hardpoints in turn. */
+  shotsPerSecond: z.number().positive().max(60),
+  /** Capacitor drawn per shot. */
+  energy: z.number().nonnegative(),
+  spreadDeg: z.number().nonnegative(),
+  /** How far the mounts can swing from straight ahead to meet a lead point. */
+  gimbalDeg: z.number().nonnegative(),
+  bolt: z.object({ color: hex, radius: z.number().positive(), length: z.number().positive() }),
+});
+
+export const missileSchema = z.object({
+  ...weaponBase,
+  kind: z.literal('missile'),
+  guidance: z.enum(['none', 'seeking']),
+  blastRadius: z.number().positive(),
+  /** Detonates when a target passes this close. */
+  fuse: z.number().positive(),
+  acceleration: z.number().positive(),
+  turnRateDeg: z.number().nonnegative(),
+  life: z.number().positive(),
+  lockSeconds: z.number().nonnegative(),
+  lockConeDeg: z.number().nonnegative(),
+  lockRange: z.number().nonnegative(),
+  reloadSeconds: z.number().positive(),
+});
+
+export const weaponSchema = z.discriminatedUnion('kind', [gunSchema, missileSchema]);
+
+export const armamentSchema = z.object({
+  capacitor: z.number().positive(),
+  /** Energy per second. */
+  recharge: z.number().positive(),
+  decoys: z.number().int().nonnegative(),
+  primary: z.array(z.object({ weapon: z.string(), hardpoints: z.array(z.string()).min(1) })),
+  secondary: z.array(z.object({ weapon: z.string(), ammo: z.number().int().positive(), hardpoints: z.array(z.string()).min(1) })),
+});
+
 export const shipSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
@@ -139,6 +194,7 @@ export const shipSchema = z.object({
     /** Interior model id. Without one the cockpit view is an unframed nose camera. */
     cockpit: z.string().optional(),
   }),
+  weapons: armamentSchema.optional(),
 });
 
 const planetSchema = z.object({
@@ -216,6 +272,69 @@ export const lightingSchema = z.object({
   exposure: z.number().positive(),
 });
 
+/** How a faction's fighter pilots go about it. Difficulty decides how well. */
+export const doctrineSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  /** Opens fire inside this, metres. */
+  engageRange: z.number().positive(),
+  /** Breaks off a pass inside this. */
+  breakRange: z.number().positive(),
+  attackSeconds: z.number().positive(),
+  extendSeconds: z.tuple([z.number(), z.number()]),
+  evadeSeconds: z.tuple([z.number(), z.number()]),
+  burstSeconds: z.number().positive(),
+  burstPause: z.number().nonnegative(),
+  /** Pilots waiting their turn hold about this far from the target. */
+  standoff: z.number().positive(),
+  /** Slots relative to the leader, metres. */
+  formation: z.array(vec3).min(1),
+  /** Disengages to recover shields below this hull fraction. */
+  withdrawHull: z.number().min(0).max(1),
+});
+
+/** Changes how enemies decide, react and aim. Never their hull, shields or engines. */
+export const difficultySchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  order: z.number().int(),
+  /** Seconds before a pilot responds to a threat. */
+  reaction: z.number().nonnegative(),
+  aimErrorDeg: z.number().nonnegative(),
+  /** 0..1, how hard they fly. */
+  nerve: z.number().min(0).max(1),
+  /** How many press the attack at once; the rest hold off. */
+  attackers: z.number().int().positive(),
+  missileSeconds: z.number().positive(),
+  /** Chances of answering a gun threat and a missile. */
+  evade: z.number().min(0).max(1),
+  decoy: z.number().min(0).max(1),
+});
+
+export const encounterSchema = z.object({
+  name: z.string().min(1),
+  waves: z
+    .array(
+      z.object({
+        /** Seconds of quiet before it arrives. */
+        delay: z.number().nonnegative(),
+        groups: z
+          .array(
+            z.object({
+              ship: z.string(),
+              count: z.number().int().positive(),
+              doctrine: z.string(),
+              distance: z.number().positive(),
+              /** From the player's nose: right, up. */
+              bearingDeg: z.tuple([z.number(), z.number()]),
+            }),
+          )
+          .min(1),
+      }),
+    )
+    .min(1),
+});
+
 /** A flyable place: what is there, where the player starts, and the nav course through it. */
 export const sectorSchema = z.object({
   id: z.string().min(1),
@@ -229,6 +348,7 @@ export const sectorSchema = z.object({
     z.object({ id: z.string().min(1), ship: z.string().min(1), position: vec3, rotationDeg: vec3, throttle: z.number().min(0).max(1) }),
   ),
   belts: z.array(beltSchema),
+  encounter: encounterSchema.optional(),
   course: z.object({
     name: z.string().min(1),
     /** Radius kept free of rock along the whole line, metres. */
@@ -237,7 +357,7 @@ export const sectorSchema = z.object({
       .object({ gold: z.number().positive(), silver: z.number().positive(), bronze: z.number().positive() })
       .refine((m) => m.gold < m.silver && m.silver < m.bronze, 'medal times must increase from gold to bronze'),
     gates: z.array(z.object({ anchor: z.string().optional(), position: vec3, radius: z.number().positive() })).min(2),
-  }),
+  }).optional(),
 });
 
 export const ACTIONS = [
@@ -253,6 +373,12 @@ export const ACTIONS = [
   'fullStop',
   'boost',
   'glide',
+  'firePrimary',
+  'fireSecondary',
+  'decoy',
+  'cycleSecondary',
+  'targetAhead',
+  'targetNext',
   'toggleView',
   'restart',
   'pause',
@@ -275,6 +401,12 @@ export const bindingsSchema = z.object({
   fullStop: codes,
   boost: codes,
   glide: codes,
+  firePrimary: codes,
+  fireSecondary: codes,
+  decoy: codes,
+  cycleSecondary: codes,
+  targetAhead: codes,
+  targetNext: codes,
   toggleView: codes,
   restart: codes,
   pause: codes,
@@ -319,3 +451,41 @@ export type DurabilityDef = z.infer<typeof durabilitySchema>;
 export type BeltDef = z.infer<typeof beltSchema>;
 export type SectorDef = z.infer<typeof sectorSchema>;
 export type Bindings = z.infer<typeof bindingsSchema>;
+const toneFilterSchema = z.object({ type: z.enum(['lowpass', 'highpass', 'bandpass']), from: z.number().positive(), to: z.number().positive(), q: z.number().positive() });
+
+/** A sound is a stack of short synthesised layers, so there are no audio files to license or load. */
+export const soundSetSchema = z.object({
+  id: z.string().min(1),
+  sounds: z.record(
+    z.string(),
+    z.object({
+      layers: z
+        .array(
+          z.object({
+            wave: z.enum(['sine', 'triangle', 'square', 'sawtooth', 'noise']),
+            /** Pitch sweep in Hz. Ignored by noise. */
+            from: z.number().nonnegative(),
+            to: z.number().nonnegative(),
+            seconds: z.number().positive(),
+            gain: z.number().positive().max(1),
+            attack: z.number().positive().optional(),
+            delay: z.number().nonnegative().optional(),
+            filter: toneFilterSchema.optional(),
+          }),
+        )
+        .min(1),
+      /** Least time between two of these, so bursts do not pile up. */
+      spacing: z.number().positive(),
+    }),
+  ),
+});
+export type SoundSetDef = z.infer<typeof soundSetSchema>;
+export type SoundDef = SoundSetDef['sounds'][string];
+
+export type WeaponDef = z.infer<typeof weaponSchema>;
+export type GunDef = z.infer<typeof gunSchema>;
+export type MissileDef = z.infer<typeof missileSchema>;
+export type ArmamentDef = z.infer<typeof armamentSchema>;
+export type DoctrineDef = z.infer<typeof doctrineSchema>;
+export type DifficultyDef = z.infer<typeof difficultySchema>;
+export type EncounterDef = z.infer<typeof encounterSchema>;

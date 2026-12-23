@@ -1,0 +1,20 @@
+{
+  "id": "pulse-laser",
+  "name": "Pulse laser",
+  "kind": "gun",
+  "sound": "laser",
+  "damage": 5,
+  "shieldFactor": 1.0,
+  "hullFactor": 1.0,
+  "speed": 680,
+  "range": 1000,
+  "shotsPerSecond": 18,
+  "energy": 1.9,
+  "spreadDeg": 0.12,
+  "gimbalDeg": 3,
+  "bolt": {
+    "color": "#4fc8ff",
+    "radius": 0.3,
+    "length": 24
+  }
+}

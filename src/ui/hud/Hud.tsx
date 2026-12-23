@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react';
 import type { FlightGame } from '@/game/flight/FlightGame';
-import type { HudFrame, HudMark } from '@/game/flight/HudFrame';
+import { MAX_BRACKETS, type ContactKind, type HudFrame, type HudMark } from '@/game/flight/HudFrame';
 import { formatDelta, formatTime } from '@/ui/format';
 
 /** Nearer than this the ring itself is easier to see than a marker over it. */
 const CLOSE_GATE = 160;
+
+const SCOPE_COLORS: Record<ContactKind, string> = { hostile: '#ff7a5c', target: '#ff3d2a', missile: '#ffe14a', gate: '#ffb020' };
 
 /**
  * Flight instruments. React mounts this once; after that `paint` writes to the elements
@@ -40,6 +42,31 @@ export function Hud({ game }: { game: FlightGame }) {
         <path d="M0 -24L11 -7L0 -12L-11 -7Z" className="arrow fill" />
       </Mark>
       <output className="gate-distance" data-hud="distance" />
+      {Array.from({ length: MAX_BRACKETS }, (_, i) => (
+        <Mark key={i} name={`other-${i}`} className="mark-other">
+          <path d="M-9 -4V-9H-4M4 -9H9V-4M9 4V9H4M-4 9H-9V4" className="box" />
+          <path d="M0 -13L6 -3L0 -6L-6 -3Z" className="arrow fill" />
+        </Mark>
+      ))}
+      <Mark name="target">
+        <path d="M-20 -10V-20H-10M10 -20H20V-10M20 10V20H10M-10 20H-20V10" className="box" />
+        <circle r="28" className="lock" pathLength="1" />
+        <path d="M0 -26L13 -7L0 -13L-13 -7Z" className="arrow fill" />
+      </Mark>
+      <div className="target-tag" data-hud="target-tag">
+        <b data-hud="target-name" />
+        <span data-hud="target-distance" />
+        <i className="bar-shield"><i data-hud="target-shield" /></i>
+        <i className="bar-hull"><i data-hud="target-hull" /></i>
+      </div>
+      <Mark name="lead">
+        <circle r="9" />
+        <circle r="2" className="fill" />
+      </Mark>
+      <Mark name="hit">
+        <path d="M-15 -15L-7 -7M15 -15L7 -7M-15 15L-7 7M15 15L7 7" />
+      </Mark>
+      <div className="wound" data-hud="wound" />
 
       <div className="clock">
         <b data-hud="time">0:00.00</b>
@@ -54,7 +81,14 @@ export function Hud({ game }: { game: FlightGame }) {
         <Meter name="throttle" label="Throttle" />
         <Meter name="boost" label="Boost" />
       </div>
+      <canvas className="scope" data-hud="scope" width={240} height={240} />
       <div className="gauge gauge-hull">
+        <p className="arms">
+          <b data-hud="missile" />
+          <span data-hud="lock" />
+          <span data-hud="flares" />
+        </p>
+        <Meter name="energy" label="Guns" />
         <Meter name="shield" label="Shield" />
         <Meter name="hull" label="Hull" />
       </div>
@@ -62,9 +96,9 @@ export function Hud({ game }: { game: FlightGame }) {
   );
 }
 
-function Mark({ name, children }: { name: string; children: React.ReactNode }) {
+function Mark({ name, className = `mark-${name}`, children }: { name: string; className?: string; children: React.ReactNode }) {
   return (
-    <svg className={`mark mark-${name}`} data-mark={name} viewBox="-32 -32 64 64">
+    <svg className={`mark ${className}`} data-mark={name} viewBox="-32 -32 64 64">
       <g className="ink">{children}</g>
       <g className="line">{children}</g>
     </svg>
@@ -89,7 +123,13 @@ function createPainter(root: HTMLElement): (hud: HudFrame) => void {
     speed: find('speed'), time: find('time'), gates: find('gates'), delta: find('delta'), alert: find('alert'), distance: find('distance'),
     throttle: find('throttle'), boost: find('boost'), shield: find('shield'), hull: find('hull'), boostBox: find('boost-box'),
     nose: mark('nose'), drift: mark('drift'), stick: mark('stick'), gate: mark('gate'),
+    target: mark('target'), lead: mark('lead'), hit: mark('hit'), others: Array.from({ length: MAX_BRACKETS }, (_, i) => mark(`other-${i}`)),
+    tag: find('target-tag'), targetName: find('target-name'), targetDistance: find('target-distance'), targetShield: find('target-shield'), targetHull: find('target-hull'),
+    energy: find('energy'), missile: find('missile'), lock: find('lock'), flares: find('flares'), wound: find('wound'),
   };
+  const scope = createScope(root.querySelector('canvas')!);
+  /** Flashes that decay on their own. The game counts events; the HUD only notices the count move. */
+  const flash = { hits: 0, kills: 0, wounds: 0, hit: 0, wound: 0, killed: false, at: performance.now() };
   const last = new Map<Element, string>();
   /** Touch the page only when the text changes. */
   const text = (node: HTMLElement, value: string): void => {
@@ -104,10 +144,26 @@ function createPainter(root: HTMLElement): (hud: HudFrame) => void {
     node.style.transform = `translate(${(m.x * root.clientWidth).toFixed(1)}px, ${(m.y * root.clientHeight).toFixed(1)}px)`;
     node.style.opacity = shown ? '1' : '0';
   };
+  const point = (node: SVGElement, m: HudMark, shown: boolean): void => {
+    move(node, m, shown);
+    node.classList.toggle('off', !m.onScreen);
+    node.style.setProperty('--turn', `${m.angle}rad`);
+  };
 
   return (hud) => {
     const { course } = hud;
-    const marked = hud.alive && (!hud.gate.onScreen || hud.gateDistance > CLOSE_GATE);
+    const now = performance.now();
+    const passed = (now - flash.at) / 1000;
+    flash.at = now;
+    flash.hit = hud.hits !== flash.hits || hud.kills !== flash.kills ? 1 : Math.max(0, flash.hit - passed * (flash.killed ? 1.8 : 6));
+    if (hud.kills !== flash.kills) flash.killed = true;
+    else if (flash.hit === 0) flash.killed = false;
+    flash.wound = hud.wounds !== flash.wounds ? 1 : Math.max(0, flash.wound - passed * 2.6);
+    flash.hits = hud.hits;
+    flash.kills = hud.kills;
+    flash.wounds = hud.wounds;
+
+    const marked = course.shown && hud.alive && (!hud.gate.onScreen || hud.gateDistance > CLOSE_GATE);
     text(el.speed, String(Math.round(hud.speed)));
     fill(el.throttle, hud.throttle);
     fill(el.boost, hud.boost);
@@ -117,21 +173,100 @@ function createPainter(root: HTMLElement): (hud: HudFrame) => void {
 
     move(el.nose, hud.nose, hud.alive && hud.nose.onScreen);
     move(el.drift, hud.drift, hud.alive && hud.drift.onScreen && hud.speed > 12);
-    move(el.gate, hud.gate, marked);
-    el.gate.classList.toggle('off', !hud.gate.onScreen);
-    el.gate.style.setProperty('--turn', `${hud.gate.angle}rad`);
+    point(el.gate, hud.gate, marked);
     move(el.distance, hud.gate, marked);
     text(el.distance, `${Math.round(hud.gateDistance / 10) * 10} m`);
     const reach = Math.min(root.clientWidth, root.clientHeight) * 0.2;
     el.stick.style.transform = `translate(${(root.clientWidth / 2 + hud.stick.x * reach).toFixed(1)}px, ${(root.clientHeight / 2 - hud.stick.y * reach).toFixed(1)}px)`;
     el.stick.style.opacity = hud.stick.shown && hud.alive ? '1' : '0';
 
-    text(el.time, formatTime(course.elapsed));
-    text(el.gates, course.state === 'running' ? `Gate ${course.next + 1} of ${course.total}` : 'Fly through gate 1 to start the clock');
-    const { delta } = course;
-    text(el.delta, delta === null ? '' : formatDelta(delta));
-    el.delta.classList.toggle('ahead', delta !== null && delta < 0);
-    text(el.alert, hud.outOfBounds ? 'Leaving the sector. Turn back.' : hud.gliding ? 'Gliding' : '');
-    el.alert.classList.toggle('danger', hud.outOfBounds);
+    const { target, fight, arms } = hud;
+    const aiming = target.shown && hud.alive;
+    point(el.target, target.mark, aiming);
+    el.target.style.setProperty('--lock', target.lock.toFixed(3));
+    el.target.classList.toggle('locked', target.lock >= 1);
+    move(el.tag, target.mark, aiming);
+    el.tag.classList.toggle('off', !target.mark.onScreen);
+    text(el.targetName, target.name);
+    text(el.targetDistance, `${Math.round(target.distance / 10) * 10} m`);
+    fill(el.targetShield, target.shield);
+    fill(el.targetHull, target.hull);
+    move(el.lead, hud.lead.mark, aiming && hud.lead.shown && hud.lead.mark.onScreen);
+    el.lead.classList.toggle('hot', hud.lead.hot);
+    el.others.forEach((node, i) => point(node, hud.others[i]!, hud.alive && i < hud.brackets));
+    move(el.hit, hud.nose);
+    el.hit.style.opacity = String(flash.hit);
+    el.hit.classList.toggle('kill', flash.killed);
+    el.wound.style.opacity = String(flash.wound * 0.55);
+    scope(hud);
+
+    fill(el.energy, arms.energy);
+    text(el.missile, `${arms.name} ${arms.ammo}`);
+    text(el.lock, !arms.seeking ? '' : arms.ammo === 0 ? 'Empty' : target.lock >= 1 ? 'Locked' : target.lock > 0 ? 'Locking' : 'No lock');
+    text(el.flares, `Flares ${arms.decoys}`);
+
+    if (fight.shown) {
+      text(el.time, formatTime(fight.time));
+      text(el.gates, fight.wave === 0 ? 'Contacts inbound' : `Wave ${fight.wave} of ${fight.waves}, ${fight.left === 0 ? 'clear' : `${fight.left} left`}`);
+      text(el.delta, '');
+    } else {
+      text(el.time, formatTime(course.elapsed));
+      text(el.gates, course.state === 'running' ? `Gate ${course.next + 1} of ${course.total}` : 'Fly through gate 1 to start the clock');
+      const { delta } = course;
+      text(el.delta, delta === null ? '' : formatDelta(delta));
+      el.delta.classList.toggle('ahead', delta !== null && delta < 0);
+    }
+    const missile = hud.missiles.incoming > 0 && hud.alive;
+    text(
+      el.alert,
+      missile ? `Missile, ${Math.round(hud.missiles.nearest / 10) * 10} m` : hud.outOfBounds ? 'Leaving the sector. Turn back.' : hud.gliding ? 'Gliding' : '',
+    );
+    el.alert.classList.toggle('danger', missile || hud.outOfBounds);
+  };
+}
+
+/** Round scope: dead ahead at the centre, behind at the rim. Fly the blip to the middle. */
+function createScope(canvas: HTMLCanvasElement): (hud: HudFrame) => void {
+  const g = canvas.getContext('2d')!;
+  const c = canvas.width / 2;
+  const r = c - 8;
+  return (hud) => {
+    g.clearRect(0, 0, canvas.width, canvas.height);
+    g.lineWidth = 6;
+    g.fillStyle = 'rgb(20 18 43 / 0.82)';
+    g.strokeStyle = '#070512';
+    g.beginPath();
+    g.arc(c, c, r, 0, Math.PI * 2);
+    g.fill();
+    g.stroke();
+    g.lineWidth = 2.5;
+    g.strokeStyle = 'rgb(245 234 208 / 0.3)';
+    g.beginPath();
+    g.arc(c, c, r / 2, 0, Math.PI * 2);
+    g.moveTo(c - 9, c);
+    g.lineTo(c + 9, c);
+    g.moveTo(c, c - 9);
+    g.lineTo(c, c + 9);
+    g.stroke();
+    for (let i = 0; i < hud.blips; i++) {
+      const { x, y, kind } = hud.contacts[i]!;
+      const px = c + x * (r - 10);
+      const py = c - y * (r - 10);
+      const size = kind === 'target' ? 11 : kind === 'missile' ? 7 : 8;
+      g.fillStyle = SCOPE_COLORS[kind];
+      g.strokeStyle = '#070512';
+      g.lineWidth = 4;
+      g.beginPath();
+      if (kind === 'missile') g.arc(px, py, size, 0, Math.PI * 2);
+      else {
+        g.moveTo(px, py - size);
+        g.lineTo(px + size, py);
+        g.lineTo(px, py + size);
+        g.lineTo(px - size, py);
+        g.closePath();
+      }
+      g.stroke();
+      g.fill();
+    }
   };
 }

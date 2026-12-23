@@ -1,0 +1,12 @@
+{
+  "id": "hard",
+  "name": "Hard",
+  "order": 3,
+  "reaction": 0.42,
+  "aimErrorDeg": 1.6,
+  "nerve": 0.72,
+  "attackers": 2,
+  "missileSeconds": 13,
+  "evade": 0.65,
+  "decoy": 0.6
+}

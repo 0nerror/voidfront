@@ -27,6 +27,9 @@ export class EnginePlumes implements Disposable {
   private readonly disposer = new Disposer();
   private readonly throttleU: IUniform<number> = { value: 0.7 };
   private readonly boostU: IUniform<number> = { value: 0 };
+  private readonly swellU: IUniform<number> = { value: 1 };
+  private readonly lengthU: IUniform<number>;
+  private readonly radiusU: IUniform<number>;
   private readonly colors = {
     uCoreColor: { value: new Color() },
     uMidColor: { value: new Color() },
@@ -34,13 +37,16 @@ export class EnginePlumes implements Disposable {
     uBoostColor: { value: new Color() },
   };
 
-  constructor(shared: SharedUniforms, nozzles: EngineNozzle[], size: { plumeLength: number; plumeRadius: number }, palette: EnginePalette) {
+  constructor(shared: SharedUniforms, nozzles: EngineNozzle[], private readonly size: { plumeLength: number; plumeRadius: number }, palette: EnginePalette) {
     this.setPalette(palette);
+    this.lengthU = { value: size.plumeLength };
+    this.radiusU = { value: size.plumeRadius };
     const uniforms = {
       ...this.colors,
       uThrottle: this.throttleU,
       uBoost: this.boostU,
       uTime: shared.frame.uTime,
+      uSwell: this.swellU,
     };
 
     const tube = this.disposer.add(new CylinderGeometry(1, 1, 1, 28, 20, true));
@@ -54,7 +60,7 @@ export class EnginePlumes implements Disposable {
         fragmentShader: plumeFrag,
         blend: 'add',
         side: DoubleSide,
-        uniforms: { ...uniforms, uLength: { value: size.plumeLength }, uRadius: { value: size.plumeRadius } },
+        uniforms: { ...uniforms, uLength: this.lengthU, uRadius: this.radiusU },
       }),
     );
     const mesh = new InstancedMesh(tube, plume, count);
@@ -101,6 +107,13 @@ export class EnginePlumes implements Disposable {
   set(throttle: number, boost: number): void {
     this.throttleU.value = throttle;
     this.boostU.value = boost;
+  }
+
+  /** Enlarge the flames, so a ship too far away to make out still reads as a streak of light. */
+  set swell(k: number) {
+    this.swellU.value = k;
+    this.lengthU.value = this.size.plumeLength * k;
+    this.radiusU.value = this.size.plumeRadius * k;
   }
 
   dispose(): void {

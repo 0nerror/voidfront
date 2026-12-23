@@ -5,11 +5,13 @@ import { loadGlbShip } from './GlbShipSource';
 import { buildHalberdCockpit } from './procedural/halberdCockpit';
 import { buildTerranHalberd } from './procedural/terranHalberd';
 import { buildVeyrBasilarch } from './procedural/veyrBasilarch';
+import { buildVeyrFalx } from './procedural/veyrFalx';
 import type { ShipModel } from './ShipModel';
 
 const PROCEDURAL: Record<string, () => ShipModel> = {
   'terran-halberd': buildTerranHalberd,
   'veyr-basilarch': buildVeyrBasilarch,
+  'veyr-falx': buildVeyrFalx,
 };
 
 /** Interiors seen from the pilot's seat, in the same space as the ship they belong to. */

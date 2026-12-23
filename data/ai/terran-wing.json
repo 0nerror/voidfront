@@ -1,0 +1,19 @@
+{
+  "id": "terran-wing",
+  "name": "Commonwealth wing doctrine",
+  "engageRange": 900,
+  "breakRange": 80,
+  "attackSeconds": 13,
+  "extendSeconds": [1.4, 2.4],
+  "burstSeconds": 1.5,
+  "burstPause": 0.2,
+  "standoff": 550,
+  "formation": [
+    [0, 0, 0],
+    [-22, 0, 20],
+    [22, 0, 20],
+    [-44, 0, 40]
+  ],
+  "withdrawHull": 0.35,
+  "evadeSeconds": [1.3, 2.1]
+}

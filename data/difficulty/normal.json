@@ -1,0 +1,12 @@
+{
+  "id": "normal",
+  "name": "Normal",
+  "order": 2,
+  "reaction": 0.7,
+  "aimErrorDeg": 2.6,
+  "nerve": 0.56,
+  "attackers": 2,
+  "missileSeconds": 20,
+  "evade": 0.45,
+  "decoy": 0.45
+}

@@ -1,7 +1,12 @@
-import { Triangle, Vector3, type BufferGeometry } from 'three';
+import { Ray, Triangle, Vector3, type BufferGeometry } from 'three';
 
 export interface BvhHit {
   point: Vector3;
+  distance: number;
+}
+
+export interface BvhRayHit {
+  normal: Vector3;
   distance: number;
 }
 
@@ -109,5 +114,52 @@ export class TriangleBvh {
     }
     if (found) out.distance = Math.sqrt(best);
     return found;
+  }
+
+  /** Nearest surface along a ray within `range`. `out.normal` faces the ray's origin. */
+  raycast(ray: Ray, range: number, out: BvhRayHit): boolean {
+    let best = range;
+    let found = false;
+    const { stack, links, bounds, tris } = this;
+    const o = ray.origin;
+    const ix = 1 / ray.direction.x;
+    const iy = 1 / ray.direction.y;
+    const iz = 1 / ray.direction.z;
+    stack.length = 0;
+    stack.push(0);
+    while (stack.length > 0) {
+      const node = stack.pop()!;
+      const k = node * 6;
+      const x0 = (bounds[k]! - o.x) * ix;
+      const x1 = (bounds[k + 3]! - o.x) * ix;
+      const y0 = (bounds[k + 1]! - o.y) * iy;
+      const y1 = (bounds[k + 4]! - o.y) * iy;
+      const z0 = (bounds[k + 2]! - o.z) * iz;
+      const z1 = (bounds[k + 5]! - o.z) * iz;
+      const enter = Math.max(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1), 0);
+      const leave = Math.min(Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1), best);
+      if (enter > leave) continue;
+      const n = links[node * 2 + 1]!;
+      if (n === 0) {
+        stack.push(links[node * 2]!, node + 1);
+        continue;
+      }
+      const first = links[node * 2]!;
+      for (let i = first; i < first + n; i++) {
+        this.a.fromArray(tris, i * 9);
+        this.b.fromArray(tris, i * 9 + 3);
+        this.c.fromArray(tris, i * 9 + 6);
+        if (!ray.intersectTriangle(this.a, this.b, this.c, false, this.p)) continue;
+        const d = this.p.distanceTo(o);
+        if (d >= best) continue;
+        best = d;
+        found = true;
+        this.t.getNormal(out.normal);
+      }
+    }
+    if (!found) return false;
+    out.distance = best;
+    if (out.normal.dot(ray.direction) > 0) out.normal.negate();
+    return true;
   }
 }

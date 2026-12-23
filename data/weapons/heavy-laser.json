@@ -1,0 +1,20 @@
+{
+  "id": "heavy-laser",
+  "name": "Heavy laser",
+  "kind": "gun",
+  "sound": "laser-heavy",
+  "damage": 8,
+  "shieldFactor": 0.8,
+  "hullFactor": 1.25,
+  "speed": 580,
+  "range": 900,
+  "shotsPerSecond": 6,
+  "energy": 5,
+  "spreadDeg": 0.2,
+  "gimbalDeg": 2.0,
+  "bolt": {
+    "color": "#ff4a2a",
+    "radius": 0.36,
+    "length": 20
+  }
+}

@@ -27,12 +27,19 @@ export function TouchControls({ game }: { game: FlightGame }) {
         }}
       />
       <div className="touch-buttons">
+        <button {...hold('boost')}>Boost</button>
+        <button {...hold('decoy')}>Flare</button>
+        <button {...hold('fireSecondary')}>Missile</button>
+        <button className="primary" {...hold('firePrimary')}>
+          Fire
+        </button>
+      </div>
+      <div className="touch-top">
         <button {...hold('pause')}>Pause</button>
         <button {...hold('toggleView')}>View</button>
         <button {...hold('glide')}>Glide</button>
-        <button className="primary" {...hold('boost')}>
-          Boost
-        </button>
+        <button {...hold('targetNext')}>Target</button>
+        <button {...hold('cycleSecondary')}>Type</button>
       </div>
     </div>
   );

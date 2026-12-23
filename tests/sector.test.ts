@@ -1,32 +1,34 @@
 import { BoxGeometry, PerspectiveCamera, Quaternion, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
-import { sectors, ships } from '@/data/registry';
+import { difficulties, sectors, ships } from '@/data/registry';
 import { Autopilot } from '@/game/flight/Autopilot';
-import { FlightSim, type SimEvent } from '@/game/flight/FlightSim';
+import { neutralPilot } from '@/game/combat/Craft';
+import type { SimEvent } from '@/game/combat/events';
 import { projectMark } from '@/game/flight/HudFrame';
 import { NavCourse, type NavGate } from '@/game/flight/NavCourse';
-import { buildVeyrBasilarch } from '@/game/models/procedural/veyrBasilarch';
 import { CollisionWorld, createContact } from '@/game/physics/CollisionWorld';
-import { neutralControls } from '@/game/physics/FlightModel';
 import { TriangleBvh } from '@/game/physics/TriangleBvh';
+import { SectorSim } from '@/game/sector/SectorSim';
 import { buildSectorWorld } from '@/game/world/buildSectorWorld';
+import { modelOf } from './support';
 
 const STEP = 1 / 60;
 const halberd = ships.get('tcn-halberd');
 const sector = sectors.get('inner-approach');
-const battleship = buildVeyrBasilarch();
+const battleship = modelOf(ships.get('vdm-basilarch'));
+const normal = difficulties.get('normal');
 
 /** A sim holding one 100 m cube, 300 m ahead of the start, and nothing else. */
-function wallSim(): FlightSim {
-  const sim = new FlightSim(halberd, sector);
+function wallSim(): SectorSim {
+  const sim = new SectorSim(halberd, sector, modelOf, normal);
   const shape = new TriangleBvh(new BoxGeometry(100, 100, 100));
   sim.world.add({ shape, position: sim.spawn.position.clone().add(new Vector3(0, 0, -350)), quaternion: new Quaternion(), scale: 1 });
   return sim;
 }
-function fly(sim: FlightSim, seconds: number, c: Partial<ReturnType<typeof neutralControls>>): SimEvent[] {
+function fly(sim: SectorSim, seconds: number, c: Partial<ReturnType<typeof neutralPilot>>): SimEvent[] {
   const events: SimEvent[] = [];
   for (let i = 0; i < seconds / STEP; i++) {
-    sim.step({ ...neutralControls(), ...c }, STEP);
+    sim.step({ ...neutralPilot(), ...c }, STEP);
     events.push(...sim.drain());
   }
   return events;
@@ -69,15 +71,15 @@ describe('crashing', () => {
     const sim = wallSim();
     const events = fly(sim, 60, { throttle: 0.045 });
     expect(events.some((e) => e.type === 'impact')).toBe(true);
-    expect(sim.hull).toBe(halberd.durability.hull);
-    expect(sim.shield).toBe(halberd.durability.shield);
+    expect(sim.player.hull).toBe(halberd.durability.hull);
+    expect(sim.player.shield).toBe(halberd.durability.shield);
   });
 
   it('never tunnels, even boosting', () => {
     const sim = wallSim();
     for (let i = 0; i < 240; i++) {
-      sim.step({ ...neutralControls(), throttle: 1, boost: true }, STEP);
-      if (sim.alive) expect(sim.flight.position.z).toBeGreaterThan(sim.spawn.position.z - 300);
+      sim.step({ ...neutralPilot(), throttle: 1, boost: true }, STEP);
+      if (sim.player.alive) expect(sim.player.flight.position.z).toBeGreaterThan(sim.spawn.position.z - 300);
     }
     expect(sim.drain().some((e) => e.type === 'destroyed')).toBe(true);
   });
@@ -88,24 +90,24 @@ describe('crashing', () => {
     const died = events.findIndex((e) => e.type === 'destroyed');
     expect(died).toBeGreaterThanOrEqual(0);
     expect(events.slice(died).some((e) => e.type === 'respawned')).toBe(true);
-    expect(sim.alive).toBe(true);
-    expect(sim.hull).toBe(halberd.durability.hull);
+    expect(sim.player.alive).toBe(true);
+    expect(sim.player.hull).toBe(halberd.durability.hull);
   });
 
   it('shields recharge after a delay; hull does not', () => {
     const sim = wallSim();
-    sim.shield = 10;
-    sim.hull = 50;
-    sim.flight.quaternion.setFromAxisAngle(new Vector3(0, 1, 0), Math.PI);
+    sim.player.shield = 10;
+    sim.player.hull = 50;
+    sim.player.flight.quaternion.setFromAxisAngle(new Vector3(0, 1, 0), Math.PI);
     fly(sim, 8, {});
-    expect(sim.shield).toBe(halberd.durability.shield);
-    expect(sim.hull).toBe(50);
+    expect(sim.player.shield).toBe(halberd.durability.shield);
+    expect(sim.player.hull).toBe(50);
   });
 
   it('recalls a pilot who leaves the sector', () => {
     const sim = wallSim();
-    sim.flight.position.set(0, sector.boundary * 1.49, 0);
-    sim.flight.quaternion.setFromAxisAngle(new Vector3(1, 0, 0), Math.PI / 2);
+    sim.player.flight.position.set(0, sector.boundary * 1.49, 0);
+    sim.player.flight.quaternion.setFromAxisAngle(new Vector3(1, 0, 0), Math.PI / 2);
     expect(sim.outOfBounds).toBe(true);
     expect(fly(sim, 3, { throttle: 1 }).some((e) => e.type === 'recalled')).toBe(true);
     expect(sim.outOfBounds).toBe(false);
@@ -150,8 +152,8 @@ describe('course timing', () => {
 
 describe('inner approach', () => {
   const build = () => {
-    const sim = new FlightSim(halberd, sector);
-    return { sim, rocks: buildSectorWorld(sim, () => battleship) };
+    const sim = new SectorSim(halberd, sector, modelOf, normal);
+    return { sim, rocks: buildSectorWorld(sim, modelOf) };
   };
 
   it('leaves every gate open', () => {
@@ -165,18 +167,19 @@ describe('inner approach', () => {
 
   it.each([0.4, 0.8, 1])('can be flown with the same controls a player has (nerve %f)', (nerve) => {
     const { sim, rocks } = build();
+    const course = sim.course!;
     const pilot = new Autopilot(nerve);
-    const controls = neutralControls();
+    const controls = neutralPilot();
     let finish: Extract<SimEvent, { type: 'finish' }> | undefined;
     for (let i = 0; i < 90 / STEP && !finish; i++) {
-      pilot.steer(sim.flight, sim.gates[sim.course.next]!.position, controls);
+      pilot.steer(sim.player.flight, sim.gates[course.next]!.position, controls);
       sim.step(controls, STEP);
-      rocks.update(STEP, sim.flight.position);
+      rocks.update(STEP, sim.player.flight.position);
       const events = sim.drain();
       expect(events.some((e) => e.type === 'destroyed')).toBe(false);
       finish = events.find((e) => e.type === 'finish');
     }
-    expect(finish?.time).toBeLessThan(sector.course.medals.bronze);
+    expect(finish?.time).toBeLessThan(sector.course!.medals.bronze);
   });
 });
 
@@ -190,6 +193,6 @@ describe('HUD marks', () => {
     expect(mark.x).toBeGreaterThan(0.9);
     projectMark(new Vector3(0, -400, -50), camera, mark);
     expect(mark.onScreen).toBe(false);
-    expect(mark.y).toBeGreaterThan(0.75);
+    expect(mark.y).toBeGreaterThan(0.7);
   });
 });

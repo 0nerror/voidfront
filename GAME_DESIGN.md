@@ -75,9 +75,25 @@ The Gate model already shows it: wreckage is thrown outward from the lower left.
 - **The Halberd run:** thirteen gates, through the belt, along the Basilarch and home. Gold 0:43, silver
   0:54, bronze 1:15. The autopilot manages 0:37 to 0:46. The times are a first guess and need human runs.
 
-## Next: Phase 3, combat
+## Combat, as built
 
-- Guns with travel time and a lead marker, so the drift model matters to aiming.
-- Missiles worth evading: glide, boost and rocks should all be answers.
-- Veyr interceptors that fly through the same `FlightControls` as the player, with no cheating physics.
-- Done when a one-on-three dogfight in the belt is worth replaying.
+- **Range shapes the fight.** Past 900 m, manoeuvre for a lock. At 200 to 600 m, guns. Closer, someone overshoots.
+- **Guns** cross 500 m in about 0.7 s, so aim at the lead ring, not the ship. It turns red when the mounts can
+  reach it. Holding the trigger empties the capacitor in about six seconds; short bursts keep it alive.
+- **Seekers** (6) need 1.3 s of lock in a 16 degree cone. **Rockets** (14) need none, hit hull hard, and are for
+  close range. **Flares** (6) pull a missile away about seven times in ten.
+- **Rock is a weapon.** It stops bolts, breaks locks and catches missiles.
+- **VI-9 Falx**, Dominion interceptor: sickle wings, lances under the chin. Faster and quicker to roll than the
+  Halberd, with little shield. Dominion pilots arrive in formation, share a target and attack by turns.
+- **The ambush:** three waves of one, two and three. Clearing a wave rearms the ship, restores shields and
+  patches 40% of the hull.
+
+Difficulty changes the pilots, never their ships. Wins in 16 fights by a competent computer pilot: Easy 16,
+Normal 14, Hard 7, Veteran 3, Elite 1. Human results are still needed.
+
+## Next: Phase 4, mission framework
+
+- Missions as data: objectives, optional objectives, triggers, success and failure, rewards.
+- Friendly ships and wingmen with orders, so escort, defence and rescue are possible.
+- Briefing and debrief screens around the fight that exists.
+- Done when two different mission types can be written without touching code.

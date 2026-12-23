@@ -1,7 +1,7 @@
 # Voidfront: The Shattered Gate
 
 A 3D space combat game drawn like an inked comic book, built with TypeScript, Three.js and React.
-In development: flight works, combat is next.
+In development. Playable now: a three-wave dogfight against Dominion interceptors, and a timed flight course.
 
 ```bash
 npm install
@@ -13,6 +13,10 @@ Needs Node.js 22 or newer and a browser with WebGL 2.
 | | |
 | --- | --- |
 | Steer | Mouse, or arrow keys |
+| Guns | Left mouse, or Space |
+| Missile | Right mouse, or F. Z changes type |
+| Flare | Middle mouse, or G |
+| Target | T for the one ahead, Tab for the next |
 | Throttle | W / S, or mouse wheel |
 | Roll, yaw | Q / E, A / D |
 | Boost, glide | Hold Left Shift, hold C |

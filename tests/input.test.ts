@@ -55,6 +55,32 @@ describe('preferences', () => {
     }
   });
 
+  it('version 1 keeps chosen controls and best times, and gains weapons', () => {
+    const { clears: _c, sector: _s, difficulty: _d, volume: _v, ...rest } = defaultPreferences();
+    const flight = ACTIONS.filter((a) => !['firePrimary', 'fireSecondary', 'decoy', 'cycleSecondary', 'targetAhead', 'targetNext'].includes(a));
+    const v1 = {
+      ...rest, version: 1, sensitivity: 1.4, best: { 'inner-approach': [0, 41] },
+      bindings: {
+        ...Object.fromEntries(flight.map((a) => [a, bindings[a]])),
+        throttleUp: ['KeyW', 'Pad:b7'], throttleDown: ['KeyS', 'Pad:b6'], boost: ['ShiftLeft', 'Mouse2', 'Pad:b0'], glide: ['KeyF', 'Pad:b1'],
+      },
+    };
+    const prefs = parsePreferences(JSON.stringify(v1));
+    expect(prefs.sensitivity).toBe(1.4);
+    expect(prefs.best['inner-approach']).toEqual([0, 41]);
+    expect(prefs.bindings.glide).toEqual(['KeyF', 'Pad:b1']); // chosen: kept
+    expect(prefs.bindings.boost).toEqual(bindings.boost); // untouched: moved off the right mouse button
+    expect(prefs.bindings.fireSecondary).toEqual(['Mouse2', 'Pad:b6']); // F was taken
+    const codes = ACTIONS.flatMap((a) => prefs.bindings[a]);
+    expect(new Set(codes).size).toBe(codes.length);
+  });
+
+  it('forgets sectors and difficulties that no longer exist', () => {
+    const prefs = parsePreferences(JSON.stringify({ ...defaultPreferences(), sector: 'gone', difficulty: 'gone' }));
+    expect(prefs.sector).toBe(defaultPreferences().sector);
+    expect(prefs.difficulty).toBe('normal');
+  });
+
   it('rebinding takes the control from its old action and keeps other devices', () => {
     const next = rebind(bindings, 'boost', 'KeyV');
     expect(next.boost).toEqual(['KeyV', 'Pad:b0']);

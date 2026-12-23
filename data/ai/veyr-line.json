@@ -1,0 +1,19 @@
+{
+  "id": "veyr-line",
+  "name": "Dominion line doctrine",
+  "engageRange": 850,
+  "breakRange": 95,
+  "attackSeconds": 8,
+  "extendSeconds": [2.2, 3.6],
+  "burstSeconds": 0.9,
+  "burstPause": 0.55,
+  "standoff": 620,
+  "formation": [
+    [0, 0, 0],
+    [-34, -4, 30],
+    [34, 4, 30],
+    [-68, -8, 60]
+  ],
+  "withdrawHull": 0.3,
+  "evadeSeconds": [1.6, 2.6]
+}

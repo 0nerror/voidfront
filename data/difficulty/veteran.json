@@ -1,0 +1,12 @@
+{
+  "id": "veteran",
+  "name": "Veteran",
+  "order": 4,
+  "reaction": 0.3,
+  "aimErrorDeg": 1.25,
+  "nerve": 0.82,
+  "attackers": 2,
+  "missileSeconds": 10.5,
+  "evade": 0.8,
+  "decoy": 0.75
+}

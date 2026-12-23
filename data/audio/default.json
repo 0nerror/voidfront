@@ -1,0 +1,238 @@
+{
+  "id": "default",
+  "sounds": {
+    "laser": {
+      "layers": [
+        {
+          "wave": "sawtooth",
+          "from": 1500,
+          "to": 260,
+          "seconds": 0.13,
+          "gain": 0.35,
+          "filter": { "type": "lowpass", "from": 5200, "to": 900, "q": 2 }
+        },
+        {
+          "wave": "noise",
+          "from": 0,
+          "to": 0,
+          "seconds": 0.04,
+          "gain": 0.26,
+          "filter": { "type": "highpass", "from": 3000, "to": 3000, "q": 0.7 }
+        }
+      ],
+      "spacing": 0.04
+    },
+    "laser-heavy": {
+      "layers": [
+        {
+          "wave": "square",
+          "from": 620,
+          "to": 110,
+          "seconds": 0.2,
+          "gain": 0.39,
+          "filter": { "type": "lowpass", "from": 2600, "to": 400, "q": 3 }
+        },
+        {
+          "wave": "noise",
+          "from": 0,
+          "to": 0,
+          "seconds": 0.07,
+          "gain": 0.39,
+          "filter": { "type": "bandpass", "from": 1400, "to": 500, "q": 1 }
+        }
+      ],
+      "spacing": 0.05
+    },
+    "missile": {
+      "layers": [
+        {
+          "wave": "noise",
+          "from": 0,
+          "to": 0,
+          "seconds": 0.9,
+          "gain": 0.4,
+          "attack": 0.03,
+          "filter": { "type": "bandpass", "from": 2600, "to": 380, "q": 0.8 }
+        },
+        { "wave": "sine", "from": 150, "to": 48, "seconds": 0.4, "gain": 0.35 }
+      ],
+      "spacing": 0.05
+    },
+    "hit-shield": {
+      "layers": [
+        { "wave": "sine", "from": 980, "to": 420, "seconds": 0.2, "gain": 0.43 },
+        { "wave": "triangle", "from": 1470, "to": 630, "seconds": 0.14, "gain": 0.22 }
+      ],
+      "spacing": 0.04
+    },
+    "hit-hull": {
+      "layers": [
+        {
+          "wave": "noise",
+          "from": 0,
+          "to": 0,
+          "seconds": 0.11,
+          "gain": 0.68,
+          "filter": { "type": "bandpass", "from": 1900, "to": 600, "q": 1.4 }
+        },
+        { "wave": "square", "from": 210, "to": 70, "seconds": 0.09, "gain": 0.29 }
+      ],
+      "spacing": 0.04
+    },
+    "ricochet": {
+      "layers": [
+        {
+          "wave": "noise",
+          "from": 0,
+          "to": 0,
+          "seconds": 0.08,
+          "gain": 0.48,
+          "filter": { "type": "bandpass", "from": 2600, "to": 1200, "q": 2 }
+        }
+      ],
+      "spacing": 0.06
+    },
+    "confirm": {
+      "layers": [
+        { "wave": "sine", "from": 2100, "to": 2100, "seconds": 0.035, "gain": 0.34 }
+      ],
+      "spacing": 0.04
+    },
+    "kill": {
+      "layers": [
+        { "wave": "sine", "from": 880, "to": 880, "seconds": 0.09, "gain": 0.2 },
+        { "wave": "sine", "from": 1320, "to": 1320, "seconds": 0.2, "gain": 0.2, "delay": 0.09 }
+      ],
+      "spacing": 0.1
+    },
+    "explosion": {
+      "layers": [
+        {
+          "wave": "noise",
+          "from": 0,
+          "to": 0,
+          "seconds": 1.5,
+          "gain": 0.9,
+          "filter": { "type": "lowpass", "from": 2400, "to": 70, "q": 0.6 }
+        },
+        { "wave": "sine", "from": 110, "to": 28, "seconds": 0.85, "gain": 0.75 },
+        {
+          "wave": "noise",
+          "from": 0,
+          "to": 0,
+          "seconds": 0.12,
+          "gain": 0.5,
+          "filter": { "type": "highpass", "from": 1200, "to": 1200, "q": 0.5 }
+        }
+      ],
+      "spacing": 0.05
+    },
+    "impact": {
+      "layers": [
+        {
+          "wave": "noise",
+          "from": 0,
+          "to": 0,
+          "seconds": 0.3,
+          "gain": 0.77,
+          "filter": { "type": "lowpass", "from": 1100, "to": 120, "q": 1 }
+        },
+        { "wave": "sine", "from": 90, "to": 40, "seconds": 0.25, "gain": 0.7 }
+      ],
+      "spacing": 0.08
+    },
+    "decoy": {
+      "layers": [
+        {
+          "wave": "noise",
+          "from": 0,
+          "to": 0,
+          "seconds": 0.35,
+          "gain": 0.7,
+          "filter": { "type": "bandpass", "from": 900, "to": 4200, "q": 1.2 }
+        }
+      ],
+      "spacing": 0.1
+    },
+    "dry": {
+      "layers": [
+        { "wave": "square", "from": 170, "to": 120, "seconds": 0.09, "gain": 0.24 }
+      ],
+      "spacing": 0.2
+    },
+    "refused": {
+      "layers": [
+        { "wave": "square", "from": 300, "to": 300, "seconds": 0.06, "gain": 0.16 },
+        { "wave": "square", "from": 220, "to": 220, "seconds": 0.09, "gain": 0.16, "delay": 0.08 }
+      ],
+      "spacing": 0.2
+    },
+    "lock-step": {
+      "layers": [
+        { "wave": "square", "from": 1050, "to": 1050, "seconds": 0.035, "gain": 0.2 }
+      ],
+      "spacing": 0.03
+    },
+    "locked": {
+      "layers": [
+        { "wave": "square", "from": 1560, "to": 1560, "seconds": 0.06, "gain": 0.28 }
+      ],
+      "spacing": 0.05
+    },
+    "warning": {
+      "layers": [
+        {
+          "wave": "sawtooth",
+          "from": 760,
+          "to": 980,
+          "seconds": 0.1,
+          "gain": 0.44,
+          "filter": { "type": "lowpass", "from": 2400, "to": 2400, "q": 1 }
+        }
+      ],
+      "spacing": 0.05
+    },
+    "alarm": {
+      "layers": [
+        { "wave": "triangle", "from": 440, "to": 330, "seconds": 0.22, "gain": 0.52 }
+      ],
+      "spacing": 0.2
+    },
+    "contact": {
+      "layers": [
+        { "wave": "triangle", "from": 523, "to": 523, "seconds": 0.12, "gain": 0.2 },
+        { "wave": "triangle", "from": 392, "to": 392, "seconds": 0.26, "gain": 0.2, "delay": 0.13 }
+      ],
+      "spacing": 0.2
+    },
+    "resupply": {
+      "layers": [
+        { "wave": "sine", "from": 440, "to": 660, "seconds": 0.18, "gain": 0.2 },
+        { "wave": "sine", "from": 660, "to": 990, "seconds": 0.22, "gain": 0.18, "delay": 0.16 }
+      ],
+      "spacing": 0.2
+    },
+    "gate": {
+      "layers": [
+        { "wave": "sine", "from": 660, "to": 990, "seconds": 0.16, "gain": 0.32 },
+        { "wave": "sine", "from": 1320, "to": 1320, "seconds": 0.22, "gain": 0.16, "delay": 0.06 }
+      ],
+      "spacing": 0.1
+    },
+    "won": {
+      "layers": [
+        { "wave": "triangle", "from": 392, "to": 392, "seconds": 0.2, "gain": 0.22 },
+        { "wave": "triangle", "from": 523, "to": 523, "seconds": 0.2, "gain": 0.22, "delay": 0.18 },
+        { "wave": "triangle", "from": 784, "to": 784, "seconds": 0.7, "gain": 0.24, "delay": 0.36 }
+      ],
+      "spacing": 0.5
+    },
+    "lost": {
+      "layers": [
+        { "wave": "triangle", "from": 330, "to": 311, "seconds": 0.4, "gain": 0.22 },
+        { "wave": "triangle", "from": 247, "to": 233, "seconds": 1.0, "gain": 0.24, "delay": 0.36 }
+      ],
+      "spacing": 0.5
+    }
+  }
+}
